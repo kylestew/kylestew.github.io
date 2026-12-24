@@ -117,9 +117,21 @@ footer{flex-wrap:wrap}
  #banks{margin:0;grid-column:1;grid-row:1}
  #smallMouse{width:100px}
 }
+#voice{margin-left:auto;white-space:nowrap}
+#voice[aria-pressed=true]{border-color:var(--lime)}
+#repeat{border:none;color:var(--lime);padding:0;min-height:32px;font-size:12px}
+#repeat small{color:inherit}
+#repeat:disabled{opacity:1}
+@media(hover:hover){#repeat:not(:disabled):hover{color:black}}
+@media(max-width:600px){
+ header h1{min-width:0;flex:1}
+ #voice,#skip{font-size:11px;padding:8px 5px;white-space:nowrap}
+}
+#repeat:disabled{font-size:0}
 </style>
 <main>
 <header><h1><canvas id="logo" width="103" height="7" aria-label="Mouse Assistant"></canvas></h1>
+<button id="voice" aria-pressed="true" aria-label="Mouse voice">VOICE ON</button>
 <button id="skip">FREE PLAY ↗</button></header>
 <section id="intro">
 <div class="poster">
@@ -139,7 +151,7 @@ footer{flex-wrap:wrap}
 <div id="grid" aria-label="Drum machine"></div>
 </section>
 <section class="chat">
-<div><small id="speaker">MOUSE ASSISTANT</small><p id="speech" aria-live="polite"></p>
+<div><button id="repeat" aria-label="Replay mouse dialogue"><small id="speaker">MOUSE ASSISTANT</small> ▶</button><p id="speech" aria-live="polite"></p>
 <div id="answers"><button class="acid" id="yes">YES</button><button id="loud">VERY LOUD</button></div>
 <button id="next" class="acid" hidden>NEXT →</button>
 </div>
@@ -249,7 +261,139 @@ function drawPlayer(c,r,p,lit){
 }
 </script>
 <script>const $ = selector => document.querySelector(selector)
-const acid = '#beff45'
+let currentLine='', voiceOn=true, utterance
+
+// Relative strengths of the first six harmonics for each tiny vowel.
+const vowels={
+ a:[.52,.68,.24,.13,.09,.04], e:[.68,.28,.11,.32,.14,.05],
+ i:[.77,.12,.05,.15,.27,.09], o:[.74,.48,.12,.05,.03,.01],
+ u:[.87,.23,.08,.04,.02,.01]
+}
+
+function planLine(message){
+ const letters=[], poses=[]
+ let time=0, lastEnd=0
+ for(const match of message.matchAll(/[\p{L}\p{N}’']{1,4}|./gsu)){
+  const chunk=match[0].toLowerCase()
+  const spoken=/[\p{L}\p{N}]/u.test(chunk)
+  if(spoken)time=Math.max(time,lastEnd+.009)
+  const start=time
+  let index=match.index
+  for(const char of match[0]){
+   index+=char.length
+   letters.push({time,index})
+   time+=spoken ? .032:/[.!?…]/.test(char) ? .145:/[,;:\n]/.test(char) ? .085:.022
+  }
+  if(!spoken)continue
+  const punctuation=message.slice(match.index+match[0].length).match(/^\s*([.!?,…])/u)?.[1]
+  const hash=[...chunk].reduce((h,c)=>(h*31+c.codePointAt(0))>>>0,poses.length)
+  const vowel=chunk.match(/[aeiou]/)?.[0]||'aeiou'[hash%5]
+  const pitch=495+hash%135+(punctuation==='!'?92:0)
+  const bend=punctuation==='?'?1.42:punctuation==='!' ? .72:punctuation ? .78:.86+(hash%29)/100
+  lastEnd=start+Math.max(.069,time-start-.009)+(punctuation ? .046:0)
+  poses.push({start,end:lastEnd,pitch,bend,vowel,hash,width:punctuation?2.9:1.9})
+ }
+ return {letters,poses,duration:Math.max(lastEnd,time)}
+}
+
+// Render a single mono utterance. No recordings, requests or per-letter timers.
+function renderVoice(plan,rate){
+ const samples=new Float32Array(Math.ceil(rate*plan.duration))
+ for(const {start,end,pitch,bend,vowel,hash} of plan.poses){
+  const first=Math.round(start*rate), count=Math.round(end*rate)-first
+  const shape=vowels[vowel]
+  let phase=0, seed=hash
+  for(let i=0;i<count;i++){
+   const t=i/count
+   const glide=.91+.09*Math.min(1,t*6)+(bend-1)*t*t+.075*Math.sin(Math.PI*t)
+   phase+=2*Math.PI*pitch*glide/rate
+   let sound=0
+   for(let k=0;k<shape.length;k++)sound+=shape[k]*Math.sin((k+1)*phase)
+   seed=(Math.imul(seed,1664525)+1013904223)>>>0
+   const puff=(seed/2147483648-1)*Math.exp(-t*18)
+   const envelope=Math.sin(Math.PI*.5*Math.min(1,t*6,(1-t)*3))**2
+   samples[first+i]=.38*envelope*(sound*(1-.26*t)+.38*puff)
+  }
+ }
+ return samples
+}
+
+function hush(){
+ if(!utterance)return
+ const {bus,source}=utterance
+ bus.gain.setTargetAtTime(0,ctx.currentTime,.004)
+ source.stop(ctx.currentTime+.024)
+ utterance=null
+}
+
+function say(message){
+ hush()
+ currentLine=message
+ const speech=$('#speech')
+ speech.setAttribute('aria-label',message)
+ const plan=planLine(message)
+ let elapsed
+ if(voiceOn&&ctx&&mode!=='free'&&plan.poses.length){
+  const samples=renderVoice(plan,ctx.sampleRate)
+  const buffer=ctx.createBuffer(1,samples.length,ctx.sampleRate)
+  buffer.copyToChannel(samples,0)
+  const source=ctx.createBufferSource(),bus=ctx.createGain()
+  source.buffer=buffer
+  source.connect(bus)
+  bus.connect(master)
+  const start=ctx.currentTime+.02
+  utterance={source,bus,start,poses:plan.poses}
+  source.onended=()=>{
+   bus.disconnect()
+   if(utterance?.source===source)utterance=null
+  }
+  source.start(start)
+  // Continue revealing text even if a device suspends its audio context.
+  const wallStart=performance.now()
+  elapsed=()=>Math.max(ctx.currentTime-start,(performance.now()-wallStart)/1000-.12)
+ }else{
+  const start=performance.now()
+  elapsed=()=>(performance.now()-start)/1000
+ }
+ clearInterval(typing)
+ if(reduced){speech.textContent=message;return}
+ speech.textContent=''
+ let i=0
+ typing=setInterval(()=>{
+  const now=elapsed()
+  while(i<plan.letters.length&&plan.letters[i].time<=now)i++
+  if(i)speech.textContent=message.slice(0,plan.letters[i-1].index)
+  if(i===plan.letters.length)clearInterval(typing)
+ },16)
+}
+
+function mouthFrame(now){
+ if(!utterance)return null
+ const time=now-utterance.start
+ const pose=utterance.poses.find(p=>time>=p.start&&time<p.end)
+ if(!pose)return null
+ const t=(time-pose.start)/(pose.end-pose.start)
+ return 25+Math.floor(Math.sin(t*Math.PI)*pose.width)
+}
+function syncVoiceControls(){
+ $('#voice').hidden=mode==='free'
+ $('#repeat').disabled=!voiceOn||mode==='free'
+}
+function repeatLine(){
+ unlock()
+ say(currentLine)
+}
+$('#repeat').onclick=repeatLine
+$('#voice').onclick=()=>{
+ voiceOn=!voiceOn
+ $('#voice').setAttribute('aria-pressed',String(voiceOn))
+ $('#voice').textContent=voiceOn?'VOICE ON':'VOICE OFF'
+ syncVoiceControls()
+ if(voiceOn)repeatLine()
+ else hush()
+}
+</script>
+<script>const acid = '#beff45'
 const glyphs = {
  M:[17,27,31,21,17,17,17],O:[14,17,17,17,17,17,14],U:[17,17,17,17,17,17,14],
  S:[15,16,16,14,1,1,30],E:[31,16,16,30,16,16,31],A:[14,17,17,31,17,17,17],
@@ -294,18 +438,6 @@ const rows=names.map(()=>Array(16).fill(false))
 const historyStack=[]
 let mode='intro',lesson=0,typing,firstLine=''
 const reduced=matchMedia('(prefers-reduced-motion: reduce)').matches
-function say(message){
- clearInterval(typing)
- const speech=$('#speech')
- speech.setAttribute('aria-label',message)
- speech.textContent=''
- if(reduced){speech.textContent=message;return}
- let i=0
- typing=setInterval(()=>{
-  speech.textContent=message.slice(0,++i)
-  if(i>=message.length)clearInterval(typing)
- },23)
-}
 let ctx,master,ready,buffers,playing=false,timer,origin,cursor,shown=-1
 const active=new Set()
 const previewed=new Map()
@@ -451,6 +583,7 @@ function highlight(col){
 }
 let lastMessage=''
 function refresh(){
+ syncVoiceControls()
  const guide=mode==='guide',done=rows[lesson].some(Boolean)
  const message=guide?(done?praise[lesson]+(lesson===0?'\nAdd more kicks or hit Next.':''):(lesson===0?firstLine:'')+prompts[lesson]):
   mode==='finish'?'That’s your beat. I’ll take 90%.\nGo on, mess with it.':'You’re in charge. Tap a square to add a hit. Tap again to evict it.'
@@ -506,8 +639,9 @@ $('#clear').onclick=()=>{
  refresh()
 }
 async function begin(loud){
+ const audioReady=unlock()
  enter('guide',loud)
- if(await unlock()&&!playing)hit(0,ctx.currentTime)
+ if(await audioReady&&!playing)hit(0,ctx.currentTime)
 }
 $('#yes').onclick=()=>begin(false)
 $('#loud').onclick=()=>begin(true)
@@ -531,10 +665,10 @@ function animate(ms){
  if(playing)highlight(Math.floor(tick)%16)
  const c=portraits[mode==='intro'?0:1]
  c.clearRect(0,0,100,76)
- const frame=reduced?4:now-band[4].last<.28?
+ const frame=reduced?4:mouthFrame(now)??(now-band[4].last<.28?
   24+Math.floor((now-band[4].last)/.28*8):
   playing&&band.some(player=>now-player.last<.65)?Math.floor(tick*2)%24:
-  mode==='intro'?Math.floor(ms/145)%16:4
+  mode==='intro'?Math.floor(ms/145)%16:4)
  const entrance=mode==='intro'&&!reduced?Math.max(0,Math.round(90*(1-ms/650))):0
  if(mouse.naturalWidth)c.drawImage(mouse,frame%8*64,Math.floor(frame/8)*48,64,48,18+entrance,13,64,48)
  ;[[12,24],[81,16],[71,44],[24,59],[58,9],[90,55],[35,15]].forEach(([x,y],i)=>{
@@ -546,6 +680,7 @@ function animate(ms){
  requestAnimationFrame(animate)
 }
 requestAnimationFrame(animate)
+syncVoiceControls()
 say('I’m Mouse Assistant. I live in your walls.\nFancy making something loud?')
 
 if(typeof location!=='undefined'&&location.protocol==='https:'){
