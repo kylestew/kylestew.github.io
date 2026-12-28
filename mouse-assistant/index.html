@@ -128,7 +128,7 @@ footer{flex-wrap:wrap}
 /* The effect pads stay in the same order as each lesson opens up. */
 #effects{margin-top:10px}
 #fxPads{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:5px}
-body[data-mode=effects] #fxPads{grid-template-columns:1fr 1fr}
+body.fewFX #fxPads{grid-template-columns:1fr 1fr}
 #fxPads button{
  position:relative;isolation:isolate;background:#141613;color:white;
  height:clamp(56px,9svh,84px);padding:4px;display:grid;justify-items:center;align-content:center;gap:4px;
@@ -243,7 +243,6 @@ nav [aria-pressed=true],#bars button[aria-pressed=true],#bars .over{color:black;
 #bars button.current{box-shadow:inset 0 -5px #ff785e}
 #bars button.over{outline:2px dashed white}
 #stage{border:1px solid var(--line)}
-#progress{height:4px;background:var(--lime)}
 body:is([data-mode=cast],[data-mode=song],[data-mode=show]) main{margin:10px auto}
 body:is([data-mode=cast],[data-mode=song],[data-mode=show]) :is(header,.tools){margin-bottom:6px}
 body:is([data-mode=cast],[data-mode=song],[data-mode=show]) .chat>div{padding:10px}
@@ -348,7 +347,6 @@ body:is([data-mode=layers],[data-mode=melody],[data-mode=mixer]) #smallMouse{wid
  #channels>div{flex-shrink:0}
  #labAction{font-size:10px}
 }
-#slot{border:1px solid var(--line);color:var(--lime);background:black;font:inherit;font-size:12px;min-width:0;padding:4px}
 #roll button,#keys button{touch-action:none;user-select:none;-webkit-touch-callout:none}
 #roll button{cursor:crosshair}
 #files button{min-width:0}
@@ -358,7 +356,7 @@ body:is([data-mode=layers],[data-mode=melody],[data-mode=mixer]) #smallMouse{wid
  @keyframes punch{0%{transform:scale(.96);filter:contrast(2)}50%{transform:scale(1.015)}}
 }
 @media(max-width:380px){
- #files button,#slot{font-size:10px;padding:4px}
+ #files button{font-size:10px;padding:4px}
  #goal{font-size:9px}
 }
 
@@ -390,12 +388,12 @@ body:is([data-mode=layers],[data-mode=melody],[data-mode=mixer]) #smallMouse{wid
  #phrase span{padding:7px 0}
 }
 
-#homeMenu{width:min(92vw,380px);padding:20px;background:#080908;color:white;border:2px solid white}
-#homeMenu::backdrop{background:#000d}
-#homeMenu h2{font-size:22px;margin:14px 0}
+#homeMenu,#saveMenu,#songMenu{width:min(92vw,380px);padding:20px;background:#080908;color:white;border:2px solid white}
+#homeMenu::backdrop,#saveMenu::backdrop,#songMenu::backdrop{background:#000d}
+#homeMenu h2,#saveMenu h2,#songMenu h2{font-size:22px;margin:14px 0}
 #homeMenu p{font:16px/1.45 monospace;min-height:0}
 #homeMenu p:after{display:none}
-#homeMenu button{width:100%;min-height:46px;margin-top:6px}
+#homeMenu button,#saveMenu button,#songMenu button{width:100%;min-height:46px;margin-top:6px}
 #home{margin-left:auto;border-color:var(--lime)}
 #home:not([hidden])~#voice{margin-left:0}
 @media(max-width:760px){
@@ -533,6 +531,81 @@ body[data-mode=mutate] #mutActions{position:static;scroll-margin-bottom:115px}
  body:is([data-mode=mutate],.tour) .tools{display:grid;grid-template-columns:auto 1fr auto auto}
  body:is([data-mode=mutate],.tour) :is(header,.tools) button{min-height:32px;padding:5px;font-size:11px}
 }
+
+/* Song library */
+#keepSong{min-width:115px}
+#songName{width:100%;padding:11px;font:16px monospace;color:white;background:#151714;border:1px solid var(--line)}
+#saveError{display:block;color:#ffab77;font-size:13px;margin-top:8px}
+#songList{max-height:52dvh;overflow-y:auto}
+#songList>div{display:grid;grid-template-columns:minmax(0,1fr) 46px;gap:5px}
+#songList button:first-child{display:flex;align-items:center;justify-content:space-between;gap:10px;text-align:left}
+#songList span{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+#songList small{flex-shrink:0;font-size:11px}
+#songList button:hover small{color:inherit}
+#songList button:last-child{padding:0;font-size:18px}
+
+/* The gig. Touches on the stage never scroll the page. */
+#stage{touch-action:none;cursor:grab;user-select:none;-webkit-user-select:none;-webkit-touch-callout:none;max-height:56svh;object-fit:contain;background:#050605}
+#stage:active{cursor:grabbing}
+#stage:focus-visible{outline:2px solid white;outline-offset:2px}
+.expanded #stage{max-height:none}
+#roomLine{display:flex;align-items:center;justify-content:space-between;gap:10px;min-height:32px;font-size:14px}
+#mood{flex-shrink:0}
+#gigEnd{display:grid;grid-template-columns:1fr 1fr;gap:8px;border:1px solid var(--lime);padding:12px;margin:8px 0}
+#gigEnd small,#gigEnd span{grid-column:1/-1}
+#gigEnd button{padding:11px 4px;min-height:46px}
+#roomLine.trouble{color:#ffab77}
+#mishapWas{color:#ffab77}
+
+/* Tonight's stage stays in view through lesson 1. */
+#tonight{width:min(100%,543px);margin:0 auto 10px}
+#tonight>div{display:flex;justify-content:space-between;gap:8px;margin-bottom:3px}
+#tonight small{font-size:11px}
+#queue{color:#c9cdc2}
+#strip{display:block;width:100%;height:auto;background:#0a0b09;border:1px solid var(--line)}
+@media(orientation:landscape) and (max-height:510px){#tonight{width:264px;margin-bottom:5px}#tonight>div{display:none}}
+
+/* The six gigs on the home screen. */
+#answers #yes{flex:1 0 100%}
+#gigs{display:grid;grid-template-columns:repeat(6,1fr);gap:6px;width:100%}
+#answers #gigs button{padding:4px;min-width:0;min-height:44px}
+#gigsLeft{width:100%;font-size:11px}
+#show{user-select:none;-webkit-user-select:none}
+/* Crowd energy, with a notch at this gig's goal. */
+#meter{position:relative;height:18px;margin-top:6px;border:1px solid var(--line);background:#141613}
+#meter i{display:block;height:100%;width:0;background:white}
+#meter b{position:absolute;top:-4px;bottom:-4px;width:3px;margin-left:-1px;background:var(--lime);outline:1px solid black}
+#meter.won i{background:var(--lime)}
+#meter.won b{background:white}
+#meter.thirds:after{content:'';position:absolute;inset:0;background:linear-gradient(90deg,transparent calc(33.33% - 1px),var(--line) 0,var(--line) calc(33.33% + 1px),transparent 0,transparent calc(66.66% - 1px),var(--line) 0,var(--line) calc(66.66% + 1px),transparent 0)}
+
+/* Gig 1 draws itself, as in the original video. */
+#burst{position:fixed;z-index:9;pointer-events:none}
+@media(prefers-reduced-motion:no-preference){
+ .building #grid{position:relative}
+ .building #grid:before{content:'';position:absolute;inset:-4px;border:1px solid #aaa;pointer-events:none;animation:frame 2.4s backwards .25s}
+ .building :is(#tonight,.tools){animation:unfold .25s steps(5) backwards .35s}
+ .building #grid .hit{animation:column .2s backwards var(--at)}
+ .building #grid .pad{animation:label .34s steps(8) backwards var(--at)}
+ .building #grid .num{animation:number .25s steps(4) backwards var(--at)}
+ .building .chat{animation:box .3s backwards 1.1s}
+ .building #smallMouse{animation:unfold .25s steps(5) backwards 1.4s}
+}
+@keyframes frame{0%{transform:scale(0)}9%{transform:scale(1.03)}13%,85%{transform:none;opacity:1}100%{opacity:0}}
+@keyframes unfold{from{clip-path:inset(49% 0)}to{clip-path:inset(0)}}
+@keyframes column{0%{transform:scale(.3,.25);opacity:0}1%{opacity:1}60%{transform:scale(1.05,1.12)}}
+@keyframes label{0%{clip-path:inset(44% 100% 44% 0);background:white}45%{clip-path:inset(44% 0);background:white}46%{background:none;clip-path:inset(0 100% 0 0)}100%{clip-path:inset(0)}}
+@keyframes number{0%{transform:scale(.2);background:white;opacity:0}30%{opacity:1}70%{transform:none;background:white}100%{background:none}}
+@keyframes box{0%{transform:scale(.05);opacity:0}1%{opacity:1}70%{transform:scale(1.02)}}
+
+/* A drum hit played early or late. The block slides inside its square. */
+#grid .hit{touch-action:pan-y pinch-zoom}
+#grid .hit[aria-pressed=true]:not(:disabled){cursor:ew-resize}
+#grid .hit.late[aria-pressed=true]{background:linear-gradient(90deg,#222421 var(--off),var(--ink,white) 0);border-color:#82877d}
+#grid .hit.early[aria-pressed=true]{background:linear-gradient(270deg,#222421 var(--off),var(--ink,white) 0);border-color:#82877d}
+#grid .hit.current{--ink:var(--lime)}
+#grid .hit.sliding{outline:2px solid var(--lime);outline-offset:1px;z-index:1}
+#nudgeTip{position:fixed;z-index:10;transform:translate(-50%,-100%);padding:5px 8px;background:var(--lime);color:black;font-weight:bold;font-size:13px;white-space:nowrap;pointer-events:none}
 </style>
 <main>
 <header><h1><canvas id="logo" width="103" height="7" aria-label="Mouse Assistant"></canvas></h1>
@@ -541,10 +614,14 @@ body[data-mode=mutate] #mutActions{position:static;scroll-margin-bottom:115px}
 <button id="skip">FREE PLAY ↗</button></header>
 <section id="intro">
 <div class="poster">
-<div class="title"><small>MOUSE RECORDS / BEAT SCHOOL</small>
-<canvas id="headline" width="47" height="25" aria-label="Make a big fat beat"></canvas></div>
+<div class="title"><small>TONIGHT / THE SKIRTING BOARD</small>
+<canvas id="headline" width="376" height="232" aria-label="Make a big fat beat"></canvas></div>
 <div class="portrait"><canvas width="100" height="76" aria-label="Mouse Assistant"></canvas></div>
 </div>
+</section>
+<section id="tonight" hidden aria-label="Tonight’s gig">
+<div><small>TONIGHT’S GIG</small><small id="queue"></small></div>
+<canvas id="strip" width="320" height="46" role="img"></canvas>
 </section>
 <section id="studio" hidden>
 <nav hidden aria-label="Studio">
@@ -556,7 +633,7 @@ body[data-mode=mutate] #mutActions{position:static;scroll-margin-bottom:115px}
 <div id="grid" aria-label="Drum machine"></div>
 <div id="mutateBar" hidden><button id="mutate" aria-controls="machine" aria-expanded="false">✦ MUTATE</button><span>Try a different beat. Keep yours safe.</span></div>
 <section id="machine" hidden aria-label="Mutation machine">
-<div class="mutHead"><small>02 / MUTATION MACHINE</small><small id="mutLegend">◆ LOCKED</small></div>
+<div class="mutHead"><small>MUTATION MACHINE</small><small id="mutLegend">◆ LOCKED</small></div>
 <div id="pins" aria-label="Lock instruments"></div>
 <div id="flavours" aria-label="Mutation styles"></div>
 <div id="compareBeats"><button id="originalBeat">A · ORIGINAL</button><button id="variantBeat">B · MUTANT</button></div>
@@ -565,7 +642,7 @@ body[data-mode=mutate] #mutActions{position:static;scroll-margin-bottom:115px}
 <div id="mutationMessage" role="status"></div>
 </section>
 <section id="collection" hidden aria-label="Creature Collection">
-<div class="chapter"><span>03 / CREATURE COLLECTION</span><small id="seen"></small></div>
+<div class="chapter"><span>CREATURE COLLECTION</span><small id="seen"></small></div>
 <div id="habitat" aria-label="Audition creatures"></div>
 <div id="fieldCard"><small id="selectedPet"></small><span id="fieldNote" role="status">Tap a creature to hear it. Tap a band slot below to give it that rhythm.</span></div>
 <div class="chapter"><span>YOUR BAND</span><button id="originalBand">RESTORE BAND</button></div>
@@ -575,7 +652,7 @@ body[data-mode=mutate] #mutActions{position:static;scroll-margin-bottom:115px}
 <div class="petHelp">Tap a ? for a clue. Outfits follow the creature across songs.</div>
 </section>
 <div id="cast" hidden>
-<div class="chapter"><span>03 / MEET THE FREAKS</span><button id="rec" aria-pressed="false">● REC</button></div>
+<div class="chapter"><span>MEET THE FREAKS</span><button id="rec" aria-pressed="false">● REC</button></div>
 <div id="faces"></div>
 <canvas id="scope" width="420" height="30" aria-label="Live waveform"></canvas>
 <div class="chapter"><span id="lane"></span><span>TAP STEPS TO EDIT</span></div>
@@ -599,15 +676,17 @@ body[data-mode=mutate] #mutActions{position:static;scroll-margin-bottom:115px}
 <div id="mixer"><div id="crashSteps"><small>CRASH</small></div><div id="channelHead"><span>TRACK</span><span>SIGNAL</span><span>M</span><span>S</span><span>LEVEL</span><span>TONE</span></div><div id="channels"></div><small>M = MUTE · S = SOLO</small></div>
 </section>
 <div id="song" hidden>
-<div class="chapter">04 / MAKE A SONG <button id="preset">RESTORE MIX</button></div>
+<div class="chapter">MAKE A SONG <button id="preset">RESTORE MIX</button></div>
 <div id="bars"></div>
 <div id="moves"><button id="leftBar">← MOVE</button><span id="selected"></span><button id="rightBar">MOVE →</button></div>
 </div>
 <div id="show" hidden>
 <div class="chapter"><span id="scene"></span><button id="expand">FULL SCREEN</button></div>
-<canvas id="stage" width="320" height="126" aria-label="Live mouse duet and creature band"></canvas>
-<div id="progress"></div>
-<div id="livePads"><button id="fill">FILL</button><button id="shout">VOCAL</button><button class="acid" id="drop">DROP ↓</button></div>
+<canvas id="stage" width="320" height="190" tabindex="0" role="application" aria-label="Stage. Drag across to spotlight a creature, or use left and right arrows. Pull the curtain from the top, or hold the down arrow, then let go. Before the show, press up or Enter to raise it."></canvas>
+<div id="meter" role="meter" aria-label="Crowd energy" aria-valuemin="0" aria-valuemax="100"><i></i><b hidden></b></div>
+<div id="roomLine"><span id="crowdSay" role="status"></span><small id="mood"></small></div>
+<div id="gigEnd" hidden><small id="roomWas"></small><span id="bestBit"></span><span id="mishapWas" hidden></span><button id="nextGig" class="acid" hidden></button><button id="againGig" class="acid">PLAY AGAIN</button><button id="changeBeat">CHANGE THE SONG</button></div>
+<div id="livePads"><button id="fill">FILL</button><button id="shout">VOCAL</button><button id="drop">BAR 5 →</button><button id="lastSong">END GIG</button></div>
 </div>
 </section>
 <section id="effects" hidden aria-label="Drum effects">
@@ -623,8 +702,8 @@ body[data-mode=mutate] #mutActions{position:static;scroll-margin-bottom:115px}
 </aside>
 <section class="chat">
 <div><button id="repeat" aria-label="Replay mouse dialogue"><small id="speaker">MOUSE ASSISTANT</small> ▶</button><p id="speech" aria-live="polite"></p>
-<div id="answers"><button class="acid" id="yes">01 / BIG FAT BEAT</button><button id="dub">02 / DUBSTEP BANGER</button><button id="loud" hidden>VERY LOUD</button></div>
-<button id="next" class="acid" hidden>NEXT →</button>
+<div id="answers"><button class="acid" id="yes">GIG 1 / MAKE A BEAT</button><div id="gigs" role="group" aria-label="All gigs"></div><small id="gigsLeft"></small><button id="dub" hidden>DUBSTEP</button><button id="loud" hidden>VERY LOUD</button></div>
+<button id="next" class="acid" hidden>NEXT →</button><button id="keepSong" hidden>SAVE THIS SONG</button>
 </div>
 <button class="portrait" id="smallMouse" aria-label="Mouse help" hidden><canvas width="100" height="76" aria-hidden="true"></canvas></button>
 </section>
@@ -634,18 +713,34 @@ body[data-mode=mutate] #mutActions{position:static;scroll-margin-bottom:115px}
 <div id="homeOptions">
 <button id="resume" class="acid">▶ RESUME</button>
 <button id="again">RESTART LESSON</button>
-<button id="newBeat">01 / BIG FAT BEAT</button>
-<button id="newDub">02 / DUBSTEP BANGER</button>
+<button id="allGigs">ALL GIGS</button>
 <button id="newFree">FREE PLAY</button>
 </div>
 <div id="resetOptions" hidden>
-<p>Starting fresh clears your current edits. Saved slots stay safe.</p>
+<p>Starting fresh clears your current edits. Saved songs stay safe.</p>
 <button id="keep">KEEP EDITING</button>
 <button id="fresh" class="acid">START FRESH</button>
 </div>
 </dialog>
 <dialog id="interruption"><small>MOUSE.EXE / QUALITY CONTROL</small><canvas width="64" height="48"></canvas><p>My microwave makes a more threatening noise.</p><button class="acid" id="teeth">GIVE IT TEETH →</button></dialog>
-<div id="files"><select id="slot" aria-label="Song slot"><option value="1">SLOT 1</option><option value="2">SLOT 2</option><option value="3">SLOT 3</option><option value="4">SLOT 4</option></select><button id="saveSong" hidden>SAVE</button><button id="loadSong">LOAD</button><button id="wav" hidden>WAV ↓</button></div>
+<dialog id="saveMenu" aria-labelledby="saveTitle">
+<small>MOUSE ASSISTANT</small>
+<h2 id="saveTitle">Save song</h2>
+<form id="saveForm">
+<input id="songName" aria-label="Song name" maxlength="40" autocomplete="off">
+<button id="saveNow" class="acid">SAVE</button>
+<button id="saveNew" type="button" hidden>SAVE AS NEW</button>
+<button id="saveCancel" type="button">CANCEL</button>
+<output id="saveError" role="alert"></output>
+</form>
+</dialog>
+<dialog id="songMenu" aria-labelledby="songsTitle">
+<small>SAVED IN THIS BROWSER</small>
+<h2 id="songsTitle">My songs</h2>
+<div id="songList"></div>
+<button id="songsClose" autofocus>CLOSE</button>
+</dialog>
+<div id="files" hidden><button id="saveSong">SAVE</button><button id="mySongs">MY SONGS</button><button id="wav">WAV ↓</button></div>
 <output id="notice" aria-live="polite"></output>
 <footer><span id="status">01 / MEET MOUSE</span><button id="share" hidden>SHARE ↗</button></footer>
 <div id="error" role="alert"></div>
@@ -757,60 +852,383 @@ function drawPlayer(c,r,p,lit){
  }
 }
 </script>
+<script>// Mouse's mouth, modelled on the two mice in the videos and built from nothing: no recordings, no requests.
+// A throat makes pulses, a very small mouth shapes them into words, and an old sampler roughs them up.
+// speak(text) gives timed sounds. renderVoice() in voice.js makes them audible.
+const talker=(()=>{
+ // Twice the sample rate of the mouse in vids/dubstep.mov, because s, t and ch need the room.
+ // Lower LEVELS for more crunch.
+ const RATE=16900,LEVELS=96,TICK=Math.round(RATE/528)
+ // Above 1 talks faster than the mice in the videos.
+ const PACE=1.3
+ // Usual pitch in Hz, how small the head is (1 is a grown man), and how gravelly the voice is.
+ // Mouse is a small crook: tiny mouth, a bit of a growl.
+ const PITCH=255,HEAD=1.32,GRAVEL=.3
+ // How each word sounds. A 1 marks the stressed vowel. Words without one are said lightly.
+ const said={}
+ ;`a AH|about AHBAW1T|absolutely AE1BSAHLUWTLIY|accent AE1KSEHNT|across AHKRAO1S|actually AE1KCHAHLIY|add AE1D|again AHGEH1N|all AO1L|along AHLAO1NG|already AOLREH1DIY|am AEM|an AEN|and AEND|another AHNAH1DHER|any EH1NIY|anyone EH1NIYWAHN|appears AHPIH1RZ|are AAR|arrange AHREY1NJH|arrow AE1ROW|ask AE1SK|assistant AHSIH1STAHNT|astonishingly AHSTAA1NIHSHIHNGLIY|at AET|audible AO1DAHBAHL|audience AO1DIYAHNS|autograph AO1TAHGRAEF|awake AHWEY1K|away AHWEY1|awkward AO1KWERD
+ |back BAE1K|bad BAE1D|band BAE1ND|banger BAE1NGER|bar BAA1R|bark BAA1RK|bass BEY1S|bassline BEY1SLAYN|bat BAE1T|be BIY|beast BIY1ST|beat BIY1T|beautifully BYUW1TIHFLIY|because BIHKAH1Z|before BIHFAO1R|best BEH1ST|better BEH1TER|between BIHTWIY1N|big BIH1G|bird BER1D|bit BIH1T|black BLAE1K|blob BLAA1B|block BLAA1K|board BAO1RD|boom BUW1M|bored BAO1RD|borrow BAA1ROW|both BOW1TH|bouncing BAW1NSIHNG|break BREY1K|bring BRIH1NG|broken BROW1KAHN|brought BRAO1T|build BIH1LD|bus BAH1S|but BAHT|button BAH1TAHN|buzz BAH1Z|by BAY
+ |cable KEY1BAHL|came KEY1M|can KAEN|can't KAE1NT|cast KAE1ST|cat KAE1T|catch KAE1CH|caught KAO1T|change CHEY1NJH|chaos KEY1AAS|check CHEH1K|chill CHIH1L|choice CHOY1S|choose CHUW1Z|clapping KLAE1PIHNG|clean KLIY1N|clear KLIH1R|close KLOW1S|closed KLOW1ZD|coat KOW1T|collect KAHLEH1KT|come KAH1M|coming KAH1MIHNG|competent KAA1MPAHTAHNT|confidence KAA1NFIHDAHNS|correct KAHREH1KT|costume KAA1STUWM|cough KAO1F|could KUHD|count KAW1NT|crash KRAE1SH|creature KRIY1CHER|crowd KRAW1D|crown KRAW1N|crunch KRAH1NCH|cry KRAY1|curtain KER1TAHN|cut KAH1T|cymbal SIH1MBAHL
+ |dance DAE1NS|dark DAA1RK|dead DEH1D|desk DEH1SK|did DIH1D|didn't DIH1DAHNT|different DIH1FRAHNT|discard DIHSKAA1RD|disgusting DIHSGAH1STIHNG|do DUW|don't DOW1NT|done DAH1N|door DAO1R|down DAW1N|downstairs DAWNSTEH1RZ|doze DOW1Z|drag DRAE1G|draw DRAO1|drift DRIH1FT|drop DRAA1P|drum DRAH1M|drummer DRAH1MER|dubstep DAH1BSTEHP|dub DAH1B
+ |each IY1CH|early ER1LIY|earn ER1N|ear IH1R|eat IY1T|echo EH1KOW|edit EH1DIHT|ego IY1GOW|eight EY1T|else EH1LS|employable EHMPLOY1AHBAHL|empty EH1MPTIY|end EH1ND|enjoy EHNJHOY1|enter EH1NTER|entrance EH1NTRAHNS|escape EHSKEY1P|even IY1VAHN|every EH1VRIY|everyone EH1VRIYWAHN|everything EH1VRIYTHIHNG|everywhere EH1VRIYWEHR|excellent EH1KSAHLAHNT|expensive EHKSPEH1NSIHV|extra EH1KSTRAH|eye AY1|effect IHFEH1KT|empties EH1MPTIYZ
+ |face FEY1S|fail FEY1L|false FAO1LS|fan FAE1N|far FAA1R|fat FAE1T|favourite FEY1VRIHT|feel FIY1L|felt FEH1LT|few FYUW1|fill FIH1L|filling FIH1LIHNG|filthy FIH1LTHIY|filthier FIH1LTHIYER|first FER1ST|fit FIH1T|five FAY1V|fizz FIH1Z|floorboard FLAO1RBAORD|follow FAA1LOW|for FAOR|four FAO1R|found FAW1ND|freak FRIY1K|free FRIY1|fresh FREH1SH|frog FRAO1G|from FRAHM|full FUH1L|furious FYUH1RIYAHS|fuse FYUW1Z|fuzzy FAH1ZIY
+ |gap GAE1P|get GEH1T|ghost GOW1ST|gig GIH1G|give GIH1V|go GOW1|goes GOW1Z|gone GAO1N|good GUH1D|got GAA1T|grams GRAE1MZ|grievance GRIY1VAHNS|grit GRIH1T|group GRUW1P|growl GRAW1L|guest GEH1ST
+ |had HHAED|half HHAE1F|happen HHAE1PAHN|happy HHAE1PIY|harm HHAA1RM|harsh HHAA1RSH|has HHAEZ|hat HHAE1T|have HHAEV|haven't HHAE1VAHNT|he HHIY|head HHEH1D|hear HHIH1R|heard HHER1D|heavy HHEH1VIY|help HHEH1LP|here HHIH1R|hi HHAY1|high HHAY1|hint HHIH1NT|hip HHIH1P|hiss HHIH1S|hit HHIH1T|hold HHOW1LD|home HHOW1M|hop HHAA1P|house HHAW1S|how HHAW1|humming HHAH1MIHNG|hundred HHAH1NDRAHD
+ |i AY|i'd AYD|i'm AYM|i've AYV|i'll AYL|idea AYDIY1AH|if IHF|in IHN|into IHNTUW|is IHZ|it IHT|its IHTS|it's IHTS|joined JHOY1ND|just JHAH1ST|keep KIY1P|kept KEH1PT|key KIY1|kick KIH1K|kind KAY1ND|kitchen KIH1CHAHN|knew NUW1|know NOW1|land LAE1ND|last LAE1ST|late LEY1T|layer LEY1ER|lead LIY1D|lean LIY1N|leave LIY1V|left LEH1FT|less LEH1S|let LEH1T|let's LEH1TS|lets LEH1TS|level LEH1VAHL|lift LIH1FT|light LAY1T|like LAY1K|limit LIH1MIHT|line LAY1N|listen LIH1SAHN|lit LIH1T|little LIH1TAHL|live LAY1V|lobby LAA1BIY|lock LAA1K|long LAO1NG|look LUH1K|loop LUW1P|lose LUW1Z|losing LUW1ZIHNG|lost LAO1ST|lot LAA1T|loud LAW1D|love LAH1V|lovely LAH1VLIY|low LOW1|lower LOW1ER
+ |made MEY1D|make MEY1K|making MEY1KIHNG|main MEY1N|massive MAE1SIHV|may MEY1|me MIY|meet MIY1T|megaphone MEH1GAHFOWN|melody MEH1LAHDIY|melt MEH1LT|mess MEH1S|met MEH1T|microwave MAY1KROWWEYV|midge MIH1JH|mind MAY1ND|mine MAY1N|mine's MAY1NZ|mischief MIH1SCHIHF|miss MIH1S|mix MIH1KS|moment MOW1MAHNT|monster MAA1NSTER|more MAO1R|most MOW1ST|motion MOW1SHAHN|mouse MAW1S|move MUW1V|much MAH1CH|mud MAH1D|mutate MYUW1TEYT|mutant MYUW1TAHNT|mutation MYUWTEY1SHAHN|mute MYUW1T|my MAY|myself MAYSEH1LF
+ |name NEY1M|need NIY1D|neighbour NEY1BER|nerve NER1V|new NUW1|news NUW1Z|next NEH1KST|nice NAY1S|nick NIH1K|night NAY1T|no NOW1|nobody NOW1BAADIY|nod NAA1D|noise NOY1Z|not NAA1T|note NOW1T|nothing NAH1THIHNG|now NAW1|number NAH1MBER|of AHV|off AO1F|old OW1LD|on AAN|one WAH1N|only OW1NLIY|oof UH1F|open OW1PAHN|opinion AHPIH1NYAHN|or AOR|original ERIH1JHIHNAHL|other AH1DHER|our AWR|out AW1T|over OW1VER
+ |paperwork PEY1PERWERK|part PAA1RT|pass PAE1S|pattern PAE1TERN|pay PEY1|percent PERSEH1NT|pick PIH1K|plan PLAE1N|play PLEY1|polite PAHLAY1T|practically PRAE1KTIHKLIY|practise PRAE1KTIHS|prefer PRIHFER1|press PREH1S|probably PRAA1BAHBLIY|proper PRAA1PER|pull PUH1L|punch PAH1NCH|push PUH1SH|put PUH1T|quick KWIH1K|quiet KWAY1AHT|quit KWIH1T|rabbit RAE1BIHT|rattle RAE1TAHL|ready REH1DIY|refuse RIHFYUW1Z|rent REH1NT|repeat RIHPIY1T|respectable RIHSPEH1KTAHBAHL|rest REH1ST|review RIHVYUW1|rhythm RIH1DHAHM|right RAY1T|rise RAY1Z|roll ROW1L|room RUW1M|round RAW1ND|row ROW1|rude RUW1D|rudiments RUW1DIHMAHNTS
+ |safe SEY1F|said SEH1D|same SEY1M|saturate SAE1CHEREYT|compress KAHMPREH1S|save SEY1V|second SEH1KAHND|see SIY1|send SEH1ND|shakes SHEY1KS|shame SHEY1M|shape SHEY1P|share SHEH1R|sharp SHAA1RP|shine SHAY1N|should SHUHD|shout SHAW1T|show SHOW1|silence SAY1LAHNS|six SIH1KS|skirting SKER1TIHNG|sleep SLIY1P|slot SLAA1T|slow SLOW1|slug SLAH1G|small SMAO1L|smell SMEH1L|snare SNEH1R|so SOW1|soft SAO1FT|solo SOW1LOW|soloist SOW1LOWIHST|some SAHM|somebody SAH1MBAHDIY|someone SAH1MWAHN|something SAH1MTHIHNG|somewhere SAH1MWEHR|song SAO1NG|soon SUW1N|sound SAW1ND|space SPEY1S|spice SPAY1S|spotlight SPAA1TLAYT|square SKWEH1R|stage STEY1JH|star STAA1R|start STAA1RT|steady STEH1DIY|step STEH1P|stink STIH1NGK|stinky STIH1NGKIY|stop STAA1P|straight STREY1T|strong STRAO1NG|stutter STAH1TER|suggest SAHJHEH1ST|surprise SERPRAY1Z|swap SWAA1P|switch SWIH1CH|synth SIH1NTH
+ |take TEY1K|tap TAE1P|teeth TIY1TH|tell TEH1L|tension TEH1NSHAHN|than DHAEN|thank THAE1NGK|that DHAE1T|that's DHAE1TS|that'll DHAE1TAHL|the DHAH|their DHEHR|them DHEHM|themselves DHEHMSEH1LVZ|then DHEH1N|there DHEHR|they DHEY|they're DHEHR|they've DHEYV|thin THIH1N|think THIH1NGK|this DHIHS|thought THAO1T|threatening THREH1TAHNIHNG|three THRIY1|through THRUW|throw THROW1|tick TIH1K|time TAY1M|tiny TAY1NIY|tip TIH1P|to TUW|tone TOW1N|tonight TAHNAY1T|too TUW1|top TAA1P|touch TAH1CH|tour TUH1R|trick TRIH1K|trouble TRAH1BAHL|true TRUW1|try TRAY1|trying TRAY1IHNG|tune TUW1N|turn TER1N|twice TWAY1S|twin TWIH1N|two TUW1
+ |under AH1NDER|undo AHNDUW1|until AHNTIH1L|up AH1P|unlock AHNLAA1K|unreasonable AHNRIY1ZAHNAHBAHL|us AHS|very VEH1RIY|vocal VOW1KAHL|voice VOY1S|wait WEY1T|want WAA1NT|warranty WAO1RAHNTIY|was WAHZ|water WAO1TER|way WEY1|we WIY|we'd WIYD|we're WIYR|we've WIYV|we'll WIYL|weird WIH1RD|what WAH1T|when WEHN|where WEH1R|while WAY1L|who HHUW1|whoop WUW1P|will WIHL|with WIHTH|wobble WAA1BAHL|woke WOW1K|won't WOW1NT|word WER1D|work WER1K|worse WER1S|worst WER1ST|would WUHD|write RAY1T|yet YEH1T|you YUW|you'd YUWD|you'll YUWL|you're YUHR|you've YUWV|your YUHR|yours YUH1RZ
+ |zero ZIH1ROW|seven SEH1VAHN|nine NAY1N|ten TEH1N|eleven IHLEH1VAHN|twelve TWEH1LV|thirteen THERTIY1N|fourteen FAORTIY1N|fifteen FIHFTIY1N|sixteen SIHKSTIY1N|seventeen SEHVAHNTIY1N|eighteen EYTIY1N|nineteen NAYNTIY1N|twenty TWEH1NTIY|thirty THER1TIY|forty FAO1RTIY|fifty FIH1FTIY|sixty SIH1KSTIY|seventy SEH1VAHNTIY|eighty EY1TIY|ninety NAY1NTIY
+ |acid AE1SIHD|alarm AHLAA1RM|apply AHPLAY1|assign AHSAY1N|audio AO1DIYOW|basics BEY1SIHKS|bin BIH1N|blink BLIH1NGK|blur BLER1|bone BOW1N|boo BUW1|book BUH1K|boot BUW1T|box BAA1KS|breather BRIY1DHER|browser BRAW1ZER|busy BIH1ZIY|carry KAE1RIY|carpet KAA1RPIHT|chop CHAA1P|collection KAHLEH1KSHAHN|comeback KAH1MBAEK|copy KAA1PIY|crab KRAE1B|current KAH1RAHNT|dare DEH1R|demand DIHMAE1ND|deny DIHNAY1|die DAY1|dialogue DAY1AHLAOG|dim DIH1M|direction DERREH1KSHAHN|drat DRAE1T|eaten IY1TAHN|entire EHNTAY1ER|equip IHKWIH1P|essential IHSEH1NSHAHL|exit EH1KSIHT|expand IHKSPAE1ND|export EH1KSPAORT|facial FEY1SHAHL|fee FIY1|field FIY1LD|fire FAY1ER|firefly FAY1ERFLAY|focus FOW1KAHS|frequency FRIY1KWAHNSIY|guide GAY1D|houseplant HHAW1SPLAENT|indoor IH1NDAOR|introduce IHNTRAHDUW1S|invite IHNVAY1T|judge JHAH1JH|kill KIH1L|language LAE1NGGWIHJH|lighten LAY1TAHN|link LIH1NGK|mutates MYUW1TEYTS|moss MAO1S|nearest NIH1RIHST|notice NOW1TIHS|offbeat AO1FBIYT|paw PAO1|pip PIH1P|plain PLEY1N|playback PLEY1BAEK|pond PAA1ND|portrait PAO1RTRIHT|puzzle PAH1ZAHL|range REY1NJH|reaction RIYAE1KSHAHN|record RIHKAO1RD|reduce RIHDUW1S|reset RIYSEH1T|restart RIYSTAA1RT|restore RIHSTAO1R|retry RIYTRAY1|riff RIH1F|rough RAH1F|saturation SAECHEREY1SHAHN|scatter SKAE1TER|screen SKRIY1N|seek SIY1K|seen SIY1N|select SIHLEH1KT|sense SEH1NS|session SEH1SHAHN|setting SEH1TIHNG|shade SHEY1D|shall SHAEL|shoo SHUW1|sideways SAY1DWEYZ|slash SLAE1SH|slept SLEH1PT|smoke SMOW1K|snap SNAE1P|spark SPAA1RK|squash SKWAA1SH|string STRIH1NG|stripe STRAY1P|support SAHPAO1RT|table TEY1BAHL|tail TEY1L|target TAA1RGIHT|third THER1D|thump THAH1MP|toggle TAA1GAHL|triangle TRAY1AENGGAHL|tunnel TAH1NAHL|upstairs AHPSTEH1RZ|use YUW1Z|void VOY1D|volume VAA1LYUWM|wear WEH1R|white WAY1T|wide WAY1D|win WIH1N|won WAH1N
+ |fx EHFEH1KS|bpm BIYPIYEH1M|sofa SOW1FAH|cheese CHIY1Z|microphone MAY1KRAHFOWN|studio STUW1DIYOW|bugger BAH1GER|bloody BLAH1DIY|brilliant BRIH1LYAHNT|filth FIH1LTH|wire WAY1ER|minute MIH1NIHT|hour AW1ER|people PIY1PAHL|money MAH1NIY|busker BAH1SKER`
+ .split('|').forEach(x=>{const [w,p]=x.trim().split(' ');said[w]=p})
+ const units='zero one two three four five six seven eight nine ten eleven twelve thirteen fourteen fifteen sixteen seventeen eighteen nineteen'.split(' ')
+ const tens='twenty thirty forty fifty sixty seventy eighty ninety'.split(' ')
+ function numberWords(n){
+  if(n<20)return [units[n]]
+  if(n<100)return [tens[Math.floor(n/10)-2],...(n%10?[units[n%10]]:[])]
+  if(n<1000)return [units[Math.floor(n/100)],'hundred',...(n%100?numberWords(n%100):[])]
+  return [...String(n)].map(d=>units[d])
+ }
+ const TOKEN=/AA|AE|AH|AO|AW|AY|CH|DH|EH|ER|EY|HH|IH|IY|JH|NG|OW|OY|SH|TH|UH|UW|ZH|[BDFGKLMNPRSTVWYZ]/
+ const parse=s=>(s.match(new RegExp('(?:'+TOKEN.source+')1?','g'))||[]).map(x=>({p:x.replace('1',''),stress:x.endsWith('1')}))
+ // Spelling rules for words that are not in the list. First match wins. Good enough for a mouse.
+ const rules=[['tion','SHAHN'],['sion','ZHAHN'],['ight','AYT'],['ough','AO'],['augh','AO'],['eigh','EY'],['igh','AY'],['tch','CH'],['dge','JH'],['ing','IHNG'],
+  ['sch','SK'],['ch','CH'],['sh','SH'],['th','TH'],['ph','F'],['wh','W'],['ck','K'],['ng','NG'],['qu','KW'],['kn','N'],['wr','R'],['gh','G'],
+  ['oor','AOR'],['ear','IHR'],['eer','IHR'],['air','EHR'],['our','AOR'],['ar','AAR'],['er','ER'],['ir','ER'],['ur','ER'],['or','AOR'],
+  ['ee','IY'],['ea','IY'],['oo','UW'],['ou','AW'],['ow','OW'],['oa','OW'],['oi','OY'],['oy','OY'],['ai','EY'],['ay','EY'],['au','AO'],['aw','AO'],['ie','IY'],['ei','IY'],['ey','IY'],['ue','UW'],['ew','UW'],['ui','UW'],
+  ['x','KS'],['j','JH'],['q','K'],['b','B'],['d','D'],['f','F'],['g','G'],['h','HH'],['k','K'],['l','L'],['m','M'],['n','N'],['p','P'],['r','R'],['s','S'],['t','T'],['v','V'],['w','W'],['z','Z'],
+  ['a','AE'],['e','EH'],['i','IH'],['o','AA'],['u','AH']]
+ const longVowel={a:'EY',e:'IY',i:'AY',o:'OW',u:'UW'}
+ function sound(word){
+  let out='',i=0
+  while(i<word.length){
+   const rest=word.slice(i),ch=word[i]
+   // Final e is silent and lengthens the vowel before it.
+   const magic=rest.match(/^([aeiou])([^aeiouwxy])e(s|d)?$/)
+   if(magic){out+=longVowel[ch];i++;continue}
+   if(ch==='e'&&/^e$/.test(rest)&&/[^aeiou]$/.test(word.slice(0,i))&&/[aeiouy]/.test(word.slice(0,i))){i++;continue}
+   if(ch==='y'){out+=i===0?'Y':i===word.length-1?(/[aeiou]/.test(word.slice(0,i))?'IY':'AY'):'IH';i++;continue}
+   if(ch==='c'&&!/^c[hk]/.test(rest)){out+=/^c[eiy]/.test(rest)?'S':'K';i+=rest[1]==='c'?2:1;continue}
+   const rule=rules.find(([from])=>rest.startsWith(from))
+   if(!rule){i++;continue}
+   out+=rule[1]
+   i+=rule[0].length
+   // Doubled letters sound once.
+   if(rule[0].length===1&&/[^aeiou]/.test(ch))while(word[i]===ch)i++
+  }
+  return out
+ }
+ const VOWEL=/^(AA|AE|AH|AO|AW|AY|EH|ER|EY|IH|IY|OW|OY|UH|UW)$/
+ const hush=/(P|T|K|F|TH)1?$/,hiss=/(S|Z|SH|CH|JH)1?$/
+ // A listed word, or a listed word with an ending on it.
+ function listed(word){
+  if(Object.hasOwn(said,word))return said[word]
+  const stem=(cut,add)=>{
+   const base=word.slice(0,-cut)
+   for(const w of [base,base+'e',/(.)\1$/.test(base)?base.slice(0,-1):'',base.endsWith('i')?base.slice(0,-1)+'y':''])
+    if(w&&Object.hasOwn(said,w))return said[w]+add(said[w])
+  }
+  const s=p=>hiss.test(p)?'IHZ':hush.test(p)?'S':'Z'
+  if(word.endsWith("'s"))return stem(2,s)
+  if(word.endsWith('es'))return stem(1,s)??stem(2,s)
+  if(word.endsWith('s'))return stem(1,s)
+  if(word.endsWith('ing'))return stem(3,()=>'IHNG')
+  if(word.endsWith('ed'))return stem(2,p=>/[TD]1?$/.test(p)?'IHD':hush.test(p)||/(S|SH|CH)1?$/.test(p)?'T':'D')
+  if(word.endsWith('est'))return stem(3,()=>'IHST')
+  if(word.endsWith('er'))return stem(2,()=>'ER')
+  if(word.endsWith('ly'))return stem(2,()=>'LIY')
+ }
+ function pronounce(raw){
+  const word=raw.toLowerCase().replaceAll('’',"'").replace(/^'+|'+$/g,'')
+  if(/^\d+$/.test(word))return numberWords(Number(word)).flatMap(w=>parse(said[w]))
+  const known=listed(word)
+  const plain=word.replace(/[^a-z]/g,'')
+  // Say a common ending the usual way even when the word itself is a guess.
+  const cut=known===undefined&&plain.match(/^(.*[aeiouy].*?)(ed|es|s)$/),stem=cut&&!/(s|u|ss)$/.test(cut[1])?sound(cut[2]==='s'?cut[1]:cut[1]+'e'):''
+  const tail=!stem?'':cut[2]==='ed'?(/[TD]$/.test(stem)?'IHD':hush.test(stem)||/(S|SH|CH)$/.test(stem)?'T':'D'):hiss.test(stem)?'IHZ':hush.test(stem)?'S':'Z'
+  const phones=parse(known??(stem?stem+tail:sound(plain)))
+  // A guess has no stress mark. Lean on the first vowel.
+  if(known===undefined){const v=phones.find(x=>VOWEL.test(x.p));if(v)v.stress=true}
+  return phones
+ }
+
+ // Mouth shape of each voiced sound as three resonances in Hz, its length in ms, and loudness. Two shapes make a glide.
+ const V=(f,ms,to,loud=1,wide=1)=>({f,ms,to,loud,wide})
+ const tones={
+  IY:V([280,2250,2950],120),IH:V([400,1950,2550],85),EH:V([550,1800,2480],100),AE:V([690,1700,2420],135),
+  AA:V([740,1130,2440],140),AO:V([590,880,2420],135),AH:V([610,1230,2400],82),UH:V([440,1050,2250],88),
+  UW:V([320,950,2240],120),ER:V([480,1330,1700],125),
+  AY:V([740,1150,2440],195,[350,2050,2600]),AW:V([740,1250,2440],205,[400,850,2300]),EY:V([520,1850,2480],165,[300,2200,2850]),
+  OW:V([560,950,2400],165,[350,820,2250]),OY:V([560,860,2400],205,[350,1950,2550]),
+  M:V([260,1000,2200],70,null,.65,3),N:V([260,1500,2400],62,null,.65,3),NG:V([260,1950,2500],78,null,.5,3),
+  L:V([360,1000,2600],58,null,.7,1.4),R:V([330,1250,1550],62,null,.75,1.2),W:V([300,680,2200],62,null,.65,1.3),Y:V([280,2200,2950],52,null,.65,1.2),
+  V:V([260,1100,2150],58,null,.4,2),DH:V([280,1250,2400],45,null,.42,2),Z:V([270,1650,2500],80,null,.32,2),ZH:V([280,1800,2400],80,null,.32,2),JH:V([270,1800,2400],48,null,.3,2)
+ }
+ // Breath past the teeth: loudness, where it hisses in Hz, how broad, length in ms.
+ const breath={S:[.17,6300,2600,110],SH:[.2,3300,1500,110],F:[.07,5200,5000,95],TH:[.06,5600,5000,85],CH:[.24,3400,1700,95],Z:[.1,6300,2600],ZH:[.12,3300,1500],JH:[.16,3400,1700],V:[.03,5200,5000],DH:[.03,5600,5000]}
+ // Stops: ms of gap, ms of pop, loudness, where it pops, how broad, the puff of breath after it,
+ // and the mouth shape it opens from. That opening is most of what tells b, d and g apart.
+ const stops={
+  P:[55,12,.12,900,1500,.2,[250,750,2200]],T:[50,20,.26,5000,3000,.18,[250,1800,2700]],K:[55,24,.24,0,900,.2,[350,0,2250]],
+  B:[45,7,.12,700,1200,0,[220,750,2200]],D:[38,10,.18,4600,3000,0,[220,1800,2700]],G:[45,16,.18,0,900,0,[220,0,2250]]
+ }
+ const PAUSE={',':150,';':150,':':150,'…':300,'.':250,'!':230,'?':260,'\n':60}
+ // How each mood talks. lift moves the voice, in semitones. range stretches its ups and downs. sink is the drop across
+ // a sentence. pace is speed, loud is volume, shake is wobble in semitones, air is breathiness from 0 to 1,
+ // grit is how hard the voice breaks up.
+ const moods={
+  plain:{lift:0,range:.95,sink:4,pace:1,loud:.92,shake:.1,air:.15,grit:.1},
+  bright:{lift:2,range:1.2,sink:4,pace:1.03,loud:1,shake:.2,air:.12,grit:.25},
+  thrilled:{lift:5,range:1.35,sink:2,pace:1,loud:1.15,shake:.5,air:.2,grit:1},
+  gloomy:{lift:-2.5,range:.75,sink:5,pace:.88,loud:.85,shake:.15,air:.25,grit:.3},
+  smug:{lift:-1.5,range:1.2,sink:3,pace:.88,loud:.95,shake:.1,air:.2,grit:.3},
+  hushed:{lift:-1,range:.8,sink:3,pace:.92,loud:.7,shake:.1,air:.8,grit:.1},
+  alarmed:{lift:4.5,range:1.2,sink:0,pace:1.1,loud:1.05,shake:.7,air:.2,grit:.6},
+  curious:{lift:.5,range:1.1,sink:4,pace:.96,loud:.95,shake:.1,air:.2,grit:.15}
+ }
+ // The first match sets the mood of a sentence. Add a word here to change how Mouse feels about it.
+ const feelings=[
+  ['hushed',/tell nobody|shame if|look down|somewhere rude|mischief|for trouble|leaning in|i may cry|quiet/],
+  ['gloomy',/bad news|haven't got|got no|has quit|nobody turned|harsh|worse|so close|coughed|awkward|they wanted three|lose your nerve|empty room|missed|polite clapping/],
+  ['alarmed',/furious|neighbours|light fitting|fillings|smoking|warranty|eaten|tunnelling|grievance|break it|losing it|lot of hats/],
+  ['thrilled',/loved it|we did it|!$/],
+  ['smug',/practically|probably|mine's|paperwork|expensive|i rent|correct|actually|favourite|good timing|massive ego|competent|unreasonable|respectable|i said|downstairs|dancing|that'll do/],
+  ['bright',/good news|lovely|nice|excellent|beautifully|there it is|look at you|you made|you landed|full house|booked|proper|new song|bigger|filthier|in time|along|felt that|happy|three drops/],
+  ['curious',/\?$/]
+ ]
+ function moodOf(sentence){
+  const text=sentence.toLowerCase().replaceAll('’',"'").trim()
+  if(text.endsWith('…'))return 'hushed'
+  return feelings.find(([,test])=>test.test(text))?.[0]??'plain'
+ }
+ // Words worth leaning on wherever they turn up.
+ const juicy=/^(absolutely|beautifully|disgusting|massive|tiny|entire|every|all|nobody|worse|better|worst|best|last|much|filthier|filthy|rude|furious|stink|stinky|boom|oof|lovely|huge|no|three|loved|trouble|practically|actually)$/
+
+ // Turns a line into timed sounds. letters says when each character shows, poses when the mouth opens.
+ function speak(message){
+  const letters=[],poses=[],sounds=[]
+  let time=0,phrase=[],lastPhone='',mood=moods.plain
+  const add=(phone,ms,extra)=>{const s={...extra,phone,mood,start:time,end:time+=ms/1000/PACE/mood.pace};sounds.push(s);phrase.push(s);return s}
+  function finish(mark){
+   const last=phrase.findLastIndex(s=>s.vowel)
+   if(last>=0){
+    const from=phrase[0].start,to=phrase.at(-1).end,tail=phrase[last].start
+    // Each sound knows its place in the phrase, for the drift, and in the last beat, for the way it ends.
+    phrase.forEach((s,i)=>{s.from=from;s.to=to;if(i>=last){s.mark=mark;s.tail=tail}})
+   }
+   phrase=[]
+  }
+  const parts=[...message.matchAll(/[\p{L}\p{N}]+(?:[’'][\p{L}\p{N}]+)*|[^\p{L}\p{N}]/gsu)]
+  const wordy=t=>/[\p{L}\p{N}]/u.test(t),ender=t=>/[.!?…\n]/.test(t)
+  // Work out the mood of every sentence, and the word it lands on.
+  const feel=[],focus=new Set()
+  for(let k=0;k<parts.length;){
+   let end=k
+   while(end<parts.length&&!ender(parts[end][0]))end++
+   while(end<parts.length&&!wordy(parts[end][0]))end++
+   const part=parts.slice(k,end),name=moodOf(part.map(m=>m[0]).join(''))
+   for(let i=k;i<end;i++)feel[i]=name
+   const land=part.findLastIndex(m=>wordy(m[0])&&pronounce(m[0]).some(x=>x.stress))
+   if(land>=0)focus.add(k+land)
+   k=end
+  }
+  parts.forEach((match,k)=>{
+   const text=match[0],from=time
+   mood=moods[feel[k]]
+   if(!/[\p{L}\p{N}]/u.test(text)){
+    const wait=PAUSE[text]??0
+    if(wait){
+     finish(text)
+     lastPhone=''
+     // One wait for a run of marks, such as "?!" or a full stop and a new line.
+     if(!PAUSE[parts[k-1]?.[0]]){
+      // A beat of silence before a punchline.
+      const next=feel[parts.findIndex((m,i)=>i>k&&wordy(m[0]))]
+      time+=(wait+(next!==feel[k]&&['smug','hushed','gloomy'].includes(next)&&ender(text)?130:0))/1000/PACE
+     }
+    }
+    letters.push({time:from,index:match.index+text.length})
+    return
+   }
+   const phones=pronounce(text),ending=k===parts.length-1||!!PAUSE[parts[k+1][0]]
+   // Neighbouring words share a sound: "am mouse" has one m.
+   if(phones.length>1&&phones[0].p===lastPhone&&!VOWEL.test(lastPhone))phones.shift()
+   lastPhone=phones.at(-1)?.p
+   // How hard to lean on this word: hardest where the sentence lands, a little by chance elsewhere.
+   const shout=text.length>2&&text===text.toUpperCase()&&/[A-Z]/.test(text)
+   const chance=[...text].reduce((h,c)=>(h*31+c.codePointAt(0))%97,k)/97
+   const lean=(focus.has(k)?1.35:.55+.5*chance)+(juicy.test(text.toLowerCase())?.35:0)+(shout?.4:0)
+   const heavy=phones.some(x=>x.stress),began=sounds.length
+   const lastVowel=phones.findLastIndex(x=>VOWEL.test(x.p))
+   phones.forEach(({p,stress},i)=>{
+    const next=phones[i+1]?.p
+    if(stops[p]){
+     const [gap,pop,level,spot,width,puff,from]=stops[p],voiced='BDG'.includes(p)
+     // k and g pop wherever the tongue already is for the vowel beside them.
+     const near=(phones.slice(i+1).find(x=>tones[x.p])??phones.slice(0,i).findLast(x=>tones[x.p]))?.p,back=Math.min(2350,Math.max(1150,(tones[near]?.f[1]??1500)*1.12))
+     const curl=next==='R'&&'TD'.includes(p),at=curl?3200:spot||back*HEAD,shut=[from[0],from[1]||back,from[2]]
+     add(p,gap,{gap:true,hum:voiced?.14:0,shut})
+     // A stop runs into a following stop without a pop.
+     if(!stops[next])add(p,pop,{noise:level,at,width,pop:true,breathOnly:true,shut})
+     // A puff before the vowel, stronger when the word is leaned on.
+     if(puff&&VOWEL.test(next)&&phones[i-1]?.p!=='S')add(p,phones[i+1].stress?48:27,{puff,breathOnly:true})
+     return
+    }
+    if(p==='CH'||p==='JH')add(p,35,{gap:true,hum:p==='JH'?.12:0})
+    const tone=tones[p],air=breath[p]
+    if(p==='HH'){add(p,58,{puff:.34,breathOnly:true});return}
+    if(!tone){add(p,air[3],{noise:air[0],at:air[1],width:air[2],breathOnly:true});return}
+    const vowel=VOWEL.test(p),longer=(vowel?(stress?.95+.32*lean+(focus.has(k)?.25:0):.8):.95)*(ending&&i>=lastVowel?1.3:1)
+    const s=add(p,tone.ms*longer,{tone,vowel,stress,noise:air?.[0]??0,at:air?.[1],width:air?.[2]})
+    if(vowel)poses.push({start:s.start,end:s.end+.03,width:stress?Math.min(3.4,2.2+lean*.7*mood.loud):1.7})
+   })
+   // Pitch is drawn over whole words, so each sound knows its word. Some words climb where most arch.
+   for(const s of sounds.slice(began))Object.assign(s,{wordFrom:from,wordTo:time,lean:heavy?lean:0,lands:focus.has(k),climbs:!focus.has(k)&&heavy&&chance>.62,edge:ending})
+   ;[...text].reduce((index,ch,i,all)=>{
+    index+=ch.length
+    letters.push({time:from+(time-from)*i/all.length,index})
+    return index
+   },match.index)
+  })
+  finish('.')
+  // Up to no good: a low chuckle after some smug or whispered lines.
+  const code=[...message].reduce((h,c)=>(h*31+c.codePointAt(0))%97,7)
+  if(mood===moods.smug||mood===moods.hushed&&code%2){
+   time+=.12
+   for(let n=1;n<4;n++){
+    const from=time,at=sounds.length
+    add('HH',45,{puff:.3,breathOnly:true})
+    const s=add('EH',75+n*10,{tone:tones.EH,vowel:true})
+    add('HH',35,{puff:.12,breathOnly:true})
+    poses.push({start:s.start,end:s.end+.03,width:2.6})
+    for(const x of sounds.slice(at))Object.assign(x,{laugh:n,wordFrom:from,wordTo:time,lean:1})
+   }
+  }
+  return {letters,poses,sounds,duration:time+.03}
+ }
+
+ const mix=(a,b,t)=>a+(b-a)*t
+ // How far a moment sits from Mouse's usual pitch, in semitones.
+ function melody(s,now){
+  const m=s.mood,w=Math.max(0,Math.min(1,(now-s.wordFrom)/(s.wordTo-s.wordFrom)))
+  if(s.laugh)return 1-2.2*s.laugh-3*w
+  let up=m.lift
+  if(s.to>s.from)up+=m.sink*(.55-(now-s.from)/(s.to-s.from))
+  // Each word is a hill, or a climb. Small words lie between them.
+  if(s.mark==='?')up-=2
+  else if(!s.lean)up-=2.5*m.range
+  else if(s.climbs)up+=(-4+10*w)*m.range*Math.min(1.2,s.lean)
+  else up+=(9.5*Math.sin(Math.PI*w**.8)-4)*m.range*s.lean
+  if(s.mark){
+   const v=Math.max(0,Math.min(1,(now-s.tail)/Math.max(.05,s.to-s.tail)))
+   // A question dives, then climbs slowly. A statement falls away. A sly one curls up at the very end.
+   if(s.mark==='?')up+=(-7*Math.sin(Math.PI*Math.min(1,v*1.1+.15))+7*v*v)*m.range
+   else if(s.mark===',')up+=2*v
+   else if(s.mark==='!')up+=v<.35?2:2-9*(v-.35)
+   else if(m===moods.smug||m===moods.plain||m===moods.hushed)up+=v<.6?-9*v:-5.4+10*(v-.6)
+   else up-=7*v*Math.max(.8,m.range)
+  }
+  if(s.vowel)up+=m.shake*Math.sin(2*Math.PI*(m===moods.alarmed?8:5.3)*now)
+  return up>8?8+(up-8)*.35:up<-10?-10+(up+10)*.3:up
+ }
+ // One mono line at RATE samples a second.
+ function render({sounds,duration}){
+  const out=new Float32Array(Math.ceil(duration*RATE)),turn=2*Math.PI/RATE
+  let seed=7
+  const noise=()=>{seed=(Math.imul(seed,1664525)+1013904223)>>>0;return seed/2147483648-1}
+  // Noise with its rumble taken out, so an s stays thin and sharp.
+  let before=0
+  const rasp=()=>{const n=noise(),x=n-.95*before;before=n;return x}
+  // One resonance: rings at f, spread over b.
+  const ring=()=>({a:1,b:0,c:0,y1:0,y2:0,set(f,b){this.c=-Math.exp(-b*turn);this.b=2*Math.exp(-b*turn/2)*Math.cos(f*turn);this.a=1-this.b-this.c},
+   // Same, but every hiss comes out equally strong wherever it sits.
+   even(f,b){this.set(f,b);const c=this.c;this.a=Math.sqrt(3*(1+c)*((1-c)**2-this.b**2)/(1-c))/Math.sqrt(1.9-1.9*Math.cos(f*turn))},
+   run(x){const y=this.a*x+this.b*this.y1+this.c*this.y2;this.y2=this.y1;this.y1=y;return y}})
+  const mouth=[ring(),ring(),ring(),ring(),ring()],teeth=ring()
+  let phase=1,step=PITCH/RATE,semis=null,f=[500,1500,2500],wide=1,voice=0,puff=0,hiss=0,dull=0,wobble=0,rough=1,odd=false,j=0,last=0
+  for(let i=0;i<out.length;i++){
+   const now=i/RATE
+   while(j<sounds.length&&sounds[j].end<=now)j++
+   const s=sounds[j]?.start<=now?sounds[j]:null,m=s?.mood??moods.plain
+   if(i%TICK===0){
+    let voiceTo=0,puffTo=0,hissTo=0
+    if(s){
+     const t=(now-s.start)/(s.end-s.start)
+     // Breath takes the shape of the sound that follows it, so the mouth is already moving.
+     const shape=s.tone??sounds.slice(j,j+4).find(x=>x.tone)?.tone
+     const goal=s.shut?s.shut:!shape?f:s.tone&&shape.to?shape.f.map((v,k)=>mix(v,shape.to[k],Math.min(1,Math.max(0,(t-.2)/.65)))):shape.f
+     f=f.map((v,k)=>mix(v,goal[k],s.tone?.13:.3))
+     wide=mix(wide,shape?.wide??1,.2)
+     // Vowels swell and die. Words dip where they meet, and the last one fades.
+     const w=(now-s.wordFrom)/(s.wordTo-s.wordFrom)
+     const swell=s.vowel?.94+.12*Math.sin(Math.PI*Math.min(1,t*1.15))**.7:1
+     const meet=Math.min(1,.5+(1-w)*5)*(s.edge&&s.mark!=='?'?1-.5*w*w:1)
+     const size=m.loud*(s.lean?.82+.16*Math.min(1.7,s.lean):.7)*swell*meet
+     if(s.tone)voiceTo=s.tone.loud*size
+     else if(s.hum)voiceTo=s.hum
+     if(s.noise)hissTo=s.noise*(.5+.5*m.loud)*(s.pop?1:Math.min(1,t*5+.2,(1-t)*4+.2))
+     if(s.puff)puffTo=s.puff*(.5+.5*m.loud)
+     if(s.at)teeth.even(s.at,s.width)
+     if(s.tone||s.hum){
+      const goalUp=melody(s,now)
+      semis=semis===null?goalUp:mix(semis,goalUp,.09)
+     }
+    }else if(now-last>.08)semis=null
+    if(s)last=now
+    voice=mix(voice,voiceTo,voiceTo>voice?.2:.26)
+    puff=mix(puff,puffTo,.3)
+    hiss=s?.pop?hissTo:mix(hiss,hissTo,.35)
+    // Soft voices blur the higher rings.
+    const blur=wide*(1+.8*m.air)
+    mouth[0].set(Math.max(210,f[0]*HEAD),105*blur)
+    mouth[1].set(f[1]*HEAD,147*blur)
+    mouth[2].set(Math.min(RATE*.475,f[2]*HEAD),238*blur)
+    mouth[3].set(3500*HEAD,300)
+    mouth[4].set(Math.min(RATE*.47,4500*HEAD),400)
+   }
+   phase+=step
+   if(phase>=1){
+    phase-=1
+    wobble=mix(wobble,noise(),.3)
+    step=PITCH*2**(((semis??0)+.35*wobble)/12)/RATE
+    // Pulses are never equally strong. Shouting makes them lurch.
+    // Every other pulse is weaker, which is the gravel.
+    odd=!odd
+    rough=(odd?1:1-Math.min(.7,GRAVEL+.3*m.grit))*(1+(.05+.28*m.grit)*noise())
+   }
+   // The throat opens slowly, snaps shut, then rests. That snap is what rings the mouth.
+   const open=.58+.2*m.air,q=phase/open
+   const flow=q<1?(2*q-3*q*q)*1.5*rough:0
+   dull=mix(dull,flow,1-Math.exp(-1800*(1-.4*m.air)*turn))
+   const breathy=noise()*(q<1?1:.35)*(.6+.5*m.air)
+   let x=voice*(dull*(1-.45*m.air)+breathy)+puff*noise()
+   for(const r of mouth)x=r.run(x)
+   x=x*1.05+2.1*hiss*teeth.run(rasp())
+   // Overdrive for shouting, a gentle ceiling otherwise.
+   const drive=1+3.2*m.grit
+   x=Math.tanh(x*.62*drive)/drive**.72
+   out[i]=Math.round(x*LEVELS)/LEVELS
+  }
+  return out
+ }
+ return {speak,render,pronounce,moodOf,RATE,PACE,knows:w=>listed(w)!==undefined}
+})()
+</script>
 <script>const $ = selector => document.querySelector(selector)
 let currentLine='', voiceOn=true, utterance
 
-// Relative strengths of the first six harmonics for each tiny vowel.
-const vowels={
- a:[.52,.68,.24,.13,.09,.04], e:[.68,.28,.11,.32,.14,.05],
- i:[.77,.12,.05,.15,.27,.09], o:[.74,.48,.12,.05,.03,.01],
- u:[.87,.23,.08,.04,.02,.01]
-}
+const planLine=message=>talker.speak(message)
 
-function planLine(message){
- const letters=[], poses=[]
- let time=0, lastEnd=0
- for(const match of message.matchAll(/[\p{L}\p{N}’']{1,4}|./gsu)){
-  const chunk=match[0].toLowerCase()
-  const spoken=/[\p{L}\p{N}]/u.test(chunk)
-  if(spoken)time=Math.max(time,lastEnd+.009)
-  const start=time
-  let index=match.index
-  for(const char of match[0]){
-   index+=char.length
-   letters.push({time,index})
-   time+=spoken ? .032:/[.!?…]/.test(char) ? .145:/[,;:\n]/.test(char) ? .085:.022
-  }
-  if(!spoken)continue
-  const punctuation=message.slice(match.index+match[0].length).match(/^\s*([.!?,…])/u)?.[1]
-  const hash=[...chunk].reduce((h,c)=>(h*31+c.codePointAt(0))>>>0,poses.length)
-  const vowel=chunk.match(/[aeiou]/)?.[0]||'aeiou'[hash%5]
-  const pitch=495+hash%135+(punctuation==='!'?92:0)
-  const bend=punctuation==='?'?1.42:punctuation==='!' ? .72:punctuation ? .78:.86+(hash%29)/100
-  lastEnd=start+Math.max(.069,time-start-.009)+(punctuation ? .046:0)
-  poses.push({start,end:lastEnd,pitch,bend,vowel,hash,width:punctuation?2.9:1.9})
- }
- return {letters,poses,duration:Math.max(lastEnd,time)}
-}
-
-// Render a single mono utterance. No recordings, requests or per-letter timers.
+// Each chip sample is held until the next one, a little louder at its start. That edge is the metallic ring.
 function renderVoice(plan,rate){
- const samples=new Float32Array(Math.ceil(rate*plan.duration))
- for(const {start,end,pitch,bend,vowel,hash} of plan.poses){
-  const first=Math.round(start*rate), count=Math.round(end*rate)-first
-  const shape=vowels[vowel]
-  let phase=0, seed=hash
-  for(let i=0;i<count;i++){
-   const t=i/count
-   const glide=.91+.09*Math.min(1,t*6)+(bend-1)*t*t+.075*Math.sin(Math.PI*t)
-   phase+=2*Math.PI*pitch*glide/rate
-   let sound=0
-   for(let k=0;k<shape.length;k++)sound+=shape[k]*Math.sin((k+1)*phase)
-   seed=(Math.imul(seed,1664525)+1013904223)>>>0
-   const puff=(seed/2147483648-1)*Math.exp(-t*18)
-   const envelope=Math.sin(Math.PI*.5*Math.min(1,t*6,(1-t)*3))**2
-   samples[first+i]=.38*envelope*(sound*(1-.26*t)+.38*puff)
-  }
+ const chip=talker.render(plan),samples=new Float32Array(Math.ceil(plan.duration*rate))
+ for(let i=0;i<samples.length;i++){
+  const at=i*talker.RATE/rate,n=Math.floor(at)
+  samples[i]=.42*(chip[n]??0)*(at-n<.5?1.12:.88)
  }
  return samples
 }
@@ -907,7 +1325,7 @@ const fxPrompts=[
 ]
 const fxPraise=[
  'That’s saturation. Smells expensive.',
- 'In time, too. Six more in Free Play. Hold Stutter or Melt.'
+ 'In time, too. Take both on stage. Six more in Free Play.'
 ]
 const levels=fxNames.map(()=>0)
 const defaults=[.55,.68,.62,.58,.6,.73,1,1]
@@ -1017,7 +1435,7 @@ function changeEffect(i,value){
     cues.delete(note)
     note.source.stop()
    }
-   cursor=Math.max(0,Math.ceil((ctx.currentTime-origin)/stepSeconds))
+   resync()
    schedule()
   }
  }else if(i===7){
@@ -1097,9 +1515,11 @@ $('#resetFX').onclick=()=>{
 function showEffects(){
  iconFrame=-1
  const lessonMode=mode==='effects'
- $('#effects').hidden=!lessonMode&&mode!=='free'&&mode!=='show'
+ $('#effects').hidden=!lessonMode&&mode!=='free'&&(mode!=='show'||gig.state().waiting||career.now===1||career.now>0&&gig.state().ended)
+ const few=lessonMode||mode==='show'&&career.now>0&&career.now<6
+ document.body.classList.toggle('fewFX',few)
  fxPads.forEach((b,i)=>{
-  b.hidden=lessonMode&&!fxSteps.includes(i)
+  b.hidden=few&&!fxSteps.includes(i)
   b.disabled=lessonMode&&i>fxSteps[fxLesson]
   b.classList.toggle('target',lessonMode&&i===fxSteps[fxLesson])
  })
@@ -1144,6 +1564,95 @@ function drawIcons(ms){
  })
 }
 </script>
+<script>// Six gigs, played in order. Each adds one new thing, then puts your band on stage.
+// Pass gig 1 by landing drops, the rest by lifting the crowd to the goal mood before the last bar. Free Play is always open and never counts.
+const career=(()=>{
+ const key='mouse-assistant:career:1'
+ const gigs=[
+  {title:'MAKE A BEAT',tease:'Tonight. We’ve got no beat.',drops:3,bars:16},
+  {title:'MAKE IT FILTHY',tease:'Next lot want it filthier.',goal:'BOUNCING',bars:16},
+  {title:'MUTATE IT',tease:'They’ve heard this beat. Let’s break it.',goal:'BOUNCING',bars:16},
+  {title:'SWAP THE BAND',tease:'Someone in the band has quit. Probably.',goal:'LOSING IT',bars:16},
+  {title:'ARRANGE IT',tease:'Proper crowd now. They want a proper song.',goal:'LOSING IT',bars:16},
+  {title:'DUBSTEP BANGER',tease:'Last one. New song. Much bigger bass.',goal:'LOSING IT',bars:24}
+ ]
+ let passed=0,song=null,now=0
+ try{
+  const old=JSON.parse(localStorage.getItem(key)||'{}')
+  if(Number.isInteger(old.passed))passed=Math.min(gigs.length,Math.max(0,old.passed))
+  song=old.song??null
+ }catch{}
+ const next=()=>Math.min(passed+1,gigs.length)
+ const label=n=>'GIG '+n+' / '+gigs[n-1].title
+ function store(){try{localStorage.setItem(key,JSON.stringify({passed,song}))}catch{}}
+ // The band's beat carries over from gig to gig. Dubstep is its own song.
+ function pass(){
+  passed=Math.max(passed,now)
+  if(now<6)song=JSON.parse(snapshot())
+  store()
+ }
+ async function play(n){
+  if(n>next())return
+  opening.leave()
+  wipe()
+  if(n===6)return $('#dub').onclick()
+  if(n===1)return begin(false)
+  if(!await unlock())return
+  let loaded=false
+  try{loaded=!!song&&await openSong(song)}catch{}
+  if(!loaded)gig.demo()
+  songs.forget()
+  $('#resetFX').click()
+  now=n
+  sessionKind='beat'
+  learning=true
+  tried=false
+  gig.book()
+  enter(['effects','mutate','collection','song'][n-2])
+  if(n===3)mutations.open()
+  if(n===4)tour=true
+  refresh()
+  if(n===3)$('#mutActions').scrollIntoView?.({block:'nearest'})
+  if(!playing&&mode!=='intro')start()
+ }
+ function lobby(){
+  wipe()
+  now=0
+  sessionKind='free'
+  $('#intro').hidden=$('#answers').hidden=false
+  $('#studio').hidden=$('#smallMouse').hidden=$('#tonight').hidden=true
+  opening.play()
+  refresh()
+  $('#status').textContent='01 / MEET MOUSE'
+  paint()
+  greet()
+ }
+ function greet(){
+  say(!passed?'Good news. We’ve got a gig tonight.\nBad news. We haven’t got a song.':
+   passed<gigs.length?'Next gig’s booked.\n'+gigs[passed].tease:'We’ve played everywhere that’ll have us.\nPick a gig, or go and make a mess.')
+ }
+ const tiles=gigs.map((g,i)=>{
+  const b=document.createElement('button')
+  b.onclick=()=>play(i+1)
+  $('#gigs').append(b)
+  return b
+ })
+ function paint(){
+  $('#yes').textContent=label(next())
+  $('#gigsLeft').textContent=passed<gigs.length?'PASS A GIG TO UNLOCK THE NEXT':'ALL SIX GIGS PASSED'
+  tiles.forEach((b,i)=>{
+   b.disabled=i>passed
+   b.textContent=i<passed?(i+1)+' ✓':i+1
+   b.title=label(i+1)
+   b.setAttribute('aria-label',label(i+1)+(i<passed?', passed':i>passed?', locked':''))
+  })
+ }
+ $('#yes').onclick=()=>play(next())
+ return {gigs,label,pass,play,lobby,greet,paint,
+  enter(n){now=n<=next()?n:0},leave(){now=0},
+  get now(){return now},get passed(){return passed},get gig(){return gigs[now-1]}}
+})()
+</script>
 <script>const acid = '#beff45'
 const glyphs = {
  M:[17,27,31,21,17,17,17],O:[14,17,17,17,17,17,14],U:[17,17,17,17,17,17,14],
@@ -1162,14 +1671,6 @@ Object.assign(glyphs,{
  K:[17,18,20,24,20,18,17],B:[30,17,17,30,17,17,30],
  G:[15,16,16,23,17,17,15],F:[31,16,16,30,16,16,16]
 })
-const title=$('#headline').getContext('2d')
-;['MAKE A','BIG FAT','BEAT'].forEach((line,i)=>{
- title.fillStyle=i===1?acid:'white'
- ;[...line].forEach((ch,j)=>glyphs[ch]?.forEach((bits,y)=>{
-  for(let x=0;x<5;x++)if(bits&(16>>x))title.fillRect(j*6+x,i*9+y,1,1)
- }))
-})
-
 const names=['KICK','SNARE','HAT 1','HAT 2','ACCENT']
 const prompts=[
  'Tap a square for the kick.',
@@ -1192,8 +1693,12 @@ const mutateText={
  binned:'Harsh. I’ve had worse reviews.'
 }
 const rows=names.map(()=>Array(16).fill(false))
+// How far each drum hit sits from its step, in steps. Negative is early. See nudge.js.
+const nudges=names.map(()=>Array(16).fill(0))
 const historyStack=[]
-// tour marks the Collect step inside lesson 1. Any other way in leaves it false.
+// tour marks the Collect step in gig 4. Any other way in leaves it false.
+// learning hides the file controls until Show or Free Play, or for a whole gig. offer is the save prompt at the end.
+let learning=false,offer=false
 let mode='intro',tour=false,lesson=0,typing,firstLine=''
 const reduced=matchMedia('(prefers-reduced-motion: reduce)').matches
 let ctx,master,ready,buffers,playing=false,timer,origin,cursor,shown=-1
@@ -1248,23 +1753,46 @@ function hit(r,time,col=-1,value=true){
  cues.add(note)
  return note
 }
+// When a hit sounds, with its nudge. sent holds the last step each row has given to the speakers.
+const nudgeOf=(r,step)=>rows[r][step%16]?nudges[r]?.[step%16]??0:0
+const hitTime=(r,step)=>origin+(step+nudgeOf(r,step))*stepSeconds
+const sent=rows.map(()=>-1)
+function send(r,step){
+ const col=step%16,value=rows[r][col]
+ if(sent[r]>=step||previewed.get(r)===step||!audible(r,step)||!mutations.note(r,col,opinions.note(r,step,value)))return
+ if(r<5)sent[r]=step
+ hit(r,Math.max(ctx.currentTime,hitTime(r,step)),col,value)
+}
 function schedule(){
  const now=ctx.currentTime
  if(levels[6]){scheduleRepeat(now);return}
  cursor=Math.max(cursor,Math.ceil((now-origin)/stepSeconds))
  while(origin+cursor*stepSeconds<now+.08){
-  const col=cursor%16
-  rows.forEach((row,r)=>{if(audible(r,cursor)&&mutations.note(r,col,opinions.note(r,cursor,row[col]))&&previewed.get(r)!==cursor)hit(r,origin+cursor*stepSeconds,col,row[col])})
+  rows.forEach((_,r)=>send(r,cursor))
   cursor++
+ }
+ // Early hits leave before their step comes round.
+ for(let r=0;r<5;r++)if(nudgeOf(r,cursor)<0&&hitTime(r,cursor)<now+.08)send(r,cursor)
+}
+// Pick up again after Stutter, without repeating early hits or losing late ones.
+function resync(){
+ const now=ctx.currentTime
+ cursor=Math.max(0,Math.ceil((now-origin)/stepSeconds))
+ for(let r=0;r<5;r++){
+  sent[r]=-1
+  if(cursor&&nudgeOf(r,cursor-1)>0&&hitTime(r,cursor-1)>now)send(r,cursor-1)
+  if(nudgeOf(r,cursor)<0&&hitTime(r,cursor)<=now)sent[r]=cursor
  }
 }
 function start(col=0){
  collection.resetProgress()
  opinions.begin()
  previewed.clear()
+ sent.fill(-1)
  origin=ctx.currentTime+.018-col*stepSeconds
  cursor=col
  playing=true
+ gig.started()
  if(levels[6])startRepeat()
  schedule()
  timer=setInterval(schedule,20)
@@ -1280,6 +1808,7 @@ function stop(){
  if(shaping())renderStudio()
  opinions.sync()
  releaseEffects()
+ gig.hands()
  clearInterval(timer)
  resetBand()
  for(const note of active)note.source.stop()
@@ -1294,19 +1823,21 @@ function cancelPending(r,c){
   if(note.r===r&&note.col===c&&note.time>ctx.currentTime){
    cues.delete(note)
    note.source.stop()
+   if(sent[r]%16===c)sent[r]=-1
   }
  }
 }
 function remember(){
  opinions.reset()
- historyStack.push({notes:rows.map(row=>row.slice()),roster:collection.roster.slice()})
+ historyStack.push({notes:rows.map(row=>row.slice()),nudges:nudges.map(row=>row.slice()),roster:collection.roster.slice()})
  if(historyStack.length>100)historyStack.shift()
 }
 async function toggle(r,c){
  if(!await unlock()||locked(r))return
  remember()
- rows[r][c]=!rows[r][c]
  cancelPending(r,c)
+ rows[r][c]=!rows[r][c]
+ nudges[r]&&(nudges[r][c]=0)
  if(rows[r][c]){
   if(!playing)start(c)
   else {
@@ -1338,7 +1869,7 @@ const cells=names.map((name,r)=>{
   b.className='hit'+(c%8<4?' group':'')
   if(c%4===0)b.classList.add('beat')
   b.setAttribute('aria-label',name+' step '+(c+1))
-  b.onclick=()=>toggle(r,c)
+  b.onclick=e=>nudge.swallow(b,e)?null:toggle(r,c)
   $('#grid').append(b)
   return b
  })
@@ -1366,6 +1897,12 @@ $('#smallMouse').onclick=()=>{
  refresh()
 }
 function refresh(){
+ if(mode==='free')career.leave()
+ if(learning&&(mode==='free'||mode==='show'&&!career.now)){
+  learning=false
+  offer=mode==='show'&&rows.some(row=>row.some(Boolean))
+ }
+ if(mode!=='show')offer=false
  syncVoiceControls()
  const guide=mode==='guide',effects=mode==='effects',free=mode==='free',mutate=mode==='mutate'
  const done=mutate?tried&&!mutations.previewing():effects||tour?tried:rows[lesson].some(Boolean)
@@ -1379,12 +1916,12 @@ function refresh(){
  const message=chapterText[mode]??(guide?(done?praise[lesson]+(lesson===0?'\nAdd more kicks or hit Next.':''):(lesson===0?firstLine:'')+prompts[lesson]):
   effects?(done?fxPraise[fxLesson]:fxPrompts[fxLesson]):
   mutate?mutateText[mutations.previewing()?'judge':!tried?'ask':mutations.kept()?'kept':'binned']:
-  help?'Tap a step to edit. Tap effects or drag up and down. Hold Stutter to repeat or Melt to slow the sound. Tap me to close.':'')
+  help?'Tap a step to edit. Drag a lit drum step sideways to push it off the beat. Tap effects or drag up and down. Hold Stutter to repeat or Melt to slow the sound. Tap me to close.':'')
  if(message!==lastMessage){say(message);lastMessage=message}
- $('#status').textContent=guide?'01 / DRUMS   '+(lesson+1)+' OF 5':effects?'02 / MAKE IT FILTHY   '+(fxLesson+1)+' OF '+fxSteps.length:mutate?'01 / DRUMS   MUTATE':'FREE PLAY'
+ $('#status').textContent='FREE PLAY'
  $('#speaker').textContent=guide?'MOUSE / '+names[lesson]:effects?'MOUSE / '+fxNames[fxSteps[fxLesson]]:mutate?'MOUSE / MUTATE':'MOUSE ASSISTANT'
  $('#next').hidden=free||!done
- $('#next').textContent=effects&&fxLesson===fxSteps.length-1?'CREATURES →':guide&&lesson===4?'MUTATE →':mutate?'EFFECTS →':'NEXT →'
+ $('#next').textContent=effects&&fxLesson===fxSteps.length-1||mutate?'TO THE STAGE →':guide&&lesson===4?'MEET THE FREAKS →':'NEXT →'
  $('#skip').hidden=free||!guided&&!tour&&!!chapterText[mode]
  $('#undo').disabled=!historyStack.length
  $('#clear').disabled=!rows.some((row,r)=>clearable(r)&&row.some(Boolean))
@@ -1402,37 +1939,39 @@ function refresh(){
  })
  mutations.paint()
  collection.paint()
+ songs.paint()
+ gig.paint()
+ career.paint()
+ nudge.paint()
+ if(career.now)$('#status').textContent=career.label(career.now)+(guide?'   '+(lesson+1)+' OF 5':effects?'   '+(fxLesson+1)+' OF '+fxSteps.length:'')
 }
 function enter(newMode,loud=false){
  mode=newMode
  tour=false
- firstLine=loud?'Excellent. I rent.\n':'Good. The landlord’s out.\n'
+ firstLine=loud?'Excellent. I rent.\n':'Doors open soon. We need a drummer.\n'
  $('#intro').hidden=$('#answers').hidden=true
  $('#studio').hidden=$('#smallMouse').hidden=false
  refresh()
 }
 $('#next').onclick=()=>{
  if(labNext())return
- if(mode==='cast'||mode==='song'){visit(mode==='cast'?'song':'show');return}
- if(tour){if(tried){tried=false;visit('cast')}return}
+ if(mode==='cast'||mode==='song'){if(!$('#next').hidden)visit(mode==='cast'&&!career.now?'song':'show');return}
+ if(tour){if(tried)visit('show');return}
  if(mode==='guide'){
   if(!rows[lesson].some(Boolean))return
   historyStack.length=0
-  if(lesson===4){mode='mutate';tried=false;mutations.open()}
-  else lesson++
+  if(lesson===4){visit('cast');return}
+  lesson++
  }else if(mode==='mutate'){
   if(!tried||mutations.previewing())return
-  mutations.close()
-  mode='effects'
-  tried=false
+  visit('show')
+  return
  }else if(mode==='effects'&&tried){
-  if(fxLesson===fxSteps.length-1){mode='collection';tour=true}
-  else fxLesson++
+  if(fxLesson===fxSteps.length-1){visit('show');return}
+  fxLesson++
   tried=false
  }else return
  refresh()
- // Short screens put the machine below the fold.
- if(mode==='mutate')$('#mutActions').scrollIntoView?.({block:'nearest'})
 }
 $('#undo').onclick=()=>{
  opinions.reset()
@@ -1444,6 +1983,7 @@ $('#undo').onclick=()=>{
   if(v!==rows[r][c])cancelPending(r,c)
   rows[r][c]=v
  }))
+ nudge.load(snapshot.nudges)
  refresh()
 }
 $('#clear').onclick=()=>{
@@ -1460,11 +2000,14 @@ $('#clear').onclick=()=>{
 }
 async function begin(loud){
  sessionKind='beat'
+ career.enter(1)
+ learning=true
+ gig.book()
  const audioReady=unlock()
  enter('guide',loud)
+ opening.build()
  if(await audioReady&&mode==='guide'&&!playing)hit(0,ctx.currentTime)
 }
-$('#yes').onclick=()=>begin(false)
 $('#loud').onclick=()=>begin(true)
 $('#skip').onclick=()=>{
  guided=false
@@ -1472,7 +2015,7 @@ $('#skip').onclick=()=>{
  leaveStudio()
 }
 document.addEventListener('keydown',e=>{
- if(!$('#homeMenu').open&&!$('#interruption').open&&mode!=='intro'&&e.code==='Space'&&!e.target.matches('button,input,select')){
+ if(!document.querySelector('dialog[open]')&&mode!=='intro'&&e.code==='Space'&&!e.target.matches('button,input,select')){
   e.preventDefault()
   if(!e.repeat)$('#play').click()
  }
@@ -1481,6 +2024,7 @@ const portraits=[...document.querySelectorAll('.portrait canvas')].map(el=>el.ge
 const mouse=$('img')
 const pixelCtx=document.createElement('canvas').getContext('2d')
 function animate(ms){
+ opening.tick(ms)
  const now=ctx?.currentTime??0
  if(mode!=='intro'){perform(now);drawIcons(ms)}
  const tick=playing?Math.max(0,(ctx.currentTime-origin)/stepSeconds):0
@@ -1493,7 +2037,7 @@ function animate(ms){
   24+Math.floor((now-band[4].last)/.28*8):
   playing&&band.some(player=>now-player.last<.65)?Math.floor(tick*2)%24:
   mode==='intro'?Math.floor(ms/145)%16:4)
- const entrance=mode==='intro'&&!reduced?Math.max(0,Math.round(90*(1-ms/650))):0
+ const entrance=mode==='intro'&&!reduced?Math.round(90*opening.walk(ms)):0
  const [crunch,squash,space,echo,mud,broken,stutter,melt]=levels
  const wave=reduced?0:Math.sin(ms/250)
  const h=Math.round(48-22*squash-14*melt)
@@ -1531,9 +2075,9 @@ function animate(ms){
  if(mode!=='intro')opinions.draw(c,ms)
  requestAnimationFrame(animate)
 }
-requestAnimationFrame(animate)
 syncVoiceControls()
-say('I’m Mouse Assistant. I live in your walls.\nPick a lesson. Let’s wake the neighbours.')
+career.paint()
+career.greet()
 
 if(typeof location!=='undefined'&&location.protocol==='https:'){
  const share=$('#share')
@@ -1551,17 +2095,113 @@ if(typeof location!=='undefined'&&location.protocol==='https:'){
  }
 }
 </script>
+<script>// Slide a lit drum tile sideways to play it early or late. nudges holds the offset of each hit, in steps.
+// A tap still switches the tile. Only the five drum rows can move.
+const nudge=(()=>{
+ // Under half a step, so a hit always belongs to its own tile.
+ const MAX=.45,SNAP=.045,START=5,STEP=60
+ const clamp=n=>Math.max(-MAX,Math.min(MAX,n))
+ const settle=n=>Math.abs(n)<SNAP?0:Math.round(clamp(n)*200)/200
+ let drag=null,dropped=null
+ const tip=document.createElement('div')
+ tip.id='nudgeTip'
+ tip.hidden=true
+ tip.setAttribute('aria-hidden','true')
+ document.body.append(tip)
+ const ms=n=>Math.round(Math.abs(n)*stepSeconds*1000)
+ const words=n=>n?ms(n)+' MS '+(n<0?'EARLY':'LATE'):'ON THE BEAT'
+ function paint(r,c){
+  const n=nudges[r][c],b=cells[r][c]
+  b.classList.toggle('early',n<0)
+  b.classList.toggle('late',n>0)
+  b.style.setProperty('--off',Math.round(Math.abs(n)*100)+'%')
+  b.setAttribute('aria-label',names[r]+' step '+(c+1)+(n?', '+words(n).toLowerCase():''))
+ }
+ function paintAll(){cells.forEach((row,r)=>row.forEach((_,c)=>{
+  // An empty tile has nothing to move, so its next hit starts on the beat.
+  if(!rows[r][c])nudges[r][c]=0
+  paint(r,c)
+ }))}
+ function set(r,c,n){nudges[r][c]=settle(n);paint(r,c)}
+ function showTip(r,c){
+  const box=cells[r][c].getBoundingClientRect()
+  tip.textContent=words(nudges[r][c])
+  tip.hidden=false
+  const half=tip.offsetWidth/2+6
+  tip.style.left=Math.max(half,Math.min(innerWidth-half,box.left+box.width/2))+'px'
+  tip.style.top=box.top-8+'px'
+ }
+ const movable=(r,c)=>rows[r][c]&&!locked(r)&&!mutations.previewing()
+ function end(e){
+  if(drag?.id!==e.pointerId)return
+  const {r,c,y,moved}=drag
+  drag=null
+  tip.hidden=true
+  if(!moved){
+   // Let go well above or below it: a change of mind, not a tap.
+   if(Math.abs(e.clientY-y)>40)dropped=cells[r][c]
+   return
+  }
+  cells[r][c].classList.remove('sliding')
+  // The browser may send a click after the drag. It must not switch the tile off.
+  if(e.type==='pointerup')dropped=cells[r][c]
+  refresh()
+  // Start on the beat before it, so the offset can be heard against something.
+  if(!playing&&e.type==='pointerup')unlock().then(ok=>{if(ok&&!playing&&!$('#grid').hidden)start(c-c%4)})
+ }
+ cells.forEach((row,r)=>row.forEach((b,c)=>{
+  b.onpointerdown=e=>{
+   dropped=null
+   if(e.button||drag||!movable(r,c))return
+   // Capture now. A quick mouse leaves a narrow tile before the drag has begun.
+   b.setPointerCapture(e.pointerId)
+   drag={id:e.pointerId,r,c,x:e.clientX,y:e.clientY,from:nudges[r][c],moved:false}
+  }
+  b.onpointermove=e=>{
+   if(drag?.id!==e.pointerId)return
+   const dx=e.clientX-drag.x
+   if(!drag.moved){
+    if(Math.abs(dx)<START)return
+    // Something else may have changed the tile while the finger was down.
+    if(!movable(r,c)){drag=null;return}
+    drag.moved=true
+    drag.x+=Math.sign(dx)*START
+    b.classList.add('sliding')
+    remember()
+   }
+   set(r,c,drag.from+(e.clientX-drag.x)/Math.max(STEP,b.offsetWidth))
+   showTip(r,c)
+  }
+  b.onpointerup=b.onpointercancel=b.onlostpointercapture=end
+  b.onkeydown=e=>{
+   const way={ArrowLeft:-1,ArrowRight:1}[e.key]
+   if(!way||!movable(r,c))return
+   e.preventDefault()
+   if(!e.repeat)remember()
+   set(r,c,nudges[r][c]+way*.05)
+   refresh()
+  }
+ }))
+ return {
+  paint:paintAll,set,
+  swallow(b,e){const mine=dropped===b&&!!e?.detail;dropped=null;return mine},
+  // Songs saved before this existed have no offsets.
+  load(saved){nudges.forEach((row,r)=>row.forEach((_,c)=>{const n=saved?.[r]?.[c];row[c]=Number.isFinite(n)?clamp(n):0}))}
+ }
+})()
+</script>
 <script>// A bar is a mask over the same nine live patterns. The audio clock owns time.
 const chapterText={
  get collection(){
   if(!tour)return 'Tap a creature, then a band slot. Or drag it straight in. Same rhythm, different beast.'
   if(!tried)return 'Now swap someone. Tap a creature, then a band slot.'
-  return 'Same rhythm, different beast. '+(collection.crowned()?'You earned a crown, too. See Costumes.':'The bigger ones are next door.')
+  return 'Same rhythm, different beast. '+(collection.crowned()?'You earned a crown, too. See Costumes.':'Let’s see if anyone notices.')
  },
  get layers(){return guided?scripts[0]:'Tap a beast to listen. Tap squares to build bassline A.'},
  get melody(){return shaping()?scripts[2]:guided&&lessonStep===1?scripts[1]:'Draw notes or record the keys. Tap Shape Sound to change how they sound.'},
  get mixer(){return guided?scripts[3]:'Tap a name to listen. M mutes, S solos. Try lowering Tone.'},
  get cast(){
+  if(career.now===1)return rows.slice(5,9).some(row=>row.some(Boolean))?'Beautifully disgusting. That’ll do. Coats on.':'One more in the band. Tap a beast to hear it, then tap numbers to put it in the beat.'
   if(recording)return 'Rolling! Tap the beasts in time. End REC when you’re happy.'
   if(rows.slice(5,9).some(row=>row.some(Boolean)))return 'Beautifully disgusting. Tap a number to edit, or bring in another beast.'
   return 'Needs more stink. Tap a beast. Hold for more. Hit REC to loop your taps.'
@@ -1570,7 +2210,10 @@ const chapterText={
  get show(){
   if(!rows.some((row,r)=>row.some(Boolean)&&mix.some(mask=>mask&(1<<partIndex[r]))))
    return 'Nobody turned up. Add notes in Drums or Freaks and light up their blocks in Song.'
-  return 'You made this. I invited my cousin. Try holding Stutter.'
+  if(career.now)return gig.speech()
+  if(gig.state().waiting)return 'Full house. Don’t look down.\nLift the curtain when you’re ready.'
+  if(gig.state().ended)return offer?'They want your autograph. Want to keep this one?':'Not bad. Go again, or change the song first.'
+  return 'You’re on! Drag the light to pick a soloist. Pull the curtain down, wait, then let go.'
  }
 }
 const freaks=['BLOB','TWINS','SLUG','BIRD']
@@ -1586,7 +2229,7 @@ const arranged=()=>mode==='song'||mode==='show'
 function audible(r,step){
  if(mode==='melody'&&r>=9&&r<15)return false
  if(mode==='layers'&&r>=15&&r<=16)return false
- return !arranged()||!!(mix[Math.floor(Math.max(0,step)/16)%8] & (1<<partIndex[r]))
+ return !arranged()||gig.solo()===r||!!(mix[Math.floor(Math.max(0,step)/16)%8] & (1<<partIndex[r]))
 }
 function visit(view){
  if(view===mode)return
@@ -1598,18 +2241,21 @@ function visit(view){
  endKeys()
  releaseEffects()
  const restart=playing&&arranged()!==['song','show'].includes(view)
- if(restart)stop()
- if(mode==='show')exitStage()
+ if(restart||view==='show')stop()
+ const left=mode==='show'
+ if(left)exitStage()
  mode=view
+ if(left)gig.hands()
+ if(view==='show')gig.reset(true)
  tour=help=false
  refresh()
- if(restart)start()
- if(view==='show'&&!playing)$('#play').click()
+ if(restart&&view!=='show')start()
+ if(view==='show')$('#stage').focus?.({preventScroll:true})
 }
 for(const b of document.querySelectorAll('nav button'))b.onclick=()=>visit(b.dataset.view)
 function renderChapter(){
  const cast=mode==='cast', song=mode==='song', show=mode==='show'
- $('nav').hidden=tour||mode!=='free'&&!chapterText[mode]
+ $('nav').hidden=tour||!!career.now||mode!=='free'&&!chapterText[mode]
  for(const b of document.querySelectorAll('nav button'))b.setAttribute('aria-pressed',b.dataset.view===mode)
  $('#grid').hidden=!!chapterText[mode]
  $('#cast').hidden=!cast
@@ -1617,10 +2263,11 @@ function renderChapter(){
  $('#show').hidden=!show
  $('#undo').hidden=$('#clear').hidden=show
  if(!chapterText[mode])return
- $('#status').textContent=cast?'03 / MEET THE FREAKS':song?'04 / MAKE A SONG':'05 / SHOW TIME'
+ $('#status').textContent=cast?'MEET THE FREAKS':song?'MAKE A SONG':'SHOW TIME'
  $('#speaker').textContent='MOUSE ASSISTANT'
- $('#next').hidden=show
- $('#next').textContent=cast?'MAKE A SONG →':'SHOW TIME →'
+ $('#next').hidden=show||cast&&career.now===1&&!rows.slice(5,9).some(row=>row.some(Boolean))
+ $('#rec').hidden=career.now===1
+ $('#next').textContent=career.now?'TO THE STAGE →':cast?'MAKE A SONG →':'SHOW TIME →'
  if(cast)paintLane()
  if(song)paintMix()
 }
@@ -1849,6 +2496,7 @@ $('#expand').onclick=async()=>{
 document.addEventListener('fullscreenchange',()=>{if(!document.fullscreenElement)exitStage()})
 document.addEventListener('keydown',e=>{if(e.key==='Escape')exitStage()})
 function drawConcert(tick,ms){
+ gig.strip(ms)
  const step=Math.floor(tick)
  if(mode==='cast'){
   for(const press of held.values()){
@@ -1866,48 +2514,9 @@ function drawConcert(tick,ms){
   handles.forEach((b,i)=>b.classList.toggle('current',playing&&bar===i))
   return
  }
- const scene=sections[bar>>1]+' / BAR '+(bar+1)+' OF 8'
+ const scene=gig.scene()??sections[bar>>1]+' / BAR '+(bar+1)+' OF 8'
  if($('#scene').textContent!==scene)$('#scene').textContent=scene
- $('#progress').style.width=(tick%128/128*100)+'%'
- const c=stage
- const t=reduced?0:tick
- c.fillStyle='#050605'
- c.fillRect(0,0,320,126)
- for(let i=0;i<44;i++){
-  c.fillStyle=i%4?'#606651':acid
-  c.fillRect((i*73+Math.floor(t*2))%320,i*37%85,1+i%2,1)
- }
- trace(c,320,47,27)
- for(let i=0;i<2;i++){
-  c.save()
-  c.translate(i?200:120,0)
-  if(!i)c.scale(-1,1)
-  const frame=Math.floor(t*(bar===4||bar===5?4:2)+i*8)%24
-  const hop=playing&&!reduced?Math.round((bar===4||bar===5?14:9)*Math.abs(Math.sin(t*Math.PI/4+i*1.57))):0
-  // The sheet is opaque black. Lighten keeps the stage visible around the mouse.
-  c.globalCompositeOperation='lighten'
-  if(mouse.naturalWidth)c.drawImage(mouse,frame%8*64,Math.floor(frame/8)*48,64,48,12,13-hop,96,72)
-  c.restore()
- }
- c.fillStyle=acid
- c.fillRect(0,87,320,1)
- for(let i=0;i<16;i++){
-  c.fillStyle=playing&&i===step%16?acid:'#41433d'
-  c.fillRect(i*20,91,18,3)
- }
- const players=audible(9,step)&&hasLayer()?[0,1,2,9,10,11,12,13,14]:[0,1,2,3,4,5,6,7,8]
- players.forEach((r,i)=>{
-  const player=band[r]
-  c.globalAlpha=audible(r,step)&&rows[r].some(Boolean)?1:.24
-  c.drawImage(player.context.canvas,4+i*35,100)
- })
- c.globalAlpha=1
- if(!reduced&&playing&&(levels[6]||levels[5]||step%32===0)){
-  for(let i=0;i<5;i++){
-   const y=(i*23+Math.floor(ms/60))%110
-   c.drawImage(c.canvas,0,y,320,3,i%2?6:-6,y,320,3)
-  }
- }
+ gig.draw(stage,tick,ms)
 }
 </script>
 <script>// The two bass patterns use different instruments but share the drum clock.
@@ -1981,15 +2590,15 @@ function makeChannels(context,destination){
  updateChannels(bank,context,true)
  return bank
 }
-function updateChannels(bank=channels,context=ctx,instant=false){
- const solo=tracks.some(t=>t.solo)
+function updateChannels(bank=channels,context=ctx,instant=false,at=context.currentTime){
+ const solo=tracks.some(t=>t.solo),live=bank===channels
  bank.forEach(({input,out},r)=>{
   const t=tracks[r]
-  const level=t.mute||solo&&!t.solo?0:t.volume/80
-  const cutoff=Math.min(context.sampleRate*.49,180*Math.pow(110,t.tone/100))
+  const level=(t.mute||solo&&!t.solo?0:t.volume/80)*(live?gig.level(r):1)
+  const cutoff=Math.min(context.sampleRate*.49,180*Math.pow(110,t.tone/100)*(live?gig.muffle():1))
   for(const [param,val] of [[out.gain,level],[input.frequency,cutoff]]){
    if(instant)param.value=val
-   else param.setTargetAtTime(val,context.currentTime,.009)
+   else param.setTargetAtTime(val,at,at>context.currentTime?.003:.009)
   }
  })
 }
@@ -2187,7 +2796,7 @@ function readyForNext(){
 }
 function renderStudio(){
  const lab=inLab()
- for(const id of ['home','restart','saveSong','wav'])$('#'+id).hidden=mode==='intro'
+ for(const id of ['home','restart'])$('#'+id).hidden=mode==='intro'
  $('#tempo').textContent=Math.round(15/stepSeconds)+' BPM'
  $('#lab').hidden=!lab
  $('#bassScope').hidden=mode!=='layers'
@@ -2197,7 +2806,7 @@ function renderStudio(){
  $('nav').hidden=guided
  const index=mode==='layers'?0:mode==='mixer'?3:guided?lessonStep:2
  $('#labTitle').textContent=guided?stageNames[index]:({layers:'BASS A',melody:'SYNTH B',mixer:'MIXER'})[mode]
- $('#status').textContent=guided?'02 / DUBSTEP BANGER':'FREE PLAY / '+mode.toUpperCase()
+ $('#status').textContent=guided?'DUBSTEP BANGER':'FREE PLAY / '+mode.toUpperCase()
  $('#labAction').textContent=mode==='layers'?'CLEAR '+layerNames[selectedLayer-9]:mode==='mixer'?'RESET MIX':keyRec?'■ END REC':'● REC'
  $('#labAction').setAttribute('aria-pressed',keyRec)
  const shape=shaping()
@@ -2264,7 +2873,9 @@ function addBacking(){
 }
 $('#dub').onclick=async()=>{
  sessionKind='dub'
- guided=true
+ career.enter(6)
+ guided=learning=true
+ gig.book()
  lessonStep=0
  patch.splice(0,8,...originalTone)
  stepSeconds=15/140
@@ -2355,13 +2966,17 @@ $('#fill').onclick=async()=>{
  if(!await unlock())return
  const t=ctx.currentTime
  for(let i=0;i<6;i++)hit(i===5?17:1,t+i*stepSeconds/2)
+ if(playing)gig.fill()
 }
-$('#shout').onclick=async()=>{if(await unlock())hit(7,ctx.currentTime)}
+$('#shout').onclick=async()=>{
+ if(!await unlock())return
+ hit(7,ctx.currentTime)
+ if(playing)gig.react('shout',.06,'The slug has fans.')
+}
 
-const storageKey=()=> 'mouse-assistant:studio:'+$('#slot').value
 const notifyStudio=message=>$('#notice').textContent=message
 function snapshot(){
- return JSON.stringify({sessionKind,roster:collection.roster,rows,mix,patch,tracks,levels:levels.slice(0,6),stepSeconds})
+ return JSON.stringify({sessionKind,roster:collection.roster,rows,nudges,mix,patch,tracks,levels:levels.slice(0,6),stepSeconds})
 }
 // Home pauses the current session. Only Start Fresh clears the score.
 let sessionKind='free', pendingKind='free', resumeAt=null
@@ -2373,14 +2988,16 @@ function leaveStudio(){
  stop()
  hush()
  $('#menuTitle').textContent='Home'
- $('#again').textContent=sessionKind==='free'?'RESET FREE PLAY':'RESTART LESSON'
+ $('#again').textContent=career.now?'RESTART THIS GIG':'START AGAIN'
+ $('#allGigs').hidden=false
  $('#homeOptions').hidden=false
  $('#resetOptions').hidden=true
  menu.showModal()
 }
 function chooseFresh(kind){
  pendingKind=kind
- $('#menuTitle').textContent=(kind===sessionKind?'Restart ':'Start ')+sessionNames[kind]+'?'
+ $('#menuTitle').textContent=kind==='lobby'?'Back to all gigs?':kind==='free'?'Start Free Play?':'Restart '+(career.now?'gig '+career.now:sessionNames[kind])+'?'
+ $('#fresh').textContent=kind==='lobby'?'ALL GIGS':'START FRESH'
  $('#homeOptions').hidden=true
  $('#resetOptions').hidden=false
  $('#keep').focus?.()
@@ -2396,17 +3013,19 @@ menu.oncancel=e=>{e.preventDefault();resumeSession()}
 $('#home').onclick=leaveStudio
 $('#restart').onclick=()=>{leaveStudio();chooseFresh(sessionKind)}
 $('#again').onclick=()=>chooseFresh(sessionKind)
-$('#newBeat').onclick=()=>chooseFresh('beat')
-$('#newDub').onclick=()=>chooseFresh('dub')
+$('#allGigs').onclick=()=>chooseFresh('lobby')
 $('#newFree').onclick=()=>chooseFresh('free')
-$('#fresh').onclick=()=>{
+// Back to a clean desk. Saved songs and passed gigs stay.
+function wipe(){
+ if(playing)stop()
  menu.close()
  resumeAt=null
  mutations.close(true)
  exitStage()
  mode='intro'
  opinions.clearMemory()
- guided=help=comparing=tried=false
+ guided=learning=help=comparing=tried=false
+ songs.forget()
  editingTune=true
  lesson=lessonStep=fxLesson=selectedBar=0
  selectedLayer=9
@@ -2416,6 +3035,7 @@ $('#fresh').onclick=()=>{
  previewed.clear()
  collection.restore()
  rows.forEach(row=>row.fill(false))
+ nudge.load()
  mix=initialMix.slice()
  patch.splice(0,8,...defaultTone)
  synthCache.clear()
@@ -2426,52 +3046,49 @@ $('#fresh').onclick=()=>{
  notifyStudio('')
  lastMessage=''
  stepSeconds=15/100
+ if(ctx){rack?.disconnect();rack=createRack(ctx,master);channels=makeChannels(ctx,rack.input)}
+}
+$('#fresh').onclick=()=>{
+ const n=career.now
+ if(pendingKind==='lobby')return career.lobby()
+ if(pendingKind!=='free'&&n)return career.play(n)
+ wipe()
  sessionKind=pendingKind
  if(sessionKind==='dub')return $('#dub').onclick()
- if(ctx){rack?.disconnect();rack=createRack(ctx,master);channels=makeChannels(ctx,rack.input)}
  if(sessionKind==='beat')return begin(false)
  enter('free')
 }
-$('#saveSong').onclick=()=>{
- try{
-  if(localStorage.getItem(storageKey())&&!confirm('Replace the song saved in this browser?'))return
-  localStorage.setItem(storageKey(),snapshot())
-  notifyStudio('Saved to slot '+$('#slot').value+' in this browser.')
- }catch{notifyStudio('Storage unavailable. Allow site storage to save.')}
-}
-$('#loadSong').onclick=async()=>{
- try{
-  const raw=localStorage.getItem(storageKey())
-  if(!raw){notifyStudio('This slot is empty.');return}
-  const data=JSON.parse(raw)
-  if(data.rows.length!==18||data.rows.some(row=>row.length!==16)||data.mix.length!==8||
-    data.patch.length!==8||data.tracks.length!==18||![15/100,15/140].includes(data.stepSeconds))throw Error()
-  if(mode!=='intro'&&snapshot()!==raw&&!confirm('Replace current edits with your saved song?'))return
-  if(!await unlock())return
-  stop()
-  mutations.close(true)
-  if(stepSeconds!==data.stepSeconds){
-   stepSeconds=data.stepSeconds
-   rack?.disconnect();rack=createRack(ctx,master)
-   channels=makeChannels(ctx,rack.input)
-  }
-  rows.forEach((_,i)=>rows[i]=data.rows[i])
-  tracks.forEach((_,i)=>tracks[i]=data.tracks[i])
-  collection.restore(data.roster)
-  mix=data.mix
-  patch.splice(0,8,...data.patch)
-  synthCache.clear()
-  data.levels.forEach((v,i)=>changeEffect(i,v))
-  updateChannels()
-  historyStack.length=mixHistory.length=0
-  guided=false
-  comparing=false
-  editingTune=true
-  opinions.clearMemory()
-  sessionKind=['beat','dub','free'].includes(data.sessionKind)?data.sessionKind:'free'
-  enter('song')
-  notifyStudio('Loaded. Press Play for the eight-bar mix.')
- }catch{notifyStudio('Unable to load the saved song.')}
+// Swap in a saved score. Returns false if sound is unavailable and throws on a bad file.
+async function openSong(data){
+ if(data.rows.length!==18||data.rows.some(row=>row.length!==16)||data.mix.length!==8||
+   data.patch.length!==8||data.tracks.length!==18||![15/100,15/140].includes(data.stepSeconds))throw Error('Bad song')
+ if(!await unlock())return false
+ stop()
+ gig.reset()
+ mutations.close(true)
+ if(stepSeconds!==data.stepSeconds){
+  stepSeconds=data.stepSeconds
+  rack?.disconnect();rack=createRack(ctx,master)
+  channels=makeChannels(ctx,rack.input)
+ }
+ rows.forEach((_,i)=>rows[i]=data.rows[i])
+ nudge.load(data.nudges)
+ tracks.forEach((_,i)=>tracks[i]=data.tracks[i])
+ collection.restore(data.roster)
+ mix=data.mix
+ patch.splice(0,8,...data.patch)
+ synthCache.clear()
+ data.levels.forEach((v,i)=>changeEffect(i,v))
+ updateChannels()
+ historyStack.length=mixHistory.length=0
+ guided=learning=false
+ career.leave()
+ comparing=false
+ editingTune=true
+ opinions.clearMemory()
+ sessionKind=['beat','dub','free'].includes(data.sessionKind)?data.sessionKind:'free'
+ enter('song')
+ return true
 }
 function encodeWave(buffer){
  const data=buffer.getChannelData(0)
@@ -2504,7 +3121,7 @@ async function bounce(){
    const gain=offline.createGain()
    gain.gain.value=collection.sample(r)>=5?.64:1
    source.connect(gain).connect(bank[r].input)
-   source.start((bar*16+j)*stepSeconds)
+   source.start(Math.max(0,(bar*16+j+nudgeOf(r,j))*stepSeconds))
    count++
   })
  }))
@@ -2568,7 +3185,7 @@ const opinions=(()=>{
  let mood='listen',until=0,lastTouch=performance.now(),lastSpoken='',turn=0
  const editable=()=>mode==='free'
  const quiet=()=>recording||keyRec||document.hidden||$('#homeMenu').open||$('#interruption').open
- const available=()=>!mutations.isOpen()&&!guided&&['free','cast','layers','melody','mixer','song'].includes(mode)
+ const available=()=>!mutations.isOpen()&&!guided&&!career.now&&['free','cast','layers','melody','mixer','song'].includes(mode)
  const intro='Tap Ask Mouse for a second opinion.'
  const wake=()=>{lastTouch=performance.now()}
  for(const event of ['pointerdown','keydown','input'])document.addEventListener(event,wake)
@@ -2603,7 +3220,7 @@ const opinions=(()=>{
    if(change.on)cancelPending(change.r,change.c)
    else if(playing){
     const pending=cursor-1
-    const at=origin+pending*stepSeconds
+    const at=hitTime(change.r,pending)
     if(pending>=trial.start&&pending<trial.end&&pending%16===change.c&&at>ctx.currentTime&&rows[change.r][change.c])hit(change.r,at,change.c)
    }
    cells[change.r][change.c].classList.remove('guest','rest')
@@ -2717,6 +3334,8 @@ const opinions=(()=>{
   if(!idea||!await unlock()||proposal!==idea||!editable()||quiet())return
   if(utterance?.opinion)hush()
   const from=playing?cursor:0
+  // An early hit for this step may be on its way already.
+  if(playing)for(const {r,c,on} of idea.changes)if(!on&&c===from%16)cancelPending(r,c)
   trial={title:idea.title,changes:idea.changes,start:from,end:from+16}
   for(const {r,c,on} of trial.changes)cells[r][c].classList.add(on?'guest':'rest')
   line.textContent='One loop. Keep it or let it go.'
@@ -2837,14 +3456,18 @@ const mutations=(()=>{
   draft=next
   listening=hear
   if(!playing||levels[6])return
-  const step=cursor-1,time=origin+step*stepSeconds,c=step%16
-  if(step<0||time<=ctx.currentTime)return
   const current=listening?draft:source()
-  previous.forEach((row,r)=>{
-   if(row[c]===current[r][c])return
-   cancelPending(r,c)
-   if(current[r][c]&&previewed.get(r)!==step)hit(r,time,c)
-  })
+  // The step at the cursor may already have sent an early hit. The scheduler decides that one again.
+  for(const step of [cursor-1,cursor]){
+   const c=step%16
+   if(step<0)continue
+   previous.forEach((row,r)=>{
+    const time=hitTime(r,step)
+    if(row[c]===current[r][c]||time<=ctx.currentTime)return
+    cancelPending(r,c)
+    if(step<cursor&&current[r][c]&&previewed.get(r)!==step)hit(r,time,c)
+   })
+  }
  }
  function note(r,c,value){
   return listening&&r<draft.length?draft[r][c]:value
@@ -3213,7 +3836,7 @@ const collection=(()=>{
   if(!visible){if(drag)finishDrag();return}
   $('#clear').hidden=true
   $('#next').hidden=!tour||!tried
-  if(tour)$('#next').textContent='MEET THE FREAKS →'
+  if(tour)$('#next').textContent='TO THE STAGE →'
   $('#status').textContent='FIELD GUIDE / CREATURE COLLECTION'
   $('#selectedPet').textContent=species[selected][0]+' / '+species[selected][1]
   $('#seen').textContent=met.size+' / '+species.length+' MET'
@@ -3253,7 +3876,7 @@ const collection=(()=>{
   persist()
   const msg='✦ '+outfits[i][0]+' unlocked! Wear it in Free Play → Collect.'
   if(mode==='collection'){paint();text(msg)}
-  else notifyStudio(msg)
+  else if(!career.now)notifyStudio(msg)
  }
  function resetProgress(){bar=lastStep=-1;played.clear();together.clear()}
  function observe(note){
@@ -3276,5 +3899,1083 @@ const collection=(()=>{
  }
  return {crowned:()=>earned.has(1),paint,draw,restore,observe,resetProgress,sample,roster,render:(c,r,p,lit)=>sprite(c,roster[r],p,lit)}
 })()
+</script>
+<script>// Saved songs live in one list in this browser. Add as many as storage allows.
+const songs=(()=>{
+ const key='mouse-assistant:songs:1'
+ let current=null,clean=null
+ // The first version had four numbered slots. Read them until the list is first written.
+ function fromSlots(){
+  const found=[]
+  for(let i=1;i<5;i++){
+   try{
+    const song=JSON.parse(localStorage.getItem('mouse-assistant:studio:'+i))
+    if(song)found.push({id:'slot-'+i,name:'Slot '+i,saved:0,song})
+   }catch{}
+  }
+  return found
+ }
+ // Throws on a damaged list so that a save can never overwrite it.
+ function all(){
+  const raw=localStorage.getItem(key)
+  if(!raw)return fromSlots()
+  const list=JSON.parse(raw)
+  if(!Array.isArray(list))throw Error('Damaged song list')
+  return list
+ }
+ const write=list=>localStorage.setItem(key,JSON.stringify(list))
+ function nextName(list){
+  const base=sessionNames[sessionKind]
+  const taken=new Set(list.map(s=>s.name))
+  let n=1
+  while(taken.has(base+' '+n))n++
+  return base+' '+n
+ }
+ function save(name,asNew=false){
+  const list=all()
+  const old=asNew?null:list.find(s=>s.id===current)
+  const state=snapshot()
+  const entry={id:old?.id??Date.now().toString(36)+Math.random().toString(36).slice(2,6),name:name.trim()||old?.name||nextName(list),saved:Date.now(),song:JSON.parse(state)}
+  write([entry,...list.filter(s=>s!==old)])
+  current=entry.id
+  clean=state
+  offer=false
+  return entry
+ }
+ function remove(id){
+  write(all().filter(s=>s.id!==id))
+  if(id===current)forget()
+ }
+ function forget(){current=clean=null}
+ const dirty=()=>snapshot()!==clean&&rows.some(row=>row.some(Boolean))
+ async function open(id){
+  const entry=all().find(s=>s.id===id)
+  if(!entry||!await openSong(entry.song))return false
+  current=id
+  clean=snapshot()
+  return true
+ }
+ function paint(){
+  const start=mode==='intro'
+  let any=true
+  try{any=all().length>0}catch{}
+  $('#files').hidden=learning||start&&!any||gig.state().waiting
+  $('#saveSong').hidden=start||offer
+  $('#wav').hidden=start
+  $('#mySongs').hidden=!any
+  $('#keepSong').hidden=!offer||gig.state().waiting
+ }
+
+ const saver=$('#saveMenu'),library=$('#songMenu')
+ function askName(){
+  try{
+   const list=all(),old=list.find(s=>s.id===current)
+   $('#songName').value=old?.name??nextName(list)
+   $('#saveNew').hidden=!old
+   $('#saveNow').textContent=old?'UPDATE':'SAVE'
+   $('#saveError').textContent=''
+   saver.showModal()
+  }catch{notifyStudio('Unable to read your saved songs.')}
+ }
+ function commit(asNew){
+  try{
+   const entry=save($('#songName').value,asNew)
+   saver.close()
+   refresh()
+   notifyStudio('Saved “'+entry.name+'” in this browser.')
+  }catch{$('#saveError').textContent='Couldn’t save. Storage is full or blocked.'}
+ }
+ $('#saveSong').onclick=$('#keepSong').onclick=askName
+ $('#saveForm').onsubmit=e=>{e.preventDefault();commit(false)}
+ $('#saveNew').onclick=()=>commit(true)
+ $('#saveCancel').onclick=()=>saver.close()
+
+ function list(){
+  const box=$('#songList')
+  box.replaceChildren()
+  const saved=all()
+  if(!saved.length){library.close();paint();return}
+  for(const entry of saved){
+   const row=document.createElement('div')
+   const load=document.createElement('button'),bin=document.createElement('button')
+   const name=document.createElement('span'),when=document.createElement('small')
+   name.textContent=entry.name
+   when.textContent=entry.id===current?'OPEN NOW':entry.saved?new Date(entry.saved).toLocaleDateString(undefined,{day:'numeric',month:'short'}):''
+   load.append(name,when)
+   load.onclick=async()=>{
+    if(mode!=='intro'&&dirty()&&!confirm('Replace your unsaved edits with “'+entry.name+'”?'))return
+    library.close()
+    try{if(await open(entry.id))notifyStudio('Loaded “'+entry.name+'”. Press Play for the eight-bar mix.')}
+    catch{notifyStudio('Unable to load that song.')}
+   }
+   bin.textContent='×'
+   bin.setAttribute('aria-label','Delete '+entry.name)
+   bin.onclick=()=>{
+    if(!confirm('Delete “'+entry.name+'”? This can’t be undone.'))return
+    try{remove(entry.id);list()}catch{library.close();notifyStudio('Unable to delete that song.')}
+   }
+   row.append(load,bin)
+   box.append(row)
+  }
+ }
+ $('#mySongs').onclick=()=>{
+  try{list();library.showModal()}catch{notifyStudio('Unable to read your saved songs.')}
+ }
+ $('#songsClose').onclick=()=>library.close()
+ return {all,save,open,remove,forget,paint,dirty}
+})()
+</script>
+<script>// Show is a gig. The crowd reacts to what changes in the music. Nothing here edits the song.
+// Tuning lives in react(), payoff() and barChange(). Energy runs from .06 to 1 and is never shown as a score.
+const gig=(()=>{
+ const W=320,H=190,FLOOR=120,GRAB=44
+ const drums=r=>r<5||r===17
+ let energy=.3,ended=false,ending=false,best=null,loops=0
+ let recent=[],lastStep=-1,lastBar=-1,lastParts=null,same=0,bored=false,seen=new Set(),fxOn=levels.map(()=>false)
+ let players=[0,1,2,3,4,5,6,7,8]
+ // hand is the pointer or key in use. pull is how far the curtain has come down, 0 to 1.
+ let hand=null,lightX=160,lit=null,litStep=0,litPaid=false
+ let pull=0,closed=false,closedAt=0,openAt=null,jumpAt=-9,shake=0
+ // Every arrival waits behind the curtain until the player lifts it.
+ let waiting=false,waitedAt=0
+ let won=false
+ // Gig 1 is about timing. Curtain down, the crowd counts 4 to 1, let go on the first beat of the next bar.
+ // PERFECT and CLOSE are seconds either side of it.
+ const PERFECT=.16,CLOSE=.4
+ const wanted=()=>career.gig?.drops??0
+ let landed=0,target=0,chanted=-1,verdict='',endBar=0,pulled=false
+ // Where the player hears the song, in steps. Wireless speakers lag behind the clock.
+ function heard(){
+  const lag=Number.isFinite(ctx.outputLatency)?Math.min(.3,ctx.outputLatency):0
+  return (ctx.currentTime-lag-origin)/stepSeconds
+ }
+ function chant(count,at){
+  for(let i=0;i<5;i++){
+   const o=ctx.createOscillator(),g=ctx.createGain(),f=(430+95*(4-count))*(1+i*.17),t=at+i*.006
+   o.type='triangle'
+   o.frequency.setValueAtTime(f*1.25,t)
+   o.frequency.exponentialRampToValueAtTime(f,t+.09)
+   g.gain.setValueAtTime(.0001,t)
+   g.gain.linearRampToValueAtTime(.07,t+.012)
+   g.gain.exponentialRampToValueAtTime(.0001,t+.17)
+   o.connect(g).connect(master)
+   o.start(t)
+   o.stop(t+.2)
+  }
+ }
+ function letDrop(){
+  const pos=heard(),one=Math.round(pos/16)*16,off=(pos-one)*stepSeconds,held=pos-closedAt
+  const at=origin+one*stepSeconds,now=ctx.currentTime
+  verdict=held<6?'quick':Math.abs(off)<=PERFECT?'landed':Math.abs(off)<=CLOSE?(off<0?'early':'late'):'lost'
+  const hits=['landed','early','late'].includes(verdict)
+  openAt=hits&&at>now+.01?at:now+.02
+  closed=false
+  apply(Math.max(now,openAt-.02))
+  closed=true
+  hand=null
+  if(hits){
+   hit(17,openAt)
+   if(openAt!==at||!rows[0][0]||nudgeOf(0,one)<0||!audible(0,one))hit(0,openAt)
+  }
+ }
+ function score(){
+  if(verdict!=='landed'){
+   if(verdict==='early'||verdict==='late')cheer(.12)
+   say({early:'So close. A touch early.',late:'So close. A touch late.',quick:'Too quick. Hold it through the count.',lost:'Someone coughed. Wait for the arrow.'}[verdict],2.4)
+   return
+  }
+  landed++
+  energy=Math.min(1,.4+landed*.2)
+  jumpAt=ctx.currentTime
+  cheer(.4+landed*.2)
+  if(!reduced)shake=5+landed*2
+  best={gain:1,text:landed+(landed>1?' drops, dead on the beat.':' drop, dead on the beat.')}
+  if(landed>=wanted()&&!won){
+   won=true
+   endBar=bars+2
+  }
+  say(won?'THREE! They’ve lost their tiny minds.':landed===1?'BOOM. Dead on. Two more.':'BOOM. Again! One more.',3)
+ }
+ let sayUntil=0,cheerBuffer=null
+
+ const moods=[[.2,'DRIFTING OFF'],[.42,'NODDING'],[.65,'INTO IT'],[.84,'BOUNCING'],[2,'LOSING IT']]
+ const mood=()=>moods.find(m=>energy<m[0])[1]
+ const name=r=>r<9?['PIP','THUMP','MIDGE','FIZZ','BOO','BLOB','TWINS','SLUG','BIRD','SNAP','MOSS','SPARK'][collection.roster[r]]:channelNames[r]
+ function say(text,hold=1.8,force=true){
+  const now=performance.now()/1000
+  if(!force&&now<sayUntil)return
+  sayUntil=now+hold
+  $('#crowdSay').textContent=text
+ }
+ // The same trick pays less each time. Four other moves make it new again.
+ function react(kind,amount,text){
+  const repeats=recent.filter(k=>k===kind).length
+  recent=[...recent,kind].slice(-4)
+  const gain=amount*[1,.55,.25,.1,0][repeats]
+  const before=energy
+  energy=Math.min(1,energy+gain)
+  if(gain>.03&&(!best||gain>best.gain))best={gain,text}
+  say(repeats>1?'They’ve seen that one. Try something else.':text)
+  if(gain>.09&&energy>.4){jumpAt=ctx.currentTime;cheer(gain*3)}
+  return energy-before
+ }
+ function payoff(beats){
+  if(beats<1)return [0,'']
+  if(beats<2)return [.09,'Quick blink. Hold it longer.']
+  if(beats<=8)return [.24,'BOOM. That gap did the work.']
+  return [.12,'They thought you’d died. Good comeback.']
+ }
+ // One thing goes wrong per gig. Each has its own fix. Leave it alone and it sorts itself out, without a cheer.
+ // Parked while the basic gig is tested. Set to true to bring Cat, sleepers and blackouts back.
+ const surprises=false
+ let mishap=null,due=4,bars=0,planned,lastKind=null,outcome='',catGone=-9
+ const trouble={
+  cat:{open:()=>'Cat has nicked your kick!',hint:()=>'Shoo! Pull the curtain down.',fixed:'Cat’s gone. The kick is back!',won:'You got your kick back from Cat.',lost:'Cat kept the kick until he got bored.'},
+  sleep:{open:m=>name(m.r)+' has dozed off.',hint:m=>'Shine the light on '+name(m.r)+'.',fixed:'Wide awake! What an entrance.',won:'You woke the band.',lost:'Someone slept through half the gig.'},
+  dark:{open:()=>'Who turned the lights off?',hint:()=>'Hit FILL to kick the fuse box.',fixed:'Lights! They think you planned it.',won:'You kicked the lights back on.',lost:'The lights came back by themselves.'}
+ }
+ function plan(kind,bar=4+Math.floor(Math.random()*4)){planned=kind;due=bar}
+ function maybeMishap(bar){
+  if(planned===null||mishap||outcome||ending||bars<due||closed||lit!==null||hand)return
+  const parts=sounding(bar)
+  const up=r=>rows[r].some(Boolean)&&parts.includes(partIndex[r])&&!tracks[r].mute&&(!tracks.some(t=>t.solo)||tracks[r].solo)
+  const sleepers=players.filter(up)
+  const can=['cat','sleep','dark'].filter(k=>(k!=='dark'||!career.now||career.now===6)&&(k==='cat'?up(0):k==='sleep'?sleepers.length>1:true))
+  // Cat opens the first gig. After that, never the same trouble twice running.
+  let kind=planned??(lastKind?null:'cat')
+  if(!kind){
+   const pick=can.filter(k=>k!==lastKind)
+   if(!pick.length)return
+   kind=pick[Math.floor(Math.random()*pick.length)]
+  }
+  if(!can.includes(kind))return
+  mishap={kind,r:kind==='sleep'?sleepers[Math.floor(Math.random()*sleepers.length)]:0,bar:bars,at:ctx.currentTime,solving:false}
+  lastKind=kind
+  outcome=trouble[kind].lost
+  apply()
+  say(trouble[kind].open(mishap),2)
+  paint()
+ }
+ function resolve(saved){
+  const {kind}=mishap
+  mishap=null
+  if(kind==='cat')catGone=ctx.currentTime
+  if(saved){
+   outcome=trouble[kind].won
+   react('save',.3,trouble[kind].fixed)
+  }else say(outcome,2.4)
+  apply()
+  paint()
+ }
+ function fill(){
+  if(mishap?.kind==='dark')resolve(true)
+  else react('fill',.07,'Fill! Somebody whooped.')
+ }
+ // Gigs in the career have a goal mood and a last bar. Free shows have neither.
+ const goal=()=>moods[moods.findIndex(m=>m[1]===career.gig.goal)-1][0]
+ function scene(){
+  if(!career.now||mode!=='show')return null
+  return waiting||ended?'GIG '+career.now:won?'YOU’VE GOT THEM ✓':'BAR '+Math.max(1,Math.min(bars,career.gig.bars))+' OF '+career.gig.bars+(wanted()?' / LAND 3 DROPS':' / GET THEM '+career.gig.goal)
+ }
+ function speech(){
+  if(ended&&wanted()&&!won)return (landed?'You landed '+landed+'. ':'')+'They wanted three. Hold through 4, 3, 2, 1, then let go on the arrow.'
+  if(ended)return won?(career.now===6?'We did it. Every gig. I may cry on the cables.':'They loved it. '+career.gigs[career.now].tease):'So close to competent. They needed to be '+career.gig.goal+'. Curtain down, count to four, let go.'
+  if(wanted()&&!waiting)return 'Land three drops. Drag the curtain down and hold. 4, 3, 2, 1, then let go on the arrow.'
+  if(waiting)return 'Full house. Don’t look down.\nLift the curtain when you’re ready.'
+  return 'Get them '+career.gig.goal+' by bar '+career.gig.bars+'. '+(career.now===2?'Curtain, Crunch, Echo. And drag across the stage for a spotlight.':'Same trick twice pays less. Mix it up.')
+ }
+ // Called once per bar with the set of parts that sound in it.
+ function barChange(parts){
+  const id=parts.join()
+  energy-=.035
+  if(!parts.length){say('Silence. Someone coughed.',2,false);same=0}
+  else if(lastParts!==null&&lastParts.join()===id){
+   same++
+   energy-=.012*same
+   if(same===3)say('Same again? A few are eyeing the bar.',2.4,false)
+  }else if(lastParts){
+   same=0
+   const changed=parts.filter(p=>!lastParts.includes(p)).length+lastParts.filter(p=>!parts.includes(p)).length
+   // After the first loop the arrangement is familiar. The player has to do the rest.
+   const fresh=seen.has(id)?.3:1
+   energy+=fresh*Math.min(.09,.03+.02*changed)
+   if(parts.length-lastParts.length>=3&&!closed){
+    energy+=.06*fresh
+    say(fresh===1?'More of you! They like that.':'They knew that was coming.',1.8,false)
+   }
+  }
+  seen.add(id)
+  lastParts=parts
+  if(energy<.24&&!bored&&loops)say('A few have gone to the bar. Try the curtain.',3)
+  bored=energy<.24
+  if(lit!==null&&litStep>24)energy-=.03
+  energy=Math.max(.06,Math.min(1,energy))
+ }
+ function sounding(bar){
+  const parts=new Set()
+  rows.forEach((row,r)=>{
+   if(!row.some(Boolean)||!(mix[bar]&(1<<partIndex[r])))return
+   if(tracks[r].mute||!tracks[r].volume||tracks.some(t=>t.solo)&&!tracks[r].solo)return
+   parts.add(partIndex[r])
+  })
+  return [...parts].sort((a,b)=>a-b)
+ }
+ function tick(step){
+  if(!playing||ended)return
+  if(step<lastStep){lastStep=lastBar=-1} // Drop jumps the clock.
+  if(step===lastStep)return
+  const passed=lastStep<0?1:Math.min(16,step-lastStep)
+  lastStep=step
+  const bar=Math.floor(step/16)
+  if(career.now&&!wanted()&&!won&&energy>=goal()){
+   won=true
+   say('You’ve got them! Now enjoy it.',3)
+  }
+  if(bar!==lastBar){
+   // A drop held over the last bar line still counts.
+   if(career.now&&bars>=(endBar||career.gig.bars)&&!(wanted()&&closed)){finish();return}
+   if(lastBar>=0&&bar%8===0){
+    loops++
+    if(ending){finish();return}
+   }
+   lastBar=bar
+   barChange(sounding(bar%8))
+   bars++
+   if(mishap){
+    energy=Math.max(.06,energy-.02)
+    if(bars-mishap.bar>=6&&!closed&&lit===null)resolve(false)
+   }else maybeMishap(bar%8)
+  }
+  if(lit!==null){
+   litStep+=passed
+   if(!litPaid&&litStep>=4){
+    litPaid=true
+    if(mishap?.kind==='sleep'&&mishap.r===lit)resolve(true)
+    else if(rows[lit].some(Boolean))react('light'+lit,.12,name(lit)+' gets a solo.')
+    else say(name(lit)+' has nothing to play. Awkward.')
+   }
+   if(litStep>32)say('Lovely. Now bring the band back.',2,false)
+  }
+  if(wanted()&&closed&&openAt===null){
+   if((step-target)*stepSeconds>CLOSE){
+    target+=16
+    say('Missed it. Catch the next one.',2)
+   }
+   const next=Math.floor(step/4)*4+4
+   if(next!==chanted&&next-step<=2&&next>=target-16&&next<target){
+    chanted=next
+    chant((target-next)/4,origin+next*stepSeconds)
+   }
+  }else if(closed&&openAt===null){
+   const beats=(step-closedAt)/4
+   if(beats>=12&&step%4===0)energy=Math.max(.06,energy-.03)
+   if(beats>=9)say('Any time now…',1.5,false)
+   else if(beats>=4)say('They’re leaning in. Let go!',1.5,false)
+  }
+  if(mishap&&!mishap.solving&&!closed)say(trouble[mishap.kind].hint(mishap),1,false)
+  levels.forEach((v,i)=>{
+   if(v&&!fxOn[i])react('fx'+i,i>5?.08:.05,fxNames[i][0]+fxNames[i].slice(1).toLowerCase()+'! Heads turned.')
+   fxOn[i]=!!v
+  })
+ }
+
+ // Stage moves ride on top of the saved mixer. Offline WAV rendering never calls this.
+ function level(r){
+  if(mode!=='show')return 1
+  if(closed&&drums(r))return 0
+  if(mishap&&!mishap.solving&&(mishap.kind==='cat'&&r===0||mishap.kind==='sleep'&&r===mishap.r))return 0
+  return lit===null?1:r===lit?1.25:.16
+ }
+ const muffle=()=>mode!=='show'?1:closed?.12:mishap?.kind==='dark'?.14:1
+ function apply(at=ctx?.currentTime){
+  if(!ctx||!channels.length)return
+  for(const {input,out} of channels)for(const p of [out.gain,input.frequency])p.cancelScheduledValues(ctx.currentTime)
+  updateChannels(channels,ctx,false,at)
+ }
+ function shine(r){
+  if(lit===r)return
+  lit=r
+  litStep=0
+  litPaid=false
+  apply()
+ }
+ function close(){
+  if(closed&&openAt===null)return
+  closed=true
+  openAt=null
+  closedAt=playing?(ctx.currentTime-origin)/stepSeconds:0
+  // At least two beats of warning before the 1.
+  target=Math.ceil((closedAt+8)/16)*16
+  chanted=-1
+  pulled=true
+  apply()
+  say(!playing?'Press Play first.':wanted()?'Drums out. Wait for the arrow…':'Drums out. Hold it… hold it…')
+ }
+ // Drums return on the next beat, just ahead of the attack.
+ function release(){
+  if(!closed||openAt!==null)return
+  if(!playing){closed=false;apply();return}
+  if(wanted()){letDrop();return}
+  const beat=Math.ceil((ctx.currentTime+.03-origin)/stepSeconds/4)*4
+  openAt=origin+beat*stepSeconds
+  closed=false
+  if(mishap?.kind==='cat')mishap.solving=true
+  apply(Math.max(ctx.currentTime,openAt-.02))
+  closed=true
+  const beats=(beat-closedAt)/4
+  hand=null
+  if(beats>=2){
+   hit(17,openAt)
+   if(!rows[0][beat%16]||nudgeOf(0,beat)<0||!audible(0,beat))hit(0,openAt)
+  }
+  pendingBeats=beats
+ }
+ let pendingBeats=0
+ function opened(){
+  closed=false
+  openAt=null
+  if(wanted()){apply();score();return}
+  const [amount,text]=payoff(pendingBeats)
+  // Shooing Cat pays for itself, so the gap doesn't pay as well.
+  if(mishap?.solving)resolve(true)
+  else{
+   apply()
+   if(amount)react('curtain',amount,text)
+  }
+  if(amount>.1&&!reduced)shake=6
+ }
+ function drop(){hand=null;shine(null)}
+ // Any stop lets go of the stage and leaves the mixer as the player set it.
+ function hands(){
+  hand=null
+  lit=null
+  closed=false
+  openAt=null
+  pull=0
+  lastStep=lastBar=-1
+  apply()
+ }
+ function reset(entrance=false){
+  waiting=entrance
+  won=pulled=false
+  landed=endBar=0
+  if(career.now)offer=false
+  waitedAt=performance.now()
+  energy=.3
+  ended=ending=false
+  best=null
+  loops=same=0
+  recent=[]
+  seen.clear()
+  lastParts=null
+  lastStep=lastBar=-1
+  jumpAt=-9
+  mishap=null
+  outcome=''
+  bars=0
+  catGone=-9
+  levels.forEach((v,i)=>fxOn[i]=!!v)
+  plan(surprises?career.now===1?'cat':undefined:null)
+  apply()
+  crowd.forEach(a=>a.x=a.home)
+  $('#crowdSay').textContent=waiting?'The lights go down. Someone coughs.':wanted()?'Pull the curtain down.':'Drag the light. Pull the curtain.'
+  if(waiting)cheer(.12)
+  paint()
+ }
+ async function curtainUp(){
+  if(!waiting||!await unlock()||!waiting||mode!=='show')return
+  if(!playing)start()
+ }
+ // Runs inside start(), so Play and the curtain both open the show.
+ function open(){
+  waiting=false
+  pull=1
+  hand=null
+  energy=.4
+  jumpAt=ctx.currentTime
+  hit(17,origin)
+  cheer(.45)
+  say('And they’re off! '+(wanted()?'Pull the curtain down.':'Drag the light. Pull the curtain.'),4)
+  refresh()
+ }
+ function finish(){
+  mishap=null
+  stop()
+  ended=true
+  ending=false
+  hit(17,ctx.currentTime)
+  hit(0,ctx.currentTime)
+  cheer(career.now&&!won?.1:.2+energy*.8)
+  if(career.now&&won){career.pass();offer=true}
+  $('#roomWas').textContent=!career.now?'THE ROOM: '+mood():won?'GIG '+career.now+' PASSED':wanted()?'NOT YET. DROPS: '+landed+' OF '+wanted():'NOT YET. THE ROOM: '+mood()
+  $('#bestBit').textContent=best?'Best bit: '+best.text:'No big moments yet. Pull the curtain down, wait, then let go.'
+  $('#mishapWas').textContent=outcome
+  $('#mishapWas').hidden=!outcome||Object.values(trouble).some(t=>t.fixed===best?.text)
+  say(career.now&&!won?'Polite clapping. From one of them.':'Thank you, skirting board!',9)
+  refresh()
+ }
+ function paint(){
+  $('#gigEnd').hidden=!ended
+  const on=career.now,passed=on&&ended&&won
+  $('#nextGig').hidden=!passed
+  $('#nextGig').textContent=on===6?'FREE PLAY →':'GIG '+(on+1)+' →'
+  $('#againGig').textContent=on&&!won?'TRY AGAIN':'PLAY AGAIN'
+  $('#againGig').classList.toggle('acid',!passed)
+  $('#changeBeat').hidden=!!on
+  $('#roomLine').classList.toggle('trouble',!!mishap)
+  $('#fill').classList.toggle('acid',mishap?.kind==='dark')
+  $('#livePads').hidden=ended||waiting||on>0&&on<6
+  $('#lastSong').hidden=!!on
+  $('#lastSong').textContent=ending?'LAST BARS…':'END GIG'
+  $('#lastSong').disabled=ending
+ }
+ $('#lastSong').onclick=()=>{
+  if(!playing){say('Press Play first.');return}
+  ending=true
+  say('Last time round. Go out on something big.',3)
+  paint()
+ }
+ $('#againGig').onclick=()=>$('#play').click()
+ $('#nextGig').onclick=()=>career.now===6?visit('free'):career.play(career.now+1)
+ $('#changeBeat').onclick=()=>visit('song')
+
+ // A roomful of small squeaks over a breath of noise.
+ function cheer(size){
+  if(!ctx)return
+  if(!cheerBuffer){
+   const rate=ctx.sampleRate,n=Math.ceil(rate*1.5)
+   cheerBuffer=ctx.createBuffer(1,n,rate)
+   const d=cheerBuffer.getChannelData(0)
+   let low=0,old=0
+   for(let i=0;i<n;i++){
+    const t=i/rate,env=Math.min(1,t/.08)*Math.exp(-2.6*t)
+    low+=(Math.random()*2-1-low)*.16
+    old+=(low-old)*.03
+    d[i]=(low-old)*env*.5
+   }
+   for(let k=0;k<26;k++){
+    const at=Math.random()*.8,len=.07+Math.random()*.13,f=700+Math.random()*1500,up=1+Math.random()*.7
+    let phase=0
+    for(let i=0;i<len*rate;i++){
+     const j=Math.floor(at*rate)+i,p=i/(len*rate)
+     if(j>=n)break
+     phase+=2*Math.PI*f*(1+(up-1)*p)/rate
+     d[j]+=Math.sin(phase)*Math.sin(Math.PI*p)*.07*(1-at*.6)
+    }
+   }
+  }
+  const source=ctx.createBufferSource(),gain=ctx.createGain()
+  source.buffer=cheerBuffer
+  gain.gain.value=Math.min(1,size)
+  source.connect(gain).connect(master)
+  source.start(ctx.currentTime)
+ }
+
+ const canvas=$('#stage')
+ function point(e){
+  const box=canvas.getBoundingClientRect(),k=Math.min(box.width/W,box.height/H)
+  return [(e.clientX-box.left-(box.width-W*k)/2)/k,(e.clientY-box.top-(box.height-H*k)/2)/k]
+ }
+ function aim(x){
+  lightX=Math.max(12,Math.min(W-12,x))
+  shine(players[Math.max(0,Math.min(8,Math.floor((lightX-2)/35)))])
+ }
+ function tug(y){
+  if(wanted()){
+   // The whole stage is the handle, so a thumb can start anywhere.
+   if(!closed)pull=Math.max(0,Math.min(1,(y-hand.from)/60))
+   if(pull>.5)close()
+   return
+  }
+  pull=Math.max(0,Math.min(1,(y-8)/(FLOOR-34)))
+  if(pull>.5)close()
+ }
+ canvas.onpointerdown=e=>{
+  if(e.button||hand||ended)return
+  const [x,y]=point(e)
+  if(waiting){
+   canvas.setPointerCapture(e.pointerId)
+   hand={id:e.pointerId,kind:'lift',from:y,moved:false}
+   return
+  }
+  canvas.setPointerCapture(e.pointerId)
+  hand={id:e.pointerId,kind:wanted()||y<GRAB?'curtain':'light',from:y}
+  hand.kind==='light'?aim(x):tug(y)
+ }
+ canvas.onpointermove=e=>{
+  if(hand?.id!==e.pointerId)return
+  const [x,y]=point(e)
+  if(hand.kind==='lift'){
+   if(Math.abs(y-hand.from)>4)hand.moved=true
+   pull=Math.max(0,Math.min(1,1-(hand.from-y)/70))
+  }else hand.kind==='light'?aim(x):tug(y)
+ }
+ canvas.onpointerup=canvas.onpointercancel=canvas.onlostpointercapture=e=>{
+  if(hand?.id!==e.pointerId)return
+  if(hand.kind!=='lift'){letGo();return}
+  // A tap or a decent pull raises it. A small tug lets it fall back.
+  const go=e.type==='pointerup'&&(!hand.moved||pull<.6)
+  hand=null
+  if(go)curtainUp()
+ }
+ function letGo(){
+  const kind=hand?.kind
+  hand=null
+  if(kind==='light')drop()
+  else release()
+ }
+ canvas.oncontextmenu=e=>e.preventDefault()
+ canvas.onkeydown=e=>{
+  if(ended)return
+  if(waiting){
+   if(['ArrowUp','Enter'].includes(e.key)&&!e.repeat){e.preventDefault();curtainUp()}
+   return
+  }
+  const side=wanted()?0:{ArrowLeft:-1,ArrowRight:1}[e.key]
+  if(side){
+   e.preventDefault()
+   if(hand&&hand.id!=='light')return
+   hand={id:'light',kind:'light'}
+   const at=lit===null?(side>0?0:8):Math.max(0,Math.min(8,players.indexOf(lit)+side))
+   aim(at*35+18)
+  }else if(e.key==='ArrowDown'){
+   e.preventDefault()
+   if(hand&&hand.id!=='pull')drop()
+   if(e.repeat&&!hand)return
+   hand={id:'pull',kind:'curtain',from:0}
+   tug(FLOOR)
+  }else if(e.key==='ArrowUp'&&hand?.id==='light')letGo()
+ }
+ canvas.onkeyup=e=>{if(e.key==='ArrowDown'&&hand?.id==='pull')letGo()}
+ canvas.onblur=()=>{if(typeof hand?.id==='string')letGo()}
+
+ // Heads seen from behind. want is how lively the room must be before this one joins in.
+ const crowd=Array.from({length:42},(_,i)=>{
+  const row=i%3
+  const home=Math.floor(i/3)*22+row*8
+  return {row,home,x:home,kind:(i*7)%5,want:((i*37)%42)/42,beat:(i*13)%10/10}
+ })
+ function head(c,a,x,y,arms,ink,coat){
+  // A dark outline keeps the rows apart.
+  for(const [d,color] of [[1,'#0b0d09'],[0,ink]]){
+   c.fillStyle=color
+   const box=(dx,dy,w,h)=>c.fillRect(Math.round(x+dx)-d,Math.round(y+dy)-d,w+2*d,h+2*d)
+   if(!d)c.fillStyle=coat
+   box(-6,10,12,2);box(-8,12,16,4);box(-9,15,18,30)
+   c.fillStyle=color
+   box(-5,-1,10,10);box(-7,1,14,6)
+   if(a.kind===0){for(const e of [-11,4]){box(e+1,-7,5,7);box(e,-6,7,5)}} // mouse
+   else if(a.kind===1){box(-5,-12,3,11);box(2,-12,3,11);box(-6,-10,1,6);box(5,-10,1,6)} // rabbit
+   else if(a.kind===2)for(let k=0;k<3;k++){box(-7,-5+k*2,1+k*2,2);box(6-k*2,-5+k*2,1+k*2,2)} // cat
+   else if(a.kind===3){box(-7,-4,5,5);box(2,-4,5,5);box(-9,2,18,4)} // frog
+   else{box(-1,-6,2,5);box(1,-5,3,2);box(-3,-3,6,2)} // bird
+   if(arms){box(-12,-4,3,15);box(9,-4,3,15);box(-10,11,4,4);box(6,11,4,4)}
+  }
+ }
+ // Cat sits on whoever plays the kick, then bolts when the curtain goes up.
+ function drawCat(c,now,ms){
+  const here=mishap?.kind==='cat',left=now-catGone
+  if(!here&&left>.7)return
+  const rise=here&&!reduced?Math.min(1,(now-mishap.at)/.35):1
+  const x=Math.round(3+players.indexOf(0)*35-(here?0:left*110)),y=Math.round(FLOOR-46*rise)
+  const box=(dx,dy,w,h)=>c.fillRect(x+dx,y+dy,w,h)
+  for(const [ink,d] of [['#8a9180',1],['#0a0b09',0]]){
+   c.fillStyle=ink
+   const b=(dx,dy,w,h)=>box(dx-d,dy-d,w+2*d,h+2*d)
+   for(let k=0;k<4;k++){b(5,-7+k*2,1+k*2,2);b(28-k*2,-7+k*2,1+k*2,2)}
+   b(4,0,26,15);b(7,15,20,15)
+   b(28,20+(Math.floor(ms/300)%2&&!reduced?-3:0),9,3)
+   b(8,28,8,8);b(19,28,8,8)
+  }
+  c.fillStyle='#ffda55'
+  const blink=!reduced&&ms%2600<120
+  box(8,blink?7:4,6,blink?1:5);box(20,blink?7:4,6,blink?1:5)
+  if(!blink){c.fillStyle='black';box(10,4,2,5);box(22,4,2,5)}
+  c.fillStyle='#ff92bc';box(16,10,2,1)
+ }
+ function drawCrowd(c,tick,ms,now,dt){
+  const roar=ended&&(!career.now||won)||!waiting&&now-jumpAt<1.3
+  const thump=reduced||closed?0:Math.max(0,1-(now-band[0].last)/.24)
+  const beat=playing&&!reduced?Math.abs(Math.sin(tick*Math.PI/4)):0
+  for(let row=0;row<3;row++)for(const a of crowd)if(a.row===row){
+   const keen=energy-a.want*.8
+   // The least keen wander to the thimble on the right and come back when it picks up.
+   const target=!ended&&playing&&keen<-.22?289+(a.home%26):a.home
+   a.x+=Math.max(-26*dt,Math.min(26*dt,target-a.x))
+   const away=Math.abs(a.x-a.home)>3
+   let up=away?0:thump*(1+Math.min(1,energy*1.3)*3)
+   if(!away&&keen>.3)up=Math.max(up,beat*(3+energy*7))
+   if(roar&&!away&&!reduced)up=Math.max(up,9*Math.abs(Math.sin(ms/95+a.beat*6)))
+   if(closed&&openAt===null)up=-2
+   const arms=!away&&(roar||keen>.42)
+   const glow=roar&&!away&&a.beat>.5
+   const ink=glow?acid:['#474d42','#677060','#959d8c'][row],coat=glow?'#6f9628':['#24281f','#363c31','#4d5447'][row]
+   head(c,a,a.x+8,FLOOR+16+row*17-up,arms,ink,coat)
+  }
+ }
+ function draw(c,tick,ms){
+  const now=ctx?.currentTime??0
+  const dt=Math.min(.1,Math.max(0,(ms-drawn)/1000))
+  drawn=ms
+  if(openAt!==null&&now>=openAt-.02)opened()
+  const step=Math.floor(tick),bar=Math.floor(step/16)%8
+  tick>=0&&playing&&gigTick(step)
+  if(waiting){if(!hand)pull=Math.min(1,pull+dt*5)}
+  else if(wanted()&&closed&&openAt===null)pull=Math.min(1,pull+dt*6)
+  else if(!(hand?.kind==='curtain'))pull=closed?Math.max(0,pull-dt*.6):Math.max(0,pull-dt*6)
+  if(lit===null&&!hand&&!mishap)players=audible(9,step)&&hasLayer()?[0,1,2,9,10,11,12,13,14]:[0,1,2,3,4,5,6,7,8]
+  const t=reduced?0:tick
+  c.save()
+  if(shake>0){c.translate(Math.round(Math.sin(ms)*shake/2),Math.round(Math.cos(ms*1.7)*shake/2));shake-=dt*18}
+  c.fillStyle='#050605'
+  c.fillRect(-4,-4,W+8,H+8)
+  // Skirting board, plug socket and the mousehole behind the stage.
+  c.fillStyle='#12140f'
+  c.fillRect(0,14,W,FLOOR-14)
+  c.fillStyle='#1d2019'
+  for(const y of [24,28,98])c.fillRect(0,y,W,1)
+  c.fillStyle='#050605'
+  c.fillRect(118,46,84,FLOOR-46);c.fillRect(126,38,68,8);c.fillRect(138,32,44,6)
+  c.strokeStyle='#2c3027'
+  c.strokeRect(18.5,42.5,30,26)
+  c.fillStyle='#2c3027'
+  c.fillRect(27,50,3,6);c.fillRect(37,50,3,6);c.fillRect(31,60,5,3)
+  trace(c,W,58,22)
+  for(let i=0;i<2;i++){
+   c.save()
+   c.translate(i?186:134,0)
+   if(!i)c.scale(-1,1)
+   const frame=Math.floor(t*(energy>.65?4:2)+i*8)%24
+   const hop=playing&&!reduced?Math.round((5+energy*10)*Math.abs(Math.sin(t*Math.PI/4+i*1.57))):0
+   c.globalCompositeOperation='lighten'
+   if(mouse.naturalWidth)c.drawImage(mouse,frame%8*64,Math.floor(frame/8)*48,64,48,12,22-hop,96,72)
+   c.restore()
+  }
+  if(lit!==null){
+   c.fillStyle='#0009'
+   c.fillRect(0,14,W,FLOOR-14)
+   const x=players.indexOf(lit)*35+20
+   c.fillStyle='#beff4530'
+   c.beginPath();c.moveTo(x-5,14);c.lineTo(x+5,14);c.lineTo(x+25,FLOOR);c.lineTo(x-25,FLOOR);c.fill()
+  }
+  players.forEach((r,i)=>{
+   const on=(audible(r,step)||r===lit)&&rows[r].some(Boolean)
+   if(mishap?.kind==='sleep'&&mishap.r===r){
+    c.globalAlpha=.75
+    c.drawImage(band[r].context.canvas,4+i*35,FLOOR-11,32,11)
+    c.fillStyle='white'
+    for(let z=0;z<3;z++){
+     const f=reduced?z/3:(ms/1600+z/3)%1,zx=Math.round(22+i*35+f*9),zy=Math.round(FLOOR-16-f*30)
+     c.globalAlpha=1-f*.8
+     c.fillRect(zx,zy,5,1);c.fillRect(zx+3,zy+1,1,1);c.fillRect(zx+2,zy+2,1,1);c.fillRect(zx+1,zy+3,1,1);c.fillRect(zx,zy+4,5,1)
+    }
+    return
+   }
+   c.globalAlpha=lit===r?1:!on?.24:lit===null?1:.35
+   if(lit===r)c.drawImage(band[r].context.canvas,i*35-2,FLOOR-31,48,30)
+   else c.drawImage(band[r].context.canvas,4+i*35,FLOOR-21)
+  })
+  c.globalAlpha=1
+  drawCat(c,now,ms)
+  if(mishap?.kind==='dark'){
+   c.fillStyle=!reduced&&Math.floor(ms/90)%23===0?'#0008':'#000d'
+   c.fillRect(0,14,W,FLOOR-14)
+  }
+  // The curtain covers the band. The crowd stays in view and waits.
+  const drop=14+pull*(FLOOR-14)
+  for(let x=0;x<W;x+=10){
+   c.fillStyle=x/10%2?'#6f9628':'#547319'
+   c.fillRect(x,0,10,Math.round(drop-(x/10%2?0:3)))
+  }
+  c.fillStyle=acid
+  c.fillRect(0,Math.round(drop)-1,W,2)
+  const pullY=Math.round(drop)
+  c.fillRect(157,pullY,6,8)
+  c.fillRect(154,pullY+8,12,3)
+  if(!waiting&&(!playing||!best&&!closed&&Math.floor(ms/420)%2))c.fillRect(158,pullY+13,4,4)
+  if(wanted()&&closed&&openAt===null)drawCount(c)
+  else if(wanted()&&playing&&!pulled){
+   const dip=reduced?0:Math.round(3*Math.abs(Math.sin(ms/350)))
+   c.fillStyle='#0a0b09'
+   c.fillRect(144,40,32,34)
+   c.fillStyle='white'
+   c.fillRect(156,44+dip,8,9)
+   for(let k=0;k<6;k++)c.fillRect(149+k*2,53+k*2+dip,22-k*4,2)
+  }
+  if(waiting){
+   // Light leaks under the hem and an arrow points the way up.
+   const lift=reduced?0:Math.round(3*Math.abs(Math.sin(ms/350)))
+   c.fillStyle='#0a0b09'
+   c.fillRect(144,62,32,34)
+   c.fillStyle='white'
+   for(let k=0;k<6;k++)c.fillRect(159-k*2,68+k*2-lift,2+k*4,2)
+   c.fillRect(156,80-lift,8,9)
+  }
+  c.fillRect(0,FLOOR,W,2)
+  // The bar: a thimble under a small lamp.
+  c.fillStyle='#171a14'
+  c.fillRect(0,FLOOR+2,W,H-FLOOR)
+  c.fillStyle='#ffc46b'
+  c.fillRect(303,FLOOR+7,10,9);c.fillRect(301,FLOOR+15,14,2)
+  c.fillStyle='#171a14'
+  for(let y=0;y<2;y++)for(let x=0;x<3;x++)c.fillRect(305+x*3,FLOOR+9+y*3,1,1)
+  drawCrowd(c,tick,ms,now,dt)
+  // Somebody always brings a lighter.
+  if(mishap?.kind==='dark')for(let i=0;i<9;i++){
+   c.fillStyle=(Math.floor(ms/180)+i)%4||reduced?'#ffda55':'#ff9a3d'
+   c.fillRect(20+i*33,FLOOR+10+i*17%29,2,4)
+  }
+  if(waiting){
+   // House lights fade as you arrive.
+   c.globalAlpha=reduced?.55:Math.min(.55,(performance.now()-waitedAt)/1400)
+   c.fillStyle='#050605'
+   c.fillRect(0,FLOOR+2,W,H-FLOOR)
+   c.globalAlpha=1
+  }
+  c.restore()
+  paintMeter(dt)
+  const m=waiting?'HOUSE FULL':ended?'GIG OVER':wanted()?'DROPS '+landed+' / '+wanted():mood()
+  if($('#mood').textContent!==m)$('#mood').textContent=m
+ }
+ // The strip above lesson 1 is a small view of tonight's stage. Parts walk on. The audience gathers.
+ const SW=320,SH=46,BOARDS=27
+ let turnout=0,stripAt=0,guests=[],walk=[]
+ function book(){
+  turnout=stripAt=0
+  walk=Array.from({length:9},(_,r)=>({x:r<5?-34:SW+2}))
+  guests=Array.from({length:30},(_,i)=>({x:SW+14,home:9+((i*11)%30)*10.4,kind:(i*7)%5,beat:(i*13)%10/10}))
+ }
+ function progress(){
+  const did=x=>x?1:0
+  // Later gigs start half full, because the band is already known.
+  const at={guide:()=>(lesson+did(rows[lesson].some(Boolean)))*1.6,cast:()=>8+2*did(rows.slice(5,9).some(r=>r.some(Boolean))),
+   effects:()=>5+2.5*(fxLesson+did(tried)),mutate:()=>5+5*did(tried&&!mutations.previewing()),collection:()=>5+5*did(tried),song:()=>10}[mode]
+  turnout=Math.max(turnout,at?at():0)
+  return 1+Math.round(turnout/10*29)
+ }
+ const strip=$('#strip').getContext('2d')
+ function drawStrip(ms){
+  const on=learning&&sessionKind==='beat'&&mode!=='show'&&mode!=='intro'
+  $('#tonight').hidden=!on
+  if(!on)return
+  const c=strip,dt=stripAt?Math.min(.25,(ms-stripAt)/1000):0,now=ctx?.currentTime??0
+  stripAt=ms
+  const count=progress(),here=rows.slice(0,9).filter(r=>r.some(Boolean)).length
+  const step=(from,to,speed)=>reduced?to:from+Math.max(-speed*dt,Math.min(speed*dt,to-from))
+  c.fillStyle='#0a0b09'
+  c.fillRect(0,0,SW,SH)
+  for(let x=0;x<SW;x+=10){c.fillStyle=x/10%2?'#2a3a10':'#1f2b0c';c.fillRect(x,0,10,BOARDS)}
+  walk.forEach((p,r)=>{
+   const spot=4+r*35,playingPart=rows[r].some(Boolean),off=r<5?-34:SW+2
+   if(!playingPart||Math.abs(p.x-spot)>1){
+    // Tape marks where the next one stands.
+    c.fillStyle='#5d7a2a'
+    for(let k=0;k<5;k++){c.fillRect(spot+14+k,BOARDS-7+k,1,1);c.fillRect(spot+18-k,BOARDS-7+k,1,1)}
+   }
+   p.x=step(p.x,playingPart?spot:off,170)
+   if(p.x===off)return
+   const moving=p.x!==(playingPart?spot:off)
+   c.drawImage(band[r].context.canvas,Math.round(p.x),BOARDS-20-(moving&&Math.floor(ms/110)%2?2:0))
+  })
+  c.fillStyle=acid
+  c.fillRect(0,BOARDS,SW,1)
+  const thump=reduced?0:Math.max(0,1-(now-band[0].last)/.24)*2
+  guests.forEach((g,i)=>{
+   if(i>=count&&g.x>SW)return
+   g.x=step(g.x,i<count?g.home:SW+14,170)
+   const moving=g.x!==g.home&&!reduced
+   const bob=moving?Math.floor(ms/120+i)%2*2:g.beat>.3?thump:0
+   head(c,g,g.x,BOARDS+10+i%2*3-bob,false,i%2?'#959d8c':'#677060',i%2?'#4d5447':'#363c31')
+  })
+  const text=count+(count>=30?' WAITING. FULL HOUSE':' WAITING')
+  if($('#queue').textContent!==text){
+   $('#queue').textContent=text
+   $('#strip').setAttribute('aria-label',here+' of the band on stage. '+count+' in the audience.')
+  }
+ }
+ // 4, 3, 2, 1, then an arrow when it's time to let go.
+ function drawCount(c){
+  const left=(target-heard())/4,n=Math.ceil(left)
+  c.fillStyle='#0a0b09'
+  c.fillRect(134,34,52,60)
+  if(left<=.12){
+   c.fillStyle=acid
+   c.fillRect(130,30,60,68)
+   c.fillStyle='black'
+   for(let k=0;k<10;k++)c.fillRect(159-k*2,38+k*2,2+k*4,2)
+   c.fillRect(153,58,14,30)
+  }else if(n>4){
+   c.fillStyle='#959d8c'
+   for(let k=0;k<3;k++)c.fillRect(146+k*11,62,5,5)
+  }else{
+   c.fillStyle=n===1?acid:'white'
+   const bits=[[2,6,2,2,7],[7,1,7,4,7],[7,1,7,1,7],[5,5,7,1,1]][n-1]
+   bits.forEach((row,y)=>{for(let x=0;x<3;x++)if(row&(4>>x))c.fillRect(145+x*10,39+y*10,10,10)})
+  }
+ }
+ // The bar is the crowd's energy. In gig 1 it's drops landed. The notch is what this gig needs.
+ let meterAt=0,meterText=''
+ function paintMeter(dt){
+  const level=wanted()?landed/wanted():energy
+  meterAt=reduced||Math.abs(level-meterAt)<.002?level:meterAt+(level-meterAt)*Math.min(1,dt*7)
+  const full=Math.round(meterAt*1000)/10,mark=career.now&&!wanted()?goal()*100:0
+  const text=full+'/'+mark+won+wanted()
+  if(text===meterText)return
+  meterText=text
+  const box=$('#meter'),notch=box.querySelector('b')
+  box.querySelector('i').style.width=full+'%'
+  notch.hidden=!mark
+  notch.style.left=mark+'%'
+  box.classList.toggle('won',won)
+  box.classList.toggle('thirds',wanted()===3)
+  box.setAttribute('aria-valuenow',Math.round(level*100))
+ }
+ let drawn=0
+ const gigTick=tick
+ function started(){
+  if(mode!=='show')return
+  if(waiting)open()
+  else if(ended){reset();refresh()}
+ }
+ book()
+ // A ready-made beat, for tests and in case a stored one won't load.
+ function demo(){
+  const demo=[[0,3,8,10],[4,12],[0,2,4,6,8,10,12,14],[6,14],[15],[0,8],[0,3,6,10],[12],[4]]
+  demo.forEach((steps,r)=>rows[r].forEach((_,c)=>rows[r][c]=steps.includes(c)))
+ }
+ return {landed:()=>landed,verdict:()=>verdict,scene,speech,demo,tick,fill,book,strip:drawStrip,curtainUp,plan,level,muffle,draw,hands,reset,started,paint,react,close,release,solo:()=>mode==='show'?lit:null,shine,
+  state:()=>({won,bars,waiting:waiting&&mode==='show',crowd:1+Math.round(turnout/10*29),energy,ended,ending,closed,opening:openAt,lit,best,loops,mood:mood(),mishap:mishap?.kind??null,who:mishap?.r,outcome})}
+})()
+songs.paint()
+</script>
+<script>// The opening from the original video. The title builds, bursts into blocks, then the drum machine draws itself.
+// Nothing here blocks a tap. Reduced motion gets the finished picture.
+const opening=(()=>{
+ const U=8,COLS=47,ROWS=29,END=3
+ const canvas=$('#headline')
+ canvas.width=COLS*U
+ canvas.height=ROWS*U
+ const c=canvas.getContext('2d')
+ // x and y are in letter pixels, as the old still title had them.
+ const word=(text,x,y,gap,ink)=>[...text].map((ch,i)=>({ch,x:x+i*gap,y,ink})).filter(l=>l.ch!==' ')
+ const make=word('MAKE A',0,0,6,'white'),big=word('BIG',0,9,6,acid),fat=word('FAT',24,9,6,acid),beat=word('BEAT',0,18,12,'white')
+ const all=[...make,...big,...fat,...beat]
+ const clamp=x=>Math.max(0,Math.min(1,x))
+ const ease=x=>1-(1-clamp(x))**3
+ // Past the mark, then back.
+ const spring=x=>x>=1?1:1+2.7*(x-1)**3+1.7*(x-1)**2
+ function letter(g,l,{x=l.x,y=l.y,sx=1,sy=1,fat=0}={}){
+  g.fillStyle=l.ink
+  const cx=x+2.5,cy=y+3.5
+  glyphs[l.ch].forEach((bits,j)=>{for(let i=0;i<5;i++)if(bits&(16>>i)){
+   const left=Math.round((cx+(i-2.5)*sx-fat)*U),right=Math.round((cx+(i-1.5)*sx+fat)*U)
+   const top=Math.round((cy+(j-3.5)*sy-fat)*U),bottom=Math.round((cy+(j-2.5)*sy+fat)*U)
+   g.fillRect(left,top,Math.max(1,right-left),Math.max(1,bottom-top))
+  }})
+ }
+ function title(t){
+  c.clearRect(0,0,canvas.width,canvas.height)
+  make.forEach((l,i)=>{
+   const p=(t-i*.11)/.2
+   if(p<=0)return
+   if(i<4)letter(c,l,{y:l.y-9*(1-spring(p)),sy:1+.6*(1-clamp(p))})
+   else letter(c,l,{sx:Math.max(.12,spring(p)),sy:Math.max(.12,spring(p))})
+  })
+  if(t>.75)for(const l of big){
+   const p=(t-.83)/.3
+   letter(c,l,{sy:p<0?.1:.1+.9*spring(p)})
+  }
+  if(t>1.15)for(const l of fat){
+   const swell=ease((t-1.15)/.14),slim=ease((t-1.8)/.2)
+   letter(c,l,{fat:.5*swell*(1-slim),sy:.5+.5*swell})
+  }
+  if(t>1.75){
+   const grow=ease((t-1.75)/.2),apart=ease((t-1.98)/.75)
+   if(t<2){
+    c.fillStyle='white'
+    const r=3.4*grow
+    for(let y=-r;y<r;y+=.5){
+     const w=Math.sqrt(Math.max(0,r*r-y*y))*1.1
+     c.fillRect(Math.round((20.5-w)*U),Math.round((21.5+y)*U),Math.round(2*w*U),U/2)
+    }
+   }else beat.forEach((l,i)=>letter(c,l,{x:18+(l.x-18)*(.16+.84*apart),fat:.9*(1-ease((t-2)/.4))}))
+   if(t<END){
+    const load=clamp((t-1.95)/.85)
+    c.strokeStyle='#777a72'
+    c.lineWidth=2
+    c.strokeRect(1,27*U,13*U,10)
+    c.fillStyle='white'
+    c.fillRect(5,27*U+4,Math.round((13*U-8)*load),3)
+   }
+  }
+ }
+ // Letters fill in to blocks, then shrink away.
+ let overlay=null,g=null,burstAt=null,buildAt=null,begun=null
+ function burst(t){
+  g.clearRect(0,0,canvas.width,canvas.height)
+  all.forEach((l,i)=>{
+   const start=.02+(i*7%5)*.025,p=clamp((t-start-.07)/.24)
+   if(t<start){letter(g,l);return}
+   const s=1-p*p
+   if(s<=0)return
+   g.fillStyle=l.ink
+   g.fillRect(Math.round((l.x+2.5-3*s)*U),Math.round((l.y+3.5-4*s)*U),Math.round(6*s*U),Math.round(8*s*U))
+  })
+ }
+ function play(){begun=null;if(reduced)title(99)}
+ function leave(){
+  if(reduced||$('#intro').hidden)return
+  const box=canvas.getBoundingClientRect?.()
+  if(!box)return
+  if(!overlay){
+   overlay=document.createElement('canvas')
+   overlay.id='burst'
+   overlay.width=canvas.width
+   overlay.height=canvas.height
+   overlay.setAttribute('aria-hidden','true')
+   g=overlay.getContext('2d')
+   document.body.append(overlay)
+  }
+  for(const k of ['left','top','width','height'])overlay.style[k]=box[k]+'px'
+  overlay.hidden=false
+  burstAt=performance.now()
+  burst(0)
+ }
+ function build(){
+  if(reduced)return
+  buildAt=performance.now()
+  document.body.classList.add('building')
+ }
+ function finish(){
+  if(buildAt===null)return
+  buildAt=null
+  document.body.classList.remove('building')
+ }
+ // Tapping ahead skips the rest.
+ document.addEventListener('pointerdown',finish)
+ cells.forEach((row,r)=>{
+  pads[r].style.setProperty('--at',(.8+r*.15)+'s')
+  row.forEach((b,i)=>b.style.setProperty('--at',(.5+i*.065)+'s'))
+ })
+ numbers.forEach((n,i)=>n.style.setProperty('--at',(1.25+i*.05)+'s'))
+ function tick(ms){
+  if(burstAt!==null){
+   const t=(performance.now()-burstAt)/1000
+   if(t>.45){burstAt=null;overlay.hidden=true}
+   else burst(t)
+  }
+  if(buildAt!==null&&performance.now()-buildAt>2500)finish()
+  if(mode!=='intro'||reduced)return
+  begun??=ms
+  const t=(ms-begun)/1000
+  if(t<END+.2)title(t)
+ }
+ // Mouse walks on once FAT has landed.
+ const walk=ms=>reduced||begun===null?0:Math.max(0,Math.min(1,1-(ms-begun-1500)/600))
+ play()
+ return {play,leave,build,tick,walk}
+})()
+// The last script starts the loop, so everything it draws exists.
+requestAnimationFrame(animate)
 </script>
 </html>
