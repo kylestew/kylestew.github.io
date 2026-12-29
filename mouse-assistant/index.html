@@ -276,8 +276,8 @@ body.expanded main{position:fixed;inset:0;background:#080908;z-index:5;margin:0;
 /* Second lesson and shared studio */
 #answers{flex-wrap:wrap}
 #answers button{flex:auto;min-height:46px}
-#files,#livePads,#keys{display:flex;gap:5px;margin:8px 0}
-#files button,#livePads button,#keys button{flex:1;min-width:0}
+#files,#livePads,#gigPads,#keys{display:flex;gap:5px;margin:8px 0}
+#files button,#livePads button,#gigPads button,#keys button{flex:1;min-width:0}
 #files button{padding:7px;font-size:12px;min-height:34px}
 #notice{color:var(--lime);font-size:12px}
 nav{grid-template-columns:repeat(7,minmax(0,1fr))}
@@ -557,14 +557,6 @@ body[data-mode=mutate] #mutActions{position:static;scroll-margin-bottom:115px}
 #roomLine.trouble{color:#ffab77}
 #mishapWas{color:#ffab77}
 
-/* Tonight's stage stays in view through lesson 1. */
-#tonight{width:min(100%,543px);margin:0 auto 10px}
-#tonight>div{display:flex;justify-content:space-between;gap:8px;margin-bottom:3px}
-#tonight small{font-size:11px}
-#queue{color:#c9cdc2}
-#strip{display:block;width:100%;height:auto;background:#0a0b09;border:1px solid var(--line)}
-@media(orientation:landscape) and (max-height:510px){#tonight{width:264px;margin-bottom:5px}#tonight>div{display:none}}
-
 /* The six gigs on the home screen. */
 #answers #yes{flex:1 0 100%}
 #gigs{display:grid;grid-template-columns:repeat(6,1fr);gap:6px;width:100%}
@@ -577,14 +569,18 @@ body[data-mode=mutate] #mutActions{position:static;scroll-margin-bottom:115px}
 #meter b{position:absolute;top:-4px;bottom:-4px;width:3px;margin-left:-1px;background:var(--lime);outline:1px solid black}
 #meter.won i{background:var(--lime)}
 #meter.won b{background:white}
-#meter.thirds:after{content:'';position:absolute;inset:0;background:linear-gradient(90deg,transparent calc(33.33% - 1px),var(--line) 0,var(--line) calc(33.33% + 1px),transparent 0,transparent calc(66.66% - 1px),var(--line) 0,var(--line) calc(66.66% + 1px),transparent 0)}
+/* Gig 1's two held controls. */
+#gigPads button{min-height:56px;touch-action:none;-webkit-touch-callout:none}
+#gigPads [aria-pressed=true]{border-color:var(--lime)}
+#fillPad[aria-pressed=true]{background:var(--lime);color:black}
+#wreckPad{background:linear-gradient(0deg,#6f9628 var(--level,0%),#141613 0)}
 
 /* Gig 1 draws itself, as in the original video. */
 #burst{position:fixed;z-index:9;pointer-events:none}
 @media(prefers-reduced-motion:no-preference){
  .building #grid{position:relative}
  .building #grid:before{content:'';position:absolute;inset:-4px;border:1px solid #aaa;pointer-events:none;animation:frame 2.4s backwards .25s}
- .building :is(#tonight,.tools){animation:unfold .25s steps(5) backwards .35s}
+ .building .tools{animation:unfold .25s steps(5) backwards .35s}
  .building #grid .hit{animation:column .2s backwards var(--at)}
  .building #grid .pad{animation:label .34s steps(8) backwards var(--at)}
  .building #grid .num{animation:number .25s steps(4) backwards var(--at)}
@@ -618,10 +614,6 @@ body[data-mode=mutate] #mutActions{position:static;scroll-margin-bottom:115px}
 <canvas id="headline" width="376" height="232" aria-label="Make a big fat beat"></canvas></div>
 <div class="portrait"><canvas width="100" height="76" aria-label="Mouse Assistant"></canvas></div>
 </div>
-</section>
-<section id="tonight" hidden aria-label="Tonight’s gig">
-<div><small>TONIGHT’S GIG</small><small id="queue"></small></div>
-<canvas id="strip" width="320" height="46" role="img"></canvas>
 </section>
 <section id="studio" hidden>
 <nav hidden aria-label="Studio">
@@ -686,6 +678,7 @@ body[data-mode=mutate] #mutActions{position:static;scroll-margin-bottom:115px}
 <div id="meter" role="meter" aria-label="Crowd energy" aria-valuemin="0" aria-valuemax="100"><i></i><b hidden></b></div>
 <div id="roomLine"><span id="crowdSay" role="status"></span><small id="mood"></small></div>
 <div id="gigEnd" hidden><small id="roomWas"></small><span id="bestBit"></span><span id="mishapWas" hidden></span><button id="nextGig" class="acid" hidden></button><button id="againGig" class="acid">PLAY AGAIN</button><button id="changeBeat">CHANGE THE SONG</button></div>
+<div id="gigPads" hidden><button id="fillPad" aria-pressed="false">HOLD: FILL</button><button id="wreckPad" aria-pressed="false" title="Hold and drag up, then let go"><span>HOLD ↕ WRECK</span></button></div>
 <div id="livePads"><button id="fill">FILL</button><button id="shout">VOCAL</button><button id="drop">BAR 5 →</button><button id="lastSong">END GIG</button></div>
 </div>
 </section>
@@ -880,7 +873,7 @@ const talker=(()=>{
  |paperwork PEY1PERWERK|part PAA1RT|pass PAE1S|pattern PAE1TERN|pay PEY1|percent PERSEH1NT|pick PIH1K|plan PLAE1N|play PLEY1|polite PAHLAY1T|practically PRAE1KTIHKLIY|practise PRAE1KTIHS|prefer PRIHFER1|press PREH1S|probably PRAA1BAHBLIY|proper PRAA1PER|pull PUH1L|punch PAH1NCH|push PUH1SH|put PUH1T|quick KWIH1K|quiet KWAY1AHT|quit KWIH1T|rabbit RAE1BIHT|rattle RAE1TAHL|ready REH1DIY|refuse RIHFYUW1Z|rent REH1NT|repeat RIHPIY1T|respectable RIHSPEH1KTAHBAHL|rest REH1ST|review RIHVYUW1|rhythm RIH1DHAHM|right RAY1T|rise RAY1Z|roll ROW1L|room RUW1M|round RAW1ND|row ROW1|rude RUW1D|rudiments RUW1DIHMAHNTS
  |safe SEY1F|said SEH1D|same SEY1M|saturate SAE1CHEREYT|compress KAHMPREH1S|save SEY1V|second SEH1KAHND|see SIY1|send SEH1ND|shakes SHEY1KS|shame SHEY1M|shape SHEY1P|share SHEH1R|sharp SHAA1RP|shine SHAY1N|should SHUHD|shout SHAW1T|show SHOW1|silence SAY1LAHNS|six SIH1KS|skirting SKER1TIHNG|sleep SLIY1P|slot SLAA1T|slow SLOW1|slug SLAH1G|small SMAO1L|smell SMEH1L|snare SNEH1R|so SOW1|soft SAO1FT|solo SOW1LOW|soloist SOW1LOWIHST|some SAHM|somebody SAH1MBAHDIY|someone SAH1MWAHN|something SAH1MTHIHNG|somewhere SAH1MWEHR|song SAO1NG|soon SUW1N|sound SAW1ND|space SPEY1S|spice SPAY1S|spotlight SPAA1TLAYT|square SKWEH1R|stage STEY1JH|star STAA1R|start STAA1RT|steady STEH1DIY|step STEH1P|stink STIH1NGK|stinky STIH1NGKIY|stop STAA1P|straight STREY1T|strong STRAO1NG|stutter STAH1TER|suggest SAHJHEH1ST|surprise SERPRAY1Z|swap SWAA1P|switch SWIH1CH|synth SIH1NTH
  |take TEY1K|tap TAE1P|teeth TIY1TH|tell TEH1L|tension TEH1NSHAHN|than DHAEN|thank THAE1NGK|that DHAE1T|that's DHAE1TS|that'll DHAE1TAHL|the DHAH|their DHEHR|them DHEHM|themselves DHEHMSEH1LVZ|then DHEH1N|there DHEHR|they DHEY|they're DHEHR|they've DHEYV|thin THIH1N|think THIH1NGK|this DHIHS|thought THAO1T|threatening THREH1TAHNIHNG|three THRIY1|through THRUW|throw THROW1|tick TIH1K|time TAY1M|tiny TAY1NIY|tip TIH1P|to TUW|tone TOW1N|tonight TAHNAY1T|too TUW1|top TAA1P|touch TAH1CH|tour TUH1R|trick TRIH1K|trouble TRAH1BAHL|true TRUW1|try TRAY1|trying TRAY1IHNG|tune TUW1N|turn TER1N|twice TWAY1S|twin TWIH1N|two TUW1
- |under AH1NDER|undo AHNDUW1|until AHNTIH1L|up AH1P|unlock AHNLAA1K|unreasonable AHNRIY1ZAHNAHBAHL|us AHS|very VEH1RIY|vocal VOW1KAHL|voice VOY1S|wait WEY1T|want WAA1NT|warranty WAO1RAHNTIY|was WAHZ|water WAO1TER|way WEY1|we WIY|we'd WIYD|we're WIYR|we've WIYV|we'll WIYL|weird WIH1RD|what WAH1T|when WEHN|where WEH1R|while WAY1L|who HHUW1|whoop WUW1P|will WIHL|with WIHTH|wobble WAA1BAHL|woke WOW1K|won't WOW1NT|word WER1D|work WER1K|worse WER1S|worst WER1ST|would WUHD|write RAY1T|yet YEH1T|you YUW|you'd YUWD|you'll YUWL|you're YUHR|you've YUWV|your YUHR|yours YUH1RZ
+ |wreck REH1K|creatures KRIY1CHERZ|comes KAH1MZ|nearly NIH1RLIY|what's WAH1TS|under AH1NDER|undo AHNDUW1|until AHNTIH1L|up AH1P|unlock AHNLAA1K|unreasonable AHNRIY1ZAHNAHBAHL|us AHS|very VEH1RIY|vocal VOW1KAHL|voice VOY1S|wait WEY1T|want WAA1NT|warranty WAO1RAHNTIY|was WAHZ|water WAO1TER|way WEY1|we WIY|we'd WIYD|we're WIYR|we've WIYV|we'll WIYL|weird WIH1RD|what WAH1T|when WEHN|where WEH1R|while WAY1L|who HHUW1|whoop WUW1P|will WIHL|with WIHTH|wobble WAA1BAHL|woke WOW1K|won't WOW1NT|word WER1D|work WER1K|worse WER1S|worst WER1ST|would WUHD|write RAY1T|yet YEH1T|you YUW|you'd YUWD|you'll YUWL|you're YUHR|you've YUWV|your YUHR|yours YUH1RZ
  |zero ZIH1ROW|seven SEH1VAHN|nine NAY1N|ten TEH1N|eleven IHLEH1VAHN|twelve TWEH1LV|thirteen THERTIY1N|fourteen FAORTIY1N|fifteen FIHFTIY1N|sixteen SIHKSTIY1N|seventeen SEHVAHNTIY1N|eighteen EYTIY1N|nineteen NAYNTIY1N|twenty TWEH1NTIY|thirty THER1TIY|forty FAO1RTIY|fifty FIH1FTIY|sixty SIH1KSTIY|seventy SEH1VAHNTIY|eighty EY1TIY|ninety NAY1NTIY
  |acid AE1SIHD|alarm AHLAA1RM|apply AHPLAY1|assign AHSAY1N|audio AO1DIYOW|basics BEY1SIHKS|bin BIH1N|blink BLIH1NGK|blur BLER1|bone BOW1N|boo BUW1|book BUH1K|boot BUW1T|box BAA1KS|breather BRIY1DHER|browser BRAW1ZER|busy BIH1ZIY|carry KAE1RIY|carpet KAA1RPIHT|chop CHAA1P|collection KAHLEH1KSHAHN|comeback KAH1MBAEK|copy KAA1PIY|crab KRAE1B|current KAH1RAHNT|dare DEH1R|demand DIHMAE1ND|deny DIHNAY1|die DAY1|dialogue DAY1AHLAOG|dim DIH1M|direction DERREH1KSHAHN|drat DRAE1T|eaten IY1TAHN|entire EHNTAY1ER|equip IHKWIH1P|essential IHSEH1NSHAHL|exit EH1KSIHT|expand IHKSPAE1ND|export EH1KSPAORT|facial FEY1SHAHL|fee FIY1|field FIY1LD|fire FAY1ER|firefly FAY1ERFLAY|focus FOW1KAHS|frequency FRIY1KWAHNSIY|guide GAY1D|houseplant HHAW1SPLAENT|indoor IH1NDAOR|introduce IHNTRAHDUW1S|invite IHNVAY1T|judge JHAH1JH|kill KIH1L|language LAE1NGGWIHJH|lighten LAY1TAHN|link LIH1NGK|mutates MYUW1TEYTS|moss MAO1S|nearest NIH1RIHST|notice NOW1TIHS|offbeat AO1FBIYT|paw PAO1|pip PIH1P|plain PLEY1N|playback PLEY1BAEK|pond PAA1ND|portrait PAO1RTRIHT|puzzle PAH1ZAHL|range REY1NJH|reaction RIYAE1KSHAHN|record RIHKAO1RD|reduce RIHDUW1S|reset RIYSEH1T|restart RIYSTAA1RT|restore RIHSTAO1R|retry RIYTRAY1|riff RIH1F|rough RAH1F|saturation SAECHEREY1SHAHN|scatter SKAE1TER|screen SKRIY1N|seek SIY1K|seen SIY1N|select SIHLEH1KT|sense SEH1NS|session SEH1SHAHN|setting SEH1TIHNG|shade SHEY1D|shall SHAEL|shoo SHUW1|sideways SAY1DWEYZ|slash SLAE1SH|slept SLEH1PT|smoke SMOW1K|snap SNAE1P|spark SPAA1RK|squash SKWAA1SH|string STRIH1NG|stripe STRAY1P|support SAHPAO1RT|table TEY1BAHL|tail TEY1L|target TAA1RGIHT|third THER1D|thump THAH1MP|toggle TAA1GAHL|triangle TRAY1AENGGAHL|tunnel TAH1NAHL|upstairs AHPSTEH1RZ|use YUW1Z|void VOY1D|volume VAA1LYUWM|wear WEH1R|white WAY1T|wide WAY1D|win WIH1N|won WAH1N
  |fx EHFEH1KS|bpm BIYPIYEH1M|sofa SOW1FAH|cheese CHIY1Z|microphone MAY1KRAHFOWN|studio STUW1DIYOW|bugger BAH1GER|bloody BLAH1DIY|brilliant BRIH1LYAHNT|filth FIH1LTH|wire WAY1ER|minute MIH1NIHT|hour AW1ER|people PIY1PAHL|money MAH1NIY|busker BAH1SKER`
@@ -1333,6 +1326,7 @@ const savedLevels=defaults.slice()
 let rack,fxLesson=0,tried=false
 function createRack(ctx,master,fx=levels){
  const input=gain(1)
+ let when=ctx.currentTime
  function gain(value){
   const node=ctx.createGain()
   node.gain.value=value
@@ -1346,7 +1340,7 @@ function createRack(ctx,master,fx=levels){
   source.connect(shape).connect(wet).connect(out)
   return {out,mix(amount){smooth(dry.gain,1-amount);smooth(wet.gain,amount)}}
  }
- function smooth(param,value){param.setTargetAtTime(value,ctx.currentTime,.012)}
+ function smooth(param,value){param.cancelScheduledValues(ctx.currentTime);param.setTargetAtTime(value,when,.012)}
  const crunch=blend(input,x=>.7*Math.tanh(5*x))
  const squash=ctx.createDynamicsCompressor()
  squash.ratio.value=1
@@ -1391,8 +1385,11 @@ function createRack(ctx,master,fx=levels){
  limiter.attack.value=.002
  limiter.release.value=.1
  output.connect(limiter).connect(master)
- function update(){
-  const [drive,compression,space,repeat,mud,bits]=fx
+ // wreck piles Crunch and Echo on first, then Broken and Mud. It never touches the saved levels.
+ function update(at=ctx.currentTime,wreck=fx===levels?live.heat():0){
+  when=at
+  const more=(v,from,most)=>Math.max(v,most*Math.max(0,(wreck-from)/(1-from)))
+  const [,compression,space]=fx,drive=more(fx[0],0,.95),repeat=more(fx[3],.1,.75),mud=more(fx[4],.45,.5),bits=more(fx[5],.35,.7)
   crunch.mix(drive)
   smooth(squash.threshold,-28*compression)
   smooth(squash.ratio,1+11*compression)
@@ -1565,11 +1562,11 @@ function drawIcons(ms){
 }
 </script>
 <script>// Six gigs, played in order. Each adds one new thing, then puts your band on stage.
-// Pass gig 1 by landing drops, the rest by lifting the crowd to the goal mood before the last bar. Free Play is always open and never counts.
+// Pass gig 1 by keeping enough of the crowd dancing, the rest by lifting it to the goal mood before the last bar. live means Wreck and Snap, see live.js. Free Play is always open and never counts.
 const career=(()=>{
  const key='mouse-assistant:career:1'
  const gigs=[
-  {title:'MAKE A BEAT',tease:'Tonight. We’ve got no beat.',drops:3,bars:16},
+  {title:'MAKE A BEAT',tease:'Tonight. We’ve got no beat.',live:true,dancers:28,bars:24},
   {title:'MAKE IT FILTHY',tease:'Next lot want it filthier.',goal:'BOUNCING',bars:16},
   {title:'MUTATE IT',tease:'They’ve heard this beat. Let’s break it.',goal:'BOUNCING',bars:16},
   {title:'SWAP THE BAND',tease:'Someone in the band has quit. Probably.',goal:'LOSING IT',bars:16},
@@ -1607,7 +1604,6 @@ const career=(()=>{
   sessionKind='beat'
   learning=true
   tried=false
-  gig.book()
   enter(['effects','mutate','collection','song'][n-2])
   if(n===3)mutations.open()
   if(n===4)tour=true
@@ -1620,7 +1616,7 @@ const career=(()=>{
   now=0
   sessionKind='free'
   $('#intro').hidden=$('#answers').hidden=false
-  $('#studio').hidden=$('#smallMouse').hidden=$('#tonight').hidden=true
+  $('#studio').hidden=$('#smallMouse').hidden=true
   opening.play()
   refresh()
   $('#status').textContent='01 / MEET MOUSE'
@@ -1769,6 +1765,7 @@ function schedule(){
  cursor=Math.max(cursor,Math.ceil((now-origin)/stepSeconds))
  while(origin+cursor*stepSeconds<now+.08){
   rows.forEach((_,r)=>send(r,cursor))
+  live.fills(cursor)
   cursor++
  }
  // Early hits leave before their step comes round.
@@ -2002,7 +1999,6 @@ async function begin(loud){
  sessionKind='beat'
  career.enter(1)
  learning=true
- gig.book()
  const audioReady=unlock()
  enter('guide',loud)
  opening.build()
@@ -2229,6 +2225,8 @@ const arranged=()=>mode==='song'||mode==='show'
 function audible(r,step){
  if(mode==='melody'&&r>=9&&r<15)return false
  if(mode==='layers'&&r>=15&&r<=16)return false
+ // You arrange gig 1 by hand, so its Song blocks don't apply.
+ if(live.on())return live.plays(r,step)
  return !arranged()||gig.solo()===r||!!(mix[Math.floor(Math.max(0,step)/16)%8] & (1<<partIndex[r]))
 }
 function visit(view){
@@ -2496,7 +2494,6 @@ $('#expand').onclick=async()=>{
 document.addEventListener('fullscreenchange',()=>{if(!document.fullscreenElement)exitStage()})
 document.addEventListener('keydown',e=>{if(e.key==='Escape')exitStage()})
 function drawConcert(tick,ms){
- gig.strip(ms)
  const step=Math.floor(tick)
  if(mode==='cast'){
   for(const press of held.values()){
@@ -2875,7 +2872,6 @@ $('#dub').onclick=async()=>{
  sessionKind='dub'
  career.enter(6)
  guided=learning=true
- gig.book()
  lessonStep=0
  patch.splice(0,8,...originalTone)
  stepSeconds=15/140
@@ -4025,6 +4021,146 @@ const songs=(()=>{
  return {all,save,open,remove,forget,paint,dirty}
 })()
 </script>
+<script>// Wreck and Snap: how you play gig 1. Mute creatures, hold Fill, wreck the whole band, let go, and it all snaps back on the 1.
+// Nothing here edits the song. Mutes stop new notes, so sounds already ringing finish. gig.js does the scoring and drawing.
+const live=(()=>{
+ // Let go this many steps after the 1 and it still counts.
+ const GRACE=2
+ const off=new Set(),queue=new Map(),tried=new Set()
+ let heat=0,since=null,snapAt=null,snapStep=0,filling=false,filledAt=-99,result=null
+ const on=()=>mode==='show'&&!!career.gig?.live
+ const ready=()=>on()&&playing&&snapAt===null
+ const has=r=>rows[r].some(Boolean)
+ const here=()=>(ctx.currentTime-origin)/stepSeconds
+ function plays(r,step){
+  if(snapAt!==null&&step>=snapStep)return true
+  const q=queue.get(r)
+  return q&&step>=q.at?!q.off:!off.has(r)
+ }
+ function commit(step){
+  for(const [r,q] of queue)if(step>=q.at){
+   q.off?off.add(r):off.delete(r)
+   queue.delete(r)
+  }
+ }
+ // Mutes wait for the next bar, so they're always in time. Tap again to change your mind.
+ function tap(r){
+  if(!ready()||!has(r))return false
+  commit(cursor)
+  tried.add('mute')
+  if(queue.delete(r))return true
+  queue.set(r,{off:!off.has(r),at:Math.ceil(Math.max(cursor,r<5?sent[r]+1:0)/16)*16})
+  return true
+ }
+ function wreck(v){
+  if(!ready())return
+  since??=here()
+  heat=Math.max(0,Math.min(1,v))
+  tried.add('wreck')
+  rack.update()
+ }
+ function release(){
+  if(since===null||snapAt!==null)return
+  if(!ready()){clear();return}
+  const now=ctx.currentTime,pos=here(),last=Math.floor(pos/16)*16
+  const late=pos-last<=GRACE&&pos-since>=4
+  const one=late?last:Math.ceil(pos/16)*16,at=late?now+.02:Math.max(now,origin+one*stepSeconds)
+  const silent=rows.map((_,r)=>r).filter(r=>r<9&&has(r)&&!plays(r,one))
+  result={muted:silent,fill:one-filledAt<=4}
+  // Whatever was muted and already missed its turn comes in now.
+  if(!late)for(let s=one;s<cursor;s++)for(const r of silent)if(rows[r][s%16])hit(r,Math.max(now,hitTime(r,s)),s%16,rows[r][s%16])
+  if(!rows[0][0]||late&&silent.includes(0))hit(0,at)
+  hit(17,at)
+  snapStep=late?cursor:one
+  snapAt=at
+  rack.update(at,0)
+ }
+ // Says who came back when the snap lands, and only once.
+ function tick(step){
+  commit(step)
+  if(snapAt===null||ctx.currentTime<snapAt-.02)return null
+  off.clear()
+  queue.clear()
+  heat=0
+  since=snapAt=null
+  tried.add('snap')
+  return result
+ }
+ // Extra hits while Fill is held, from drums that are playing.
+ const extra=[c=>c%8===6||c===11,c=>c%4===3||c>11,()=>true,c=>c%8===2,()=>false]
+ function fills(step){
+  if(!filling||!on())return
+  filledAt=step
+  extra.forEach((fits,r)=>{
+   if(fits(step%16)&&has(r)&&!rows[r][step%16]&&plays(r,step))hit(r,origin+step*stepSeconds)
+  })
+ }
+ function fill(down){
+  if(!down){filling=false;return}
+  if(filling||!on()||!playing)return
+  filling=true
+  tried.add('fill')
+  gig.fill()
+ }
+ function clear(){
+  const dirty=heat||snapAt!==null
+  off.clear()
+  queue.clear()
+  heat=0
+  since=snapAt=null
+  filling=false
+  filledAt=-99
+  if(dirty)rack?.update()
+ }
+ function hint(tension){
+  if(snapAt!==null)return ''
+  if(since!==null)return tension>.6?'Now let go!':'Worse. Go on. Worse.'
+  if(!tried.has('mute'))return 'Tap a creature to drop it out.'
+  if(!tried.has('snap'))return 'Hold WRECK and drag up.'
+  return tried.has('fill')?'':'Hold FILL just before the big moment.'
+ }
+ // Both buttons are held. WRECK also follows the finger, so it's a knob.
+ let grip=null
+ const wreckPad=$('#wreckPad'),fillPad=$('#fillPad')
+ wreckPad.onpointerdown=e=>{
+  if(e.button||grip)return
+  wreckPad.setPointerCapture(e.pointerId)
+  grip={id:e.pointerId,y:e.clientY}
+  wreck(.35)
+ }
+ wreckPad.onpointermove=e=>{if(grip?.id===e.pointerId)wreck(.35+(grip.y-e.clientY)/110)}
+ wreckPad.onpointerup=wreckPad.onpointercancel=wreckPad.onlostpointercapture=e=>{
+  if(grip?.id!==e.pointerId)return
+  grip=null
+  release()
+ }
+ fillPad.onpointerdown=e=>{if(!e.button){fillPad.setPointerCapture(e.pointerId);fill(true)}}
+ fillPad.onpointerup=fillPad.onpointercancel=fillPad.onlostpointercapture=()=>fill(false)
+ const press=e=>[' ','Enter'].includes(e.key)
+ wreckPad.onkeydown=e=>{if(press(e)){e.preventDefault();wreck(e.repeat?heat+.05:.35)}}
+ wreckPad.onkeyup=e=>{if(press(e)){e.preventDefault();release()}}
+ fillPad.onkeydown=e=>{if(press(e)){e.preventDefault();fill(true)}}
+ fillPad.onkeyup=e=>{if(press(e)){e.preventDefault();fill(false)}}
+ for(const b of [wreckPad,fillPad])b.oncontextmenu=e=>e.preventDefault()
+ wreckPad.onblur=()=>{if(!grip)release()}
+ fillPad.onblur=()=>fill(false)
+ function letGo(){grip=null;fill(false);release()}
+ window.addEventListener('blur',letGo)
+ document.addEventListener('visibilitychange',()=>{if(document.hidden)letGo()})
+ let painted=''
+ function paint(){
+  const text=Math.round(heat*100)+'/'+filling
+  if(text===painted)return
+  painted=text
+  wreckPad.style.setProperty('--level',Math.round(heat*100)+'%')
+  wreckPad.setAttribute('aria-pressed',String(heat>0))
+  fillPad.setAttribute('aria-pressed',String(filling))
+ }
+ return {on,plays,tap,wreck,release,tick,fills,fill,clear,hint,paint,
+  heat:()=>on()?heat:0,filling:()=>filling,
+  queued:r=>queue.has(r),target:()=>snapAt===null?null:snapStep}
+})()
+</script>
 <script>// Show is a gig. The crowd reacts to what changes in the music. Nothing here edits the song.
 // Tuning lives in react(), payoff() and barChange(). Energy runs from .06 to 1 and is never shown as a score.
 const gig=(()=>{
@@ -4039,11 +4175,7 @@ const gig=(()=>{
  // Every arrival waits behind the curtain until the player lifts it.
  let waiting=false,waitedAt=0
  let won=false
- // Gig 1 is about timing. Curtain down, the crowd counts 4 to 1, let go on the first beat of the next bar.
- // PERFECT and CLOSE are seconds either side of it.
- const PERFECT=.16,CLOSE=.4
- const wanted=()=>career.gig?.drops??0
- let landed=0,target=0,chanted=-1,verdict='',endBar=0,pulled=false
+ let chanted=-1
  // Where the player hears the song, in steps. Wireless speakers lag behind the clock.
  function heard(){
   const lag=Number.isFinite(ctx.outputLatency)?Math.min(.3,ctx.outputLatency):0
@@ -4062,39 +4194,6 @@ const gig=(()=>{
    o.start(t)
    o.stop(t+.2)
   }
- }
- function letDrop(){
-  const pos=heard(),one=Math.round(pos/16)*16,off=(pos-one)*stepSeconds,held=pos-closedAt
-  const at=origin+one*stepSeconds,now=ctx.currentTime
-  verdict=held<6?'quick':Math.abs(off)<=PERFECT?'landed':Math.abs(off)<=CLOSE?(off<0?'early':'late'):'lost'
-  const hits=['landed','early','late'].includes(verdict)
-  openAt=hits&&at>now+.01?at:now+.02
-  closed=false
-  apply(Math.max(now,openAt-.02))
-  closed=true
-  hand=null
-  if(hits){
-   hit(17,openAt)
-   if(openAt!==at||!rows[0][0]||nudgeOf(0,one)<0||!audible(0,one))hit(0,openAt)
-  }
- }
- function score(){
-  if(verdict!=='landed'){
-   if(verdict==='early'||verdict==='late')cheer(.12)
-   say({early:'So close. A touch early.',late:'So close. A touch late.',quick:'Too quick. Hold it through the count.',lost:'Someone coughed. Wait for the arrow.'}[verdict],2.4)
-   return
-  }
-  landed++
-  energy=Math.min(1,.4+landed*.2)
-  jumpAt=ctx.currentTime
-  cheer(.4+landed*.2)
-  if(!reduced)shake=5+landed*2
-  best={gain:1,text:landed+(landed>1?' drops, dead on the beat.':' drop, dead on the beat.')}
-  if(landed>=wanted()&&!won){
-   won=true
-   endBar=bars+2
-  }
-  say(won?'THREE! They’ve lost their tiny minds.':landed===1?'BOOM. Dead on. Two more.':'BOOM. Again! One more.',3)
  }
  let sayUntil=0,cheerBuffer=null
 
@@ -4169,19 +4268,82 @@ const gig=(()=>{
  }
  function fill(){
   if(mishap?.kind==='dark')resolve(true)
-  else react('fill',.07,'Fill! Somebody whooped.')
+  else react('fill',live.on()?.04:.07,'Fill! Somebody whooped.')
+ }
+ // Gig 1's crowd has two feelings. Tension builds while something is missing or wrecked. A drop turns it into energy.
+ // Each head dances once energy passes its own line, so the score is how many are dancing. FLOORED bars in a row wins.
+ // A build doesn't count towards those bars, and doesn't break the run either.
+ const FLOORED=4,PATIENCE=128
+ let tension=0,building=0,run=0,most=0
+ const dancing=()=>crowd.filter(a=>a.on).length
+ const line=a=>.15+.7*a.want
+ function resetCrowd(){
+  tension=building=run=most=0
+  for(const a of crowd)a.on=energy>line(a)
+ }
+ // How much the room is waiting for right now, 0 to 1. The missing kick matters most.
+ function missing(step){
+  const band=rows.map((_,r)=>r).filter(r=>r<9&&rows[r].some(Boolean)),gone=band.filter(r=>!live.plays(r,step))
+  return Math.min(1,(gone.includes(0)?.4:0)+.3*gone.length/Math.max(1,band.length-1)+.4*live.heat()+(live.filling()?.15:0))
+ }
+ function feel(step){
+  const want=missing(step)
+  if(want>.2){
+   building++
+   if(building===PATIENCE)say('They’ve waited long enough. Let go!',2.4)
+   tension=building>PATIENCE?Math.max(0,tension-.015):tension+(want-tension)*.05
+  }else{
+   // Bringing the band back by hand is a drop too, just a politer one.
+   if(tension>.3)boom('back',.2,'Back in. They felt that.')
+   tension=building=0
+  }
+  // Heads decide on their own beat, so dancing spreads through the room.
+  for(const a of crowd)if(step%8===Math.floor(a.beat*8))a.on=energy>line(a)+(a.on?-.03:.03)
+  most=Math.max(most,dancing())
+ }
+ function boom(kind,most,text){
+  react(kind,most*tension,text)
+  tension=building=0
+ }
+ // Stripping out different creatures counts as a new trick.
+ function snapped({muted,fill}){
+  const built=tension
+  boom('snap'+muted.join(),.42,built>.7?(fill?'Fill, wreck, BOOM. Filthy.':'BOOM. From rubble to that!'):built>.4?'There it is! Build it longer next time.':'Bit polite. Lose the kick first.')
+  if(fill&&built>.4)energy=Math.min(1,energy+.04)
+  jumpAt=ctx.currentTime
+  if(!reduced)shake=3+built*6
+ }
+ function crowdBar(parts){
+  const id=parts.join()
+  if(building){
+   if(building>PATIENCE)energy-=.06
+  }else{
+   same=lastParts?.join()===id?same+1:0
+   // A steady groove holds them for a couple of bars.
+   energy-=.04+.015*Math.max(0,same-1)
+   if(!seen.has(id))energy+=.03
+   if(same===4)say('Same again? A few are eyeing the bar.',2.4,false)
+   run=dancing()>=career.gig.dancers?run+1:0
+   if(run>=FLOORED&&!won){
+    won=true
+    say('You’ve got them! Now enjoy it.',3)
+   }
+  }
+  seen.add(id)
+  lastParts=parts
+  energy=Math.max(.06,Math.min(1,energy))
  }
  // Gigs in the career have a goal mood and a last bar. Free shows have neither.
  const goal=()=>moods[moods.findIndex(m=>m[1]===career.gig.goal)-1][0]
  function scene(){
   if(!career.now||mode!=='show')return null
-  return waiting||ended?'GIG '+career.now:won?'YOU’VE GOT THEM ✓':'BAR '+Math.max(1,Math.min(bars,career.gig.bars))+' OF '+career.gig.bars+(wanted()?' / LAND 3 DROPS':' / GET THEM '+career.gig.goal)
+  return waiting||ended?'GIG '+career.now:won?'YOU’VE GOT THEM ✓':'BAR '+Math.max(1,Math.min(bars,career.gig.bars))+' OF '+career.gig.bars+(career.gig.live?' / KEEP '+career.gig.dancers+' DANCING'+(run?' '+run+'/'+FLOORED:' FOR '+FLOORED):' / GET THEM '+career.gig.goal)
  }
  function speech(){
-  if(ended&&wanted()&&!won)return (landed?'You landed '+landed+'. ':'')+'They wanted three. Hold through 4, 3, 2, 1, then let go on the arrow.'
+  if(ended&&career.gig.live&&!won)return 'Nearly. Lose the kick. Wreck what’s left. Make them wait. Then let go.'
   if(ended)return won?(career.now===6?'We did it. Every gig. I may cry on the cables.':'They loved it. '+career.gigs[career.now].tease):'So close to competent. They needed to be '+career.gig.goal+'. Curtain down, count to four, let go.'
-  if(wanted()&&!waiting)return 'Land three drops. Drag the curtain down and hold. 4, 3, 2, 1, then let go on the arrow.'
   if(waiting)return 'Full house. Don’t look down.\nLift the curtain when you’re ready.'
+  if(career.gig.live)return 'Tap creatures to drop them out. Hold Wreck and drag up. Make them wait, then let go.'
   return 'Get them '+career.gig.goal+' by bar '+career.gig.bars+'. '+(career.now===2?'Curtain, Crunch, Echo. And drag across the stage for a spotlight.':'Same trick twice pays less. Mix it up.')
  }
  // Called once per bar with the set of parts that sound in it.
@@ -4214,7 +4376,7 @@ const gig=(()=>{
  function sounding(bar){
   const parts=new Set()
   rows.forEach((row,r)=>{
-   if(!row.some(Boolean)||!(mix[bar]&(1<<partIndex[r])))return
+   if(!row.some(Boolean)||!(live.on()?live.plays(r,lastStep):mix[bar]&(1<<partIndex[r])))return
    if(tracks[r].mute||!tracks[r].volume||tracks.some(t=>t.solo)&&!tracks[r].solo)return
    parts.add(partIndex[r])
   })
@@ -4227,19 +4389,19 @@ const gig=(()=>{
   const passed=lastStep<0?1:Math.min(16,step-lastStep)
   lastStep=step
   const bar=Math.floor(step/16)
-  if(career.now&&!wanted()&&!won&&energy>=goal()){
+  if(career.now&&!live.on()&&!won&&energy>=goal()){
    won=true
    say('You’ve got them! Now enjoy it.',3)
   }
   if(bar!==lastBar){
    // A drop held over the last bar line still counts.
-   if(career.now&&bars>=(endBar||career.gig.bars)&&!(wanted()&&closed)){finish();return}
+   if(career.now&&bars>=career.gig.bars&&live.target()===null){finish();return}
    if(lastBar>=0&&bar%8===0){
     loops++
     if(ending){finish();return}
    }
    lastBar=bar
-   barChange(sounding(bar%8))
+   ;(live.on()?crowdBar:barChange)(sounding(bar%8))
    bars++
    if(mishap){
     energy=Math.max(.06,energy-.02)
@@ -4256,11 +4418,8 @@ const gig=(()=>{
    }
    if(litStep>32)say('Lovely. Now bring the band back.',2,false)
   }
-  if(wanted()&&closed&&openAt===null){
-   if((step-target)*stepSeconds>CLOSE){
-    target+=16
-    say('Missed it. Catch the next one.',2)
-   }
+  const target=live.target()
+  if(target!==null){
    const next=Math.floor(step/4)*4+4
    if(next!==chanted&&next-step<=2&&next>=target-16&&next<target){
     chanted=next
@@ -4271,6 +4430,11 @@ const gig=(()=>{
    if(beats>=12&&step%4===0)energy=Math.max(.06,energy-.03)
    if(beats>=9)say('Any time now…',1.5,false)
    else if(beats>=4)say('They’re leaning in. Let go!',1.5,false)
+  }
+  if(live.on()){
+   for(let s=step-passed+1;s<=step;s++)feel(s)
+   const hint=live.hint(tension)
+   if(hint)say(hint,1,false)
   }
   if(mishap&&!mishap.solving&&!closed)say(trouble[mishap.kind].hint(mishap),1,false)
   levels.forEach((v,i)=>{
@@ -4304,18 +4468,13 @@ const gig=(()=>{
   closed=true
   openAt=null
   closedAt=playing?(ctx.currentTime-origin)/stepSeconds:0
-  // At least two beats of warning before the 1.
-  target=Math.ceil((closedAt+8)/16)*16
-  chanted=-1
-  pulled=true
   apply()
-  say(!playing?'Press Play first.':wanted()?'Drums out. Wait for the arrow…':'Drums out. Hold it… hold it…')
+  say(!playing?'Press Play first.':'Drums out. Hold it… hold it…')
  }
  // Drums return on the next beat, just ahead of the attack.
  function release(){
   if(!closed||openAt!==null)return
   if(!playing){closed=false;apply();return}
-  if(wanted()){letDrop();return}
   const beat=Math.ceil((ctx.currentTime+.03-origin)/stepSeconds/4)*4
   openAt=origin+beat*stepSeconds
   closed=false
@@ -4334,7 +4493,6 @@ const gig=(()=>{
  function opened(){
   closed=false
   openAt=null
-  if(wanted()){apply();score();return}
   const [amount,text]=payoff(pendingBeats)
   // Shooing Cat pays for itself, so the gap doesn't pay as well.
   if(mishap?.solving)resolve(true)
@@ -4353,12 +4511,14 @@ const gig=(()=>{
   openAt=null
   pull=0
   lastStep=lastBar=-1
+  chanted=-1
+  live.clear()
   apply()
  }
  function reset(entrance=false){
   waiting=entrance
-  won=pulled=false
-  landed=endBar=0
+  won=false
+  live.clear()
   if(career.now)offer=false
   waitedAt=performance.now()
   energy=.3
@@ -4378,7 +4538,8 @@ const gig=(()=>{
   plan(surprises?career.now===1?'cat':undefined:null)
   apply()
   crowd.forEach(a=>a.x=a.home)
-  $('#crowdSay').textContent=waiting?'The lights go down. Someone coughs.':wanted()?'Pull the curtain down.':'Drag the light. Pull the curtain.'
+  resetCrowd()
+  $('#crowdSay').textContent=waiting?'The lights go down. Someone coughs.':career.gig?.live?'Tap a creature to drop it out.':'Drag the light. Pull the curtain.'
   if(waiting)cheer(.12)
   paint()
  }
@@ -4395,7 +4556,7 @@ const gig=(()=>{
   jumpAt=ctx.currentTime
   hit(17,origin)
   cheer(.45)
-  say('And they’re off! '+(wanted()?'Pull the curtain down.':'Drag the light. Pull the curtain.'),4)
+  say('And they’re off! '+(career.gig?.live?'Tap a creature to drop it out.':'Drag the light. Pull the curtain.'),4)
   refresh()
  }
  function finish(){
@@ -4407,8 +4568,8 @@ const gig=(()=>{
   hit(0,ctx.currentTime)
   cheer(career.now&&!won?.1:.2+energy*.8)
   if(career.now&&won){career.pass();offer=true}
-  $('#roomWas').textContent=!career.now?'THE ROOM: '+mood():won?'GIG '+career.now+' PASSED':wanted()?'NOT YET. DROPS: '+landed+' OF '+wanted():'NOT YET. THE ROOM: '+mood()
-  $('#bestBit').textContent=best?'Best bit: '+best.text:'No big moments yet. Pull the curtain down, wait, then let go.'
+  $('#roomWas').textContent=!career.now?'THE ROOM: '+mood():won?'GIG '+career.now+' PASSED':live.on()?'NOT YET. MOST DANCING: '+most+' OF '+crowd.length:'NOT YET. THE ROOM: '+mood()
+  $('#bestBit').textContent=best?'Best bit: '+best.text:career.gig?.live?'No big moments yet. Hold Wreck, then let go.':'No big moments yet. Pull the curtain down, wait, then let go.'
   $('#mishapWas').textContent=outcome
   $('#mishapWas').hidden=!outcome||Object.values(trouble).some(t=>t.fixed===best?.text)
   say(career.now&&!won?'Polite clapping. From one of them.':'Thank you, skirting board!',9)
@@ -4424,6 +4585,8 @@ const gig=(()=>{
   $('#changeBeat').hidden=!!on
   $('#roomLine').classList.toggle('trouble',!!mishap)
   $('#fill').classList.toggle('acid',mishap?.kind==='dark')
+  $('#gigPads').hidden=ended||waiting||!live.on()
+  canvas.setAttribute('aria-label',live.on()?'Stage. Tap a creature, or press 1 to 9, to mute it from the next bar. Drag up, or hold the up arrow, to wreck the sound, then let go. Hold F for a fill. Before the show, press up or Enter to raise the curtain.':curtainHelp)
   $('#livePads').hidden=ended||waiting||on>0&&on<6
   $('#lastSong').hidden=!!on
   $('#lastSong').textContent=ending?'LAST BARS…':'END GIG'
@@ -4471,22 +4634,22 @@ const gig=(()=>{
   source.start(ctx.currentTime)
  }
 
- const canvas=$('#stage')
+ const canvas=$('#stage'),curtainHelp=canvas.getAttribute?.('aria-label')??''
+ const column=x=>players[Math.max(0,Math.min(8,Math.floor((x-2)/35)))]
+ function tapped(r){
+  if(!playing)say('Press Play first.')
+  else if(!rows[r].some(Boolean))say(name(r)+' has nothing to play. Awkward.')
+  else if(live.tap(r))say(live.queued(r)?name(r)+(live.plays(r,cursor)?' drops out':' comes back')+' on the 1.':'Changed your mind. Fine.',1.4)
+ }
  function point(e){
   const box=canvas.getBoundingClientRect(),k=Math.min(box.width/W,box.height/H)
   return [(e.clientX-box.left-(box.width-W*k)/2)/k,(e.clientY-box.top-(box.height-H*k)/2)/k]
  }
  function aim(x){
   lightX=Math.max(12,Math.min(W-12,x))
-  shine(players[Math.max(0,Math.min(8,Math.floor((lightX-2)/35)))])
+  shine(column(lightX))
  }
  function tug(y){
-  if(wanted()){
-   // The whole stage is the handle, so a thumb can start anywhere.
-   if(!closed)pull=Math.max(0,Math.min(1,(y-hand.from)/60))
-   if(pull>.5)close()
-   return
-  }
   pull=Math.max(0,Math.min(1,(y-8)/(FLOOR-34)))
   if(pull>.5)close()
  }
@@ -4499,19 +4662,30 @@ const gig=(()=>{
    return
   }
   canvas.setPointerCapture(e.pointerId)
-  hand={id:e.pointerId,kind:wanted()||y<GRAB?'curtain':'light',from:y}
+  if(live.on()){hand={id:e.pointerId,kind:'live',x,from:y,moved:false};return}
+  hand={id:e.pointerId,kind:y<GRAB?'curtain':'light',from:y}
   hand.kind==='light'?aim(x):tug(y)
  }
  canvas.onpointermove=e=>{
   if(hand?.id!==e.pointerId)return
   const [x,y]=point(e)
-  if(hand.kind==='lift'){
+  if(hand.kind==='live'){
+   if(hand.from-y>8)hand.moved=true
+   if(hand.moved)live.wreck((hand.from-y)/75)
+  }else if(hand.kind==='lift'){
    if(Math.abs(y-hand.from)>4)hand.moved=true
    pull=Math.max(0,Math.min(1,1-(hand.from-y)/70))
   }else hand.kind==='light'?aim(x):tug(y)
  }
  canvas.onpointerup=canvas.onpointercancel=canvas.onlostpointercapture=e=>{
   if(hand?.id!==e.pointerId)return
+  if(hand.kind==='live'){
+   const {moved,x}=hand
+   hand=null
+   if(moved)live.release()
+   else if(e.type==='pointerup')tapped(column(x))
+   return
+  }
   if(hand.kind!=='lift'){letGo();return}
   // A tap or a decent pull raises it. A small tug lets it fall back.
   const go=e.type==='pointerup'&&(!hand.moved||pull<.6)
@@ -4531,7 +4705,13 @@ const gig=(()=>{
    if(['ArrowUp','Enter'].includes(e.key)&&!e.repeat){e.preventDefault();curtainUp()}
    return
   }
-  const side=wanted()?0:{ArrowLeft:-1,ArrowRight:1}[e.key]
+  if(live.on()){
+   if(/^[1-9]$/.test(e.key)&&!e.repeat)tapped(players[e.key-1])
+   else if(e.key.toLowerCase()==='f')live.fill(true)
+   else if(e.key==='ArrowUp'){e.preventDefault();live.wreck(e.repeat?live.heat()+.05:.35)}
+   return
+  }
+  const side={ArrowLeft:-1,ArrowRight:1}[e.key]
   if(side){
    e.preventDefault()
    if(hand&&hand.id!=='light')return
@@ -4546,8 +4726,15 @@ const gig=(()=>{
    tug(FLOOR)
   }else if(e.key==='ArrowUp'&&hand?.id==='light')letGo()
  }
- canvas.onkeyup=e=>{if(e.key==='ArrowDown'&&hand?.id==='pull')letGo()}
- canvas.onblur=()=>{if(typeof hand?.id==='string')letGo()}
+ canvas.onkeyup=e=>{
+  if(e.key.toLowerCase()==='f')live.fill(false)
+  if(e.key==='ArrowUp')live.release()
+  if(e.key==='ArrowDown'&&hand?.id==='pull')letGo()
+ }
+ canvas.onblur=()=>{
+  if(!hand){live.fill(false);live.release()}
+  if(typeof hand?.id==='string')letGo()
+ }
 
  // Heads seen from behind. want is how lively the room must be before this one joins in.
  const crowd=Array.from({length:42},(_,i)=>{
@@ -4598,7 +4785,9 @@ const gig=(()=>{
   const thump=reduced||closed?0:Math.max(0,1-(now-band[0].last)/.24)
   const beat=playing&&!reduced?Math.abs(Math.sin(tick*Math.PI/4)):0
   for(let row=0;row<3;row++)for(const a of crowd)if(a.row===row){
-   const keen=energy-a.want*.8
+   // Gig 1 heads dance or don't. In a build they stop, sink and stare.
+   const own=live.on(),braced=own&&!waiting&&!ended&&building>0&&building<=PATIENCE
+   const keen=own?(a.on?.5:energy-line(a)):energy-a.want*.8
    // The least keen wander to the thimble on the right and come back when it picks up.
    const target=!ended&&playing&&keen<-.22?289+(a.home%26):a.home
    a.x+=Math.max(-26*dt,Math.min(26*dt,target-a.x))
@@ -4607,7 +4796,8 @@ const gig=(()=>{
    if(!away&&keen>.3)up=Math.max(up,beat*(3+energy*7))
    if(roar&&!away&&!reduced)up=Math.max(up,9*Math.abs(Math.sin(ms/95+a.beat*6)))
    if(closed&&openAt===null)up=-2
-   const arms=!away&&(roar||keen>.42)
+   if(braced&&!roar)up=-2-Math.round(tension*6)
+   const arms=!away&&(roar||keen>.42&&!braced)
    const glow=roar&&!away&&a.beat>.5
    const ink=glow?acid:['#474d42','#677060','#959d8c'][row],coat=glow?'#6f9628':['#24281f','#363c31','#4d5447'][row]
    head(c,a,a.x+8,FLOOR+16+row*17-up,arms,ink,coat)
@@ -4619,9 +4809,10 @@ const gig=(()=>{
   drawn=ms
   if(openAt!==null&&now>=openAt-.02)opened()
   const step=Math.floor(tick),bar=Math.floor(step/16)%8
+  if(live.on()&&playing){const s=live.tick(step);if(s)snapped(s)}
+  live.paint()
   tick>=0&&playing&&gigTick(step)
   if(waiting){if(!hand)pull=Math.min(1,pull+dt*5)}
-  else if(wanted()&&closed&&openAt===null)pull=Math.min(1,pull+dt*6)
   else if(!(hand?.kind==='curtain'))pull=closed?Math.max(0,pull-dt*.6):Math.max(0,pull-dt*6)
   if(lit===null&&!hand&&!mishap)players=audible(9,step)&&hasLayer()?[0,1,2,9,10,11,12,13,14]:[0,1,2,3,4,5,6,7,8]
   const t=reduced?0:tick
@@ -4671,11 +4862,13 @@ const gig=(()=>{
     }
     return
    }
-   c.globalAlpha=lit===r?1:!on?.24:lit===null?1:.35
+   // Queued creatures flash until the bar line.
+   c.globalAlpha=live.queued(r)&&Math.floor(step/2)%2?.55:lit===r?1:!on?.24:lit===null?1:.35
    if(lit===r)c.drawImage(band[r].context.canvas,i*35-2,FLOOR-31,48,30)
    else c.drawImage(band[r].context.canvas,4+i*35,FLOOR-21)
   })
   c.globalAlpha=1
+  drawWreck(c,ms)
   drawCat(c,now,ms)
   if(mishap?.kind==='dark'){
    c.fillStyle=!reduced&&Math.floor(ms/90)%23===0?'#0008':'#000d'
@@ -4690,18 +4883,9 @@ const gig=(()=>{
   c.fillStyle=acid
   c.fillRect(0,Math.round(drop)-1,W,2)
   const pullY=Math.round(drop)
-  c.fillRect(157,pullY,6,8)
-  c.fillRect(154,pullY+8,12,3)
-  if(!waiting&&(!playing||!best&&!closed&&Math.floor(ms/420)%2))c.fillRect(158,pullY+13,4,4)
-  if(wanted()&&closed&&openAt===null)drawCount(c)
-  else if(wanted()&&playing&&!pulled){
-   const dip=reduced?0:Math.round(3*Math.abs(Math.sin(ms/350)))
-   c.fillStyle='#0a0b09'
-   c.fillRect(144,40,32,34)
-   c.fillStyle='white'
-   c.fillRect(156,44+dip,8,9)
-   for(let k=0;k<6;k++)c.fillRect(149+k*2,53+k*2+dip,22-k*4,2)
-  }
+  if(!live.on()||waiting){c.fillRect(157,pullY,6,8);c.fillRect(154,pullY+8,12,3)}
+  if(!waiting&&!live.on()&&(!playing||!best&&!closed&&Math.floor(ms/420)%2))c.fillRect(158,pullY+13,4,4)
+  if(live.target()!==null)drawCount(c)
   if(waiting){
    // Light leaks under the hem and an arrow points the way up.
    const lift=reduced?0:Math.round(3*Math.abs(Math.sin(ms/350)))
@@ -4734,77 +4918,30 @@ const gig=(()=>{
   }
   c.restore()
   paintMeter(dt)
-  const m=waiting?'HOUSE FULL':ended?'GIG OVER':wanted()?'DROPS '+landed+' / '+wanted():mood()
+  const m=waiting?'HOUSE FULL':ended?'GIG OVER':!live.on()?mood():building>PATIENCE?'GETTING BORED':building?'LEANING IN':dancing()+' OF '+crowd.length+' DANCING'
   if($('#mood').textContent!==m)$('#mood').textContent=m
  }
- // The strip above lesson 1 is a small view of tonight's stage. Parts walk on. The audience gathers.
- const SW=320,SH=46,BOARDS=27
- let turnout=0,stripAt=0,guests=[],walk=[]
- function book(){
-  turnout=stripAt=0
-  walk=Array.from({length:9},(_,r)=>({x:r<5?-34:SW+2}))
-  guests=Array.from({length:30},(_,i)=>({x:SW+14,home:9+((i*11)%30)*10.4,kind:(i*7)%5,beat:(i*13)%10/10}))
- }
- function progress(){
-  const did=x=>x?1:0
-  // Later gigs start half full, because the band is already known.
-  const at={guide:()=>(lesson+did(rows[lesson].some(Boolean)))*1.6,cast:()=>8+2*did(rows.slice(5,9).some(r=>r.some(Boolean))),
-   effects:()=>5+2.5*(fxLesson+did(tried)),mutate:()=>5+5*did(tried&&!mutations.previewing()),collection:()=>5+5*did(tried),song:()=>10}[mode]
-  turnout=Math.max(turnout,at?at():0)
-  return 1+Math.round(turnout/10*29)
- }
- const strip=$('#strip').getContext('2d')
- function drawStrip(ms){
-  const on=learning&&sessionKind==='beat'&&mode!=='show'&&mode!=='intro'
-  $('#tonight').hidden=!on
-  if(!on)return
-  const c=strip,dt=stripAt?Math.min(.25,(ms-stripAt)/1000):0,now=ctx?.currentTime??0
-  stripAt=ms
-  const count=progress(),here=rows.slice(0,9).filter(r=>r.some(Boolean)).length
-  const step=(from,to,speed)=>reduced?to:from+Math.max(-speed*dt,Math.min(speed*dt,to-from))
-  c.fillStyle='#0a0b09'
-  c.fillRect(0,0,SW,SH)
-  for(let x=0;x<SW;x+=10){c.fillStyle=x/10%2?'#2a3a10':'#1f2b0c';c.fillRect(x,0,10,BOARDS)}
-  walk.forEach((p,r)=>{
-   const spot=4+r*35,playingPart=rows[r].some(Boolean),off=r<5?-34:SW+2
-   if(!playingPart||Math.abs(p.x-spot)>1){
-    // Tape marks where the next one stands.
-    c.fillStyle='#5d7a2a'
-    for(let k=0;k<5;k++){c.fillRect(spot+14+k,BOARDS-7+k,1,1);c.fillRect(spot+18-k,BOARDS-7+k,1,1)}
-   }
-   p.x=step(p.x,playingPart?spot:off,170)
-   if(p.x===off)return
-   const moving=p.x!==(playingPart?spot:off)
-   c.drawImage(band[r].context.canvas,Math.round(p.x),BOARDS-20-(moving&&Math.floor(ms/110)%2?2:0))
-  })
-  c.fillStyle=acid
-  c.fillRect(0,BOARDS,SW,1)
-  const thump=reduced?0:Math.max(0,1-(now-band[0].last)/.24)*2
-  guests.forEach((g,i)=>{
-   if(i>=count&&g.x>SW)return
-   g.x=step(g.x,i<count?g.home:SW+14,170)
-   const moving=g.x!==g.home&&!reduced
-   const bob=moving?Math.floor(ms/120+i)%2*2:g.beat>.3?thump:0
-   head(c,g,g.x,BOARDS+10+i%2*3-bob,false,i%2?'#959d8c':'#677060',i%2?'#4d5447':'#363c31')
-  })
-  const text=count+(count>=30?' WAITING. FULL HOUSE':' WAITING')
-  if($('#queue').textContent!==text){
-   $('#queue').textContent=text
-   $('#strip').setAttribute('aria-label',here+' of the band on stage. '+count+' in the audience.')
+ // The picture tears as the sound does, with a gauge up the right side.
+ function drawWreck(c,ms){
+  const heat=live.heat()
+  if(!heat)return
+  if(!reduced)for(let i=0;i<Math.ceil(heat*7);i++){
+   const y=16+(i*37+Math.floor(ms/70)*29)%(FLOOR-24),h=3+i%3*2
+   c.drawImage(canvas,0,y,W,h,Math.round(((i*13+Math.floor(ms/70)*7)%9-4)*heat*4),y,W,h)
   }
+  const tall=Math.round((FLOOR-22)*heat)
+  c.fillStyle='#0a0b09'
+  c.fillRect(311,18,7,FLOOR-20)
+  c.fillStyle=acid
+  c.fillRect(312,FLOOR-3-tall,5,tall)
  }
- // 4, 3, 2, 1, then an arrow when it's time to let go.
+ // The crowd counts the band back in.
  function drawCount(c){
-  const left=(target-heard())/4,n=Math.ceil(left)
+  if(live.target()<=heard())return
+  const left=(live.target()-heard())/4,n=Math.ceil(left)
   c.fillStyle='#0a0b09'
   c.fillRect(134,34,52,60)
-  if(left<=.12){
-   c.fillStyle=acid
-   c.fillRect(130,30,60,68)
-   c.fillStyle='black'
-   for(let k=0;k<10;k++)c.fillRect(159-k*2,38+k*2,2+k*4,2)
-   c.fillRect(153,58,14,30)
-  }else if(n>4){
+  if(n>4){
    c.fillStyle='#959d8c'
    for(let k=0;k<3;k++)c.fillRect(146+k*11,62,5,5)
   }else{
@@ -4813,13 +4950,13 @@ const gig=(()=>{
    bits.forEach((row,y)=>{for(let x=0;x<3;x++)if(row&(4>>x))c.fillRect(145+x*10,39+y*10,10,10)})
   }
  }
- // The bar is the crowd's energy. In gig 1 it's drops landed. The notch is what this gig needs.
+ // The bar is the crowd's energy. The notch is what this gig needs.
  let meterAt=0,meterText=''
  function paintMeter(dt){
-  const level=wanted()?landed/wanted():energy
+  const level=live.on()?dancing()/crowd.length:energy
   meterAt=reduced||Math.abs(level-meterAt)<.002?level:meterAt+(level-meterAt)*Math.min(1,dt*7)
-  const full=Math.round(meterAt*1000)/10,mark=career.now&&!wanted()?goal()*100:0
-  const text=full+'/'+mark+won+wanted()
+  const full=Math.round(meterAt*1000)/10,mark=career.now?(live.on()?career.gig.dancers/crowd.length:goal())*100:0
+  const text=full+'/'+mark+won
   if(text===meterText)return
   meterText=text
   const box=$('#meter'),notch=box.querySelector('b')
@@ -4827,7 +4964,6 @@ const gig=(()=>{
   notch.hidden=!mark
   notch.style.left=mark+'%'
   box.classList.toggle('won',won)
-  box.classList.toggle('thirds',wanted()===3)
   box.setAttribute('aria-valuenow',Math.round(level*100))
  }
  let drawn=0
@@ -4837,14 +4973,13 @@ const gig=(()=>{
   if(waiting)open()
   else if(ended){reset();refresh()}
  }
- book()
  // A ready-made beat, for tests and in case a stored one won't load.
  function demo(){
   const demo=[[0,3,8,10],[4,12],[0,2,4,6,8,10,12,14],[6,14],[15],[0,8],[0,3,6,10],[12],[4]]
   demo.forEach((steps,r)=>rows[r].forEach((_,c)=>rows[r][c]=steps.includes(c)))
  }
- return {landed:()=>landed,verdict:()=>verdict,scene,speech,demo,tick,fill,book,strip:drawStrip,curtainUp,plan,level,muffle,draw,hands,reset,started,paint,react,close,release,solo:()=>mode==='show'?lit:null,shine,
-  state:()=>({won,bars,waiting:waiting&&mode==='show',crowd:1+Math.round(turnout/10*29),energy,ended,ending,closed,opening:openAt,lit,best,loops,mood:mood(),mishap:mishap?.kind??null,who:mishap?.r,outcome})}
+ return {scene,speech,demo,tick,fill,curtainUp,plan,level,muffle,draw,hands,reset,started,paint,react,close,release,solo:()=>mode==='show'?lit:null,shine,
+  state:()=>({won,tension,building,run,most,dancing:dancing(),bars,waiting:waiting&&mode==='show',energy,ended,ending,closed,opening:openAt,lit,best,loops,mood:mood(),mishap:mishap?.kind??null,who:mishap?.r,outcome})}
 })()
 songs.paint()
 </script>
